@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "mygo-gpg",
+  "name": "mygo-gpg",
+  "app_type": "gui",
+  "homepage_url": "https://github.com/web-casa/mygo-gpg",
+  "repo_url": "https://github.com/web-casa/mygo-gpg",
+  "primary_language": "Go",
+  "gui_framework": "MyGo Native",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "build_flags": "CGO_ENABLED=0 -tags mygo_noinspector",
+    "evidence_summary": "Uses MyGo Native GPU UI (package ui) with zero webview windows; zero external CLI dependencies.",
+    "source_ref": "https://github.com/web-casa/mygo-gpg"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/web-casa/mygo-gpg"
+    }
+  ],
+  "categories": ["security"],
+  "replaces": [],
+  "localizations": {
+    "en": {
+      "tagline": "Zero-external-binary OpenPGP vault, crypto workbench, and RPM/APT signer",
+      "description": "Cross-platform OpenPGP v4 and v6 post-quantum vault built with Go 1.27 (CGO_ENABLED=0) and MyGo Native GPU UI, supporting native hardware unlock and pure-Go RPM/DEB signing."
+    },
+    "zh": {
+      "tagline": "零外部依赖的 OpenPGP 保险库、加解密工作台与 RPM/APT 签名器",
+      "description": "基于 Go 1.27（CGO_ENABLED=0）与 MyGo Native GPU UI 构建的跨平台 OpenPGP v4/v6 后量子保险库，支持硬件密钥解锁与纯 Go RPM/DEB 签名。"
+    }
+  }
+}

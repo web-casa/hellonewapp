@@ -1,0 +1,26 @@
+# Binaries & build artifacts
+/bin/
+/dist/
+*.exe
+*.dmg
+*.app/
+*.part
+*.tmp
+*.out
+coverage.out
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Local cache files
+*.bbolt
+*.db
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "operating_systems": ["windows", "macos", "linux", "freebsd"],
+  "cpu_architectures": [
+    { "code": "x86_64", "bitness": 64, "tier": "launch", "aliases": ["x64", "amd64"] },
+    { "code": "aarch64", "bitness": 64, "tier": "launch", "aliases": ["arm64", "arm64e"] },
+    { "code": "x86", "bitness": 32, "tier": "secondary", "aliases": ["i386", "i686", "win32"] },
+    { "code": "armv7", "bitness": 32, "tier": "reserved", "aliases": ["armhf", "armv7l"] },
+    { "code": "loongarch64", "bitness": 64, "tier": "secondary", "aliases": ["loong64"] },
+    { "code": "riscv64", "bitness": 64, "tier": "secondary", "aliases": ["rv64gc"] },
+    { "code": "ppc64le", "bitness": 64, "tier": "reserved", "aliases": ["ppc64el"] },
+    { "code": "s390x", "bitness": 64, "tier": "reserved", "aliases": ["s390"] }
+  ]
+}

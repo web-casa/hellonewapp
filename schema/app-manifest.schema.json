@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openbin.store/schema/app-manifest.schema.json",
+  "title": "OpenBin.Store Public App Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slug",
+    "name",
+    "app_type",
+    "homepage_url",
+    "primary_language",
+    "gui_framework",
+    "spdx_license",
+    "price_model",
+    "redistribution_policy",
+    "zero_webview_attestation",
+    "sources",
+    "categories",
+    "localizations"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$" },
+    "name": { "type": "string", "minLength": 1 },
+    "app_type": { "type": "string", "enum": ["gui", "cli"] },
+    "homepage_url": { "type": "string", "format": "uri" },
+    "repo_url": { "type": "string", "format": "uri" },
+    "primary_language": { "type": "string", "minLength": 1 },
+    "gui_framework": { "type": "string", "minLength": 1 },
+    "is_open_source": { "type": "boolean" },
+    "spdx_license": { "type": "string", "minLength": 1 },
+    "price_model": { "type": "string", "enum": ["free", "freemium", "paid_once", "subscription"] },
+    "redistribution_policy": { "type": "string", "enum": ["allowed", "denied", "unknown"] },
+    "zero_webview_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["no_embedded_webview", "evidence_summary"],
+      "properties": {
+        "no_embedded_webview": { "const": true },
+        "build_flags": { "type": "string" },
+        "evidence_summary": { "type": "string", "minLength": 10 },
+        "source_ref": { "type": "string", "format": "uri" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provider", "url"],
+        "properties": {
+          "provider": { "type": "string", "enum": ["github", "codeberg", "forgejo", "official_site"] },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "replaces": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "localizations": {
+      "type": "object",
+      "required": ["en"],
+      "properties": {
+        "en": {
+          "type": "object",
+          "required": ["tagline", "description"],
+          "properties": {
+            "tagline": { "type": "string", "minLength": 5 },
+            "description": { "type": "string", "minLength": 20 }
+          }
+        },
+        "zh": {
+          "type": "object",
+          "required": ["tagline", "description"],
+          "properties": {
+            "tagline": { "type": "string", "minLength": 3 },
+            "description": { "type": "string", "minLength": 10 }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,905 @@
+openapi: 3.0.3
+info:
+  title: OpenBin.Store Public Catalog API
+  version: 1.0.0
+  description: |
+    Public versioned REST API for OpenBin.Store — the zero-WebView native desktop app market,
+    replacement discovery engine, and multi-architecture verified distribution catalog.
+    All errors follow RFC 9457 Problem Details.
+servers:
+  - url: http://127.0.0.1:18080
+    description: Local development server
+tags:
+  - name: system
+  - name: catalog
+  - name: alternatives
+  - name: install
+paths:
+  /v1/health:
+    get:
+      operationId: getHealth
+      tags: [system]
+      summary: Service health including PostgreSQL and Valkey degradation status
+      responses:
+        "200":
+          description: Service is healthy (Valkey may be degraded while PG remains up)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+
+  /v1/taxonomies:
+    get:
+      operationId: getTaxonomies
+      tags: [catalog]
+      summary: Dynamic controlled vocabularies (OS, CPU architectures, target profiles, categories, capabilities)
+      responses:
+        "200":
+          description: Current taxonomies
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaxonomiesResponse"
+
+  /v1/apps:
+    get:
+      operationId: listApps
+      tags: [catalog]
+      summary: List published applications with faceted multi-architecture filtering
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+        - $ref: "#/components/parameters/Query"
+        - $ref: "#/components/parameters/OS"
+        - $ref: "#/components/parameters/Arch"
+        - $ref: "#/components/parameters/NativeOnly"
+        - $ref: "#/components/parameters/AppType"
+        - $ref: "#/components/parameters/Category"
+        - $ref: "#/components/parameters/OpenSourceOnly"
+        - $ref: "#/components/parameters/PriceModel"
+        - $ref: "#/components/parameters/VerifiedCleanOnly"
+        - $ref: "#/components/parameters/FeaturedOnly"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Paginated application list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppListResponse"
+        "400":
+          $ref: "#/components/responses/ProblemBadRequest"
+
+  /v1/search:
+    get:
+      operationId: searchApps
+      tags: [catalog]
+      summary: Full-text and trigram bilingual search across published applications
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+        - $ref: "#/components/parameters/Query"
+        - $ref: "#/components/parameters/OS"
+        - $ref: "#/components/parameters/Arch"
+        - $ref: "#/components/parameters/NativeOnly"
+        - $ref: "#/components/parameters/AppType"
+        - $ref: "#/components/parameters/Category"
+        - $ref: "#/components/parameters/OpenSourceOnly"
+        - $ref: "#/components/parameters/PriceModel"
+        - $ref: "#/components/parameters/VerifiedCleanOnly"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppListResponse"
+        "400":
+          $ref: "#/components/responses/ProblemBadRequest"
+
+  /v1/apps/{slug}:
+    get:
+      operationId: getApp
+      tags: [catalog]
+      summary: Full application detail including media variants, multi-arch assets, no-WebView evidence, security scans, benchmarks, and capabilities
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Application detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppDetail"
+        "404":
+          $ref: "#/components/responses/ProblemNotFound"
+
+  /v1/apps/{id}/releases:
+    get:
+      operationId: listAppReleases
+      tags: [catalog]
+      summary: List releases for a published application UUID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Release list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReleaseListResponse"
+        "404":
+          $ref: "#/components/responses/ProblemNotFound"
+
+  /v1/releases/{id}/assets:
+    get:
+      operationId: listReleaseAssets
+      tags: [catalog]
+      summary: List assets with architecture targets and security scan verdicts for a release
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Asset list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssetListResponse"
+        "404":
+          $ref: "#/components/responses/ProblemNotFound"
+
+  /v1/alternatives:
+    get:
+      operationId: listReplacementSubjects
+      tags: [alternatives]
+      summary: List mainstream apps (e.g. Typora, Termius) that have vetted native alternatives
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Replacement subject list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReplacementSubjectListResponse"
+
+  /v1/alternatives/{subjectSlug}:
+    get:
+      operationId: getAlternatives
+      tags: [alternatives]
+      summary: Get vetted zero-WebView alternatives for a mainstream app, filtered by OS/arch/capabilities
+      parameters:
+        - name: subjectSlug
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/Locale"
+        - $ref: "#/components/parameters/OS"
+        - $ref: "#/components/parameters/Arch"
+        - $ref: "#/components/parameters/NativeOnly"
+        - name: require_capabilities
+          in: query
+          required: false
+          description: Comma-separated capability codes that candidates must support (unknown is never treated as present)
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Alternatives comparison payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AlternativesResponse"
+        "404":
+          $ref: "#/components/responses/ProblemNotFound"
+
+  /v1/compare:
+    get:
+      operationId: compareApps
+      tags: [alternatives]
+      summary: Side-by-side comparison of 2 to 4 published apps
+      parameters:
+        - name: slugs
+          in: query
+          required: true
+          description: Comma-separated app slugs (e.g. velotype,mygo-gpg)
+          schema:
+            type: string
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Side-by-side comparison matrix
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompareResponse"
+        "400":
+          $ref: "#/components/responses/ProblemBadRequest"
+
+  /v1/install-plans:
+    post:
+      operationId: resolveInstallPlan
+      tags: [install]
+      summary: Resolve an exact, security-checked download/install plan (read-only plan; never executes)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InstallPlanRequest"
+      responses:
+        "200":
+          description: Resolved plan (exact asset or structured ambiguous candidates)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InstallPlanResponse"
+        "400":
+          $ref: "#/components/responses/ProblemBadRequest"
+        "404":
+          $ref: "#/components/responses/ProblemNotFound"
+        "409":
+          description: Blocked fail-closed because asset is quarantined, withdrawn, or has no safe matching binary
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+
+components:
+  parameters:
+    Locale:
+      name: locale
+      in: query
+      required: false
+      schema:
+        type: string
+        enum: [en, zh]
+        default: en
+    Query:
+      name: q
+      in: query
+      required: false
+      schema:
+        type: string
+    OS:
+      name: os
+      in: query
+      required: false
+      schema:
+        type: string
+    Arch:
+      name: arch
+      in: query
+      required: false
+      schema:
+        type: string
+    NativeOnly:
+      name: native_only
+      in: query
+      required: false
+      description: When true, exclude emulated or unknown support modes
+      schema:
+        type: boolean
+        default: true
+    AppType:
+      name: app_type
+      in: query
+      required: false
+      schema:
+        type: string
+        enum: [gui, cli]
+    Category:
+      name: category
+      in: query
+      required: false
+      schema:
+        type: string
+    OpenSourceOnly:
+      name: open_source_only
+      in: query
+      required: false
+      schema:
+        type: boolean
+    PriceModel:
+      name: price_model
+      in: query
+      required: false
+      schema:
+        type: string
+        enum: [free, freemium, paid_once, subscription]
+    VerifiedCleanOnly:
+      name: verified_clean_only
+      in: query
+      required: false
+      schema:
+        type: boolean
+    FeaturedOnly:
+      name: featured
+      in: query
+      required: false
+      schema:
+        type: boolean
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema:
+        type: string
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 24
+
+  responses:
+    ProblemBadRequest:
+      description: Invalid request
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    ProblemNotFound:
+      description: Resource not found
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+
+  schemas:
+    ProblemDetails:
+      type: object
+      required: [type, title, status, detail]
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        code:
+          type: string
+        request_id:
+          type: string
+
+    HealthResponse:
+      type: object
+      required: [status, service, version, postgres, valkey]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+        service:
+          type: string
+        version:
+          type: string
+        postgres:
+          type: string
+        valkey:
+          type: string
+        cache_degraded:
+          type: boolean
+
+    TaxonomyOS:
+      type: object
+      required: [code, family, display_name, is_active]
+      properties:
+        code: { type: string }
+        family: { type: string }
+        display_name: { type: string }
+        is_active: { type: boolean }
+
+    TaxonomyArch:
+      type: object
+      required: [code, bitness, endianness, aliases, tier, is_active]
+      properties:
+        code: { type: string }
+        bitness: { type: integer }
+        endianness: { type: string }
+        aliases:
+          type: array
+          items: { type: string }
+        tier: { type: string }
+        is_active: { type: boolean }
+
+    TaxonomyTargetProfile:
+      type: object
+      required: [id, code, os_code, arch_code, abi, libc, package_formats]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        os_code: { type: string }
+        arch_code: { type: string }
+        abi: { type: string }
+        libc: { type: string }
+        min_os_version: { type: string, nullable: true }
+        package_formats:
+          type: array
+          items: { type: string }
+
+    TaxonomyCategory:
+      type: object
+      required: [slug, name_en, name_zh, app_scope]
+      properties:
+        slug: { type: string }
+        name_en: { type: string }
+        name_zh: { type: string }
+        description_en: { type: string }
+        description_zh: { type: string }
+        app_scope: { type: string }
+
+    TaxonomyCapability:
+      type: object
+      required: [code, category_slug, name_en, name_zh]
+      properties:
+        code: { type: string }
+        category_slug: { type: string }
+        name_en: { type: string }
+        name_zh: { type: string }
+
+    TaxonomiesResponse:
+      type: object
+      required: [operating_systems, cpu_architectures, target_profiles, categories, capabilities]
+      properties:
+        operating_systems:
+          type: array
+          items: { $ref: "#/components/schemas/TaxonomyOS" }
+        cpu_architectures:
+          type: array
+          items: { $ref: "#/components/schemas/TaxonomyArch" }
+        target_profiles:
+          type: array
+          items: { $ref: "#/components/schemas/TaxonomyTargetProfile" }
+        categories:
+          type: array
+          items: { $ref: "#/components/schemas/TaxonomyCategory" }
+        capabilities:
+          type: array
+          items: { $ref: "#/components/schemas/TaxonomyCapability" }
+
+    MediaVariant:
+      type: object
+      required: [purpose, format, width, height, url]
+      properties:
+        purpose:
+          type: string
+          enum: [web_primary, desktop_compatible, archive]
+        format:
+          type: string
+          enum: [avif, webp, png]
+        width: { type: integer }
+        height: { type: integer }
+        url: { type: string }
+
+    MediaItem:
+      type: object
+      required: [id, media_kind, theme, source_kind, alt, web_variants, desktop_variants]
+      properties:
+        id: { type: string, format: uuid }
+        media_kind:
+          type: string
+          enum: [screenshot, icon, cli_capture]
+        theme:
+          type: string
+          enum: [light, dark, any]
+        source_kind:
+          type: string
+          enum: [official, pve_lab, community]
+        license_note: { type: string }
+        alt: { type: string }
+        web_variants:
+          type: array
+          description: Variants safe for modern browsers (may include avif, webp, png)
+          items: { $ref: "#/components/schemas/MediaVariant" }
+        desktop_variants:
+          type: array
+          description: Variants safe for MyGo native UI (strictly webp or png; never avif)
+          items: { $ref: "#/components/schemas/MediaVariant" }
+
+    TargetBadge:
+      type: object
+      required: [os_code, arch_code, target_code, support_mode]
+      properties:
+        os_code: { type: string }
+        arch_code: { type: string }
+        target_code: { type: string }
+        support_mode:
+          type: string
+          enum: [native, universal, neutral, emulated, unknown]
+
+    SecuritySummary:
+      type: object
+      required: [status, engines_total, malicious_count, suspicious_count, note]
+      properties:
+        status:
+          type: string
+          enum: [verified_clean, heuristic_reviewed, unscanned, quarantined]
+        engines_total: { type: integer }
+        malicious_count: { type: integer }
+        suspicious_count: { type: integer }
+        signature_status: { type: string }
+        note: { type: string }
+
+    SecurityScanRecord:
+      type: object
+      required: [id, provider, scan_mode, verdict, engines_total, malicious_count, suspicious_count, harmless_count, scanned_at]
+      properties:
+        id: { type: string, format: uuid }
+        provider: { type: string }
+        scan_mode: { type: string }
+        verdict: { type: string }
+        engines_total: { type: integer }
+        malicious_count: { type: integer }
+        suspicious_count: { type: integer }
+        harmless_count: { type: integer }
+        report_url: { type: string, nullable: true }
+        scanned_at: { type: string, format: date-time }
+
+    AppSummary:
+      type: object
+      required:
+        - id
+        - slug
+        - app_type
+        - locale
+        - name
+        - tagline
+        - primary_language
+        - gui_framework
+        - is_open_source
+        - spdx_license
+        - price_model
+        - accent_color
+        - webview_policy_status
+        - index_eligible
+        - is_featured
+        - is_fixture
+        - categories
+        - supported_targets
+        - security_summary
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        app_type:
+          type: string
+          enum: [gui, cli]
+        locale: { type: string }
+        name: { type: string }
+        tagline: { type: string }
+        publisher_name: { type: string }
+        primary_language: { type: string }
+        gui_framework: { type: string }
+        is_open_source: { type: boolean }
+        spdx_license: { type: string }
+        price_model: { type: string }
+        accent_color: { type: string }
+        webview_policy_status: { type: string }
+        index_eligible: { type: boolean }
+        is_featured: { type: boolean }
+        is_fixture: { type: boolean }
+        latest_version: { type: string, nullable: true }
+        min_installer_bytes: { type: integer, format: int64, nullable: true }
+        cold_start_median_ms: { type: number, nullable: true }
+        idle_memory_bytes: { type: integer, format: int64, nullable: true }
+        categories:
+          type: array
+          items: { type: string }
+        supported_targets:
+          type: array
+          items: { $ref: "#/components/schemas/TargetBadge" }
+        icon:
+          allOf:
+            - $ref: "#/components/schemas/MediaItem"
+          nullable: true
+        hero_screenshot:
+          allOf:
+            - $ref: "#/components/schemas/MediaItem"
+          nullable: true
+        security_summary:
+          $ref: "#/components/schemas/SecuritySummary"
+        replaces_slugs:
+          type: array
+          items: { type: string }
+
+    AppListResponse:
+      type: object
+      required: [items, total_estimate, cache_status]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/AppSummary" }
+        next_cursor:
+          type: string
+          nullable: true
+        total_estimate:
+          type: integer
+        cache_status:
+          type: string
+          enum: [hit, miss, bypassed]
+
+    EvidenceClaim:
+      type: object
+      required: [claim_type, status, summary, verified_by]
+      properties:
+        claim_type: { type: string }
+        status: { type: string }
+        source_ref: { type: string }
+        summary: { type: string }
+        verified_by: { type: string }
+        verified_at: { type: string, format: date-time, nullable: true }
+
+    BenchmarkResult:
+      type: object
+      required: [target_code, environment_kind, hardware_profile, memory_metric_kind, sample_count, is_rank_eligible, measured_at]
+      properties:
+        target_code: { type: string }
+        environment_kind: { type: string }
+        hardware_profile: { type: string }
+        cold_start_median_ms: { type: number, nullable: true }
+        cold_start_p95_ms: { type: number, nullable: true }
+        idle_memory_bytes: { type: integer, format: int64, nullable: true }
+        memory_metric_kind: { type: string }
+        idle_cpu_pct: { type: number, nullable: true }
+        sample_count: { type: integer }
+        is_rank_eligible: { type: boolean }
+        measured_at: { type: string, format: date-time }
+
+    CapabilityClaim:
+      type: object
+      required: [capability_code, name, support_level]
+      properties:
+        capability_code: { type: string }
+        name: { type: string }
+        support_level:
+          type: string
+          enum: [present, partial, absent, unknown]
+        note: { type: string }
+        evidence_url: { type: string }
+
+    AssetTargetInfo:
+      type: object
+      required: [target_code, os_code, arch_code, abi, libc, support_mode, detection_method, confidence]
+      properties:
+        target_code: { type: string }
+        os_code: { type: string }
+        arch_code: { type: string }
+        abi: { type: string }
+        libc: { type: string }
+        support_mode:
+          type: string
+          enum: [native, universal, neutral, emulated, unknown]
+        detection_method: { type: string }
+        confidence: { type: integer }
+
+    AssetInfo:
+      type: object
+      required:
+        - id
+        - release_id
+        - filename
+        - package_format
+        - size_bytes
+        - digest_source
+        - official_download_url
+        - signature_status
+        - security_status
+        - revision
+        - lifecycle_status
+        - targets
+      properties:
+        id: { type: string, format: uuid }
+        release_id: { type: string, format: uuid }
+        filename: { type: string }
+        package_format: { type: string }
+        size_bytes: { type: integer, format: int64 }
+        sha256: { type: string, nullable: true }
+        digest_source: { type: string }
+        official_download_url: { type: string }
+        signature_status: { type: string }
+        security_status:
+          type: string
+          enum: [verified_clean, heuristic_reviewed, unscanned, quarantined]
+        security_note: { type: string }
+        revision: { type: integer }
+        lifecycle_status: { type: string }
+        targets:
+          type: array
+          items: { $ref: "#/components/schemas/AssetTargetInfo" }
+        security_scans:
+          type: array
+          items: { $ref: "#/components/schemas/SecurityScanRecord" }
+
+    ReleaseInfo:
+      type: object
+      required: [id, raw_version, version_scheme, channel, lifecycle_status, released_at, assets]
+      properties:
+        id: { type: string, format: uuid }
+        raw_version: { type: string }
+        version_scheme: { type: string }
+        channel: { type: string }
+        release_notes_md: { type: string }
+        lifecycle_status: { type: string }
+        released_at: { type: string, format: date-time }
+        assets:
+          type: array
+          items: { $ref: "#/components/schemas/AssetInfo" }
+
+    ReleaseListResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/ReleaseInfo" }
+
+    AssetListResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/AssetInfo" }
+
+    AppDetail:
+      type: object
+      required:
+        - summary
+        - description_md
+        - editorial_review_md
+        - homepage_url
+        - redistribution_policy
+        - word_count
+        - available_locales
+        - media
+        - evidence_claims
+        - releases
+        - benchmarks
+        - capabilities
+        - security_scans
+      properties:
+        summary: { $ref: "#/components/schemas/AppSummary" }
+        canonical_slug: { type: string }
+        resolved_from_alias: { type: string, nullable: true }
+        description_md: { type: string }
+        editorial_review_md: { type: string }
+        homepage_url: { type: string }
+        repo_url: { type: string, nullable: true }
+        license_url: { type: string, nullable: true }
+        price_note: { type: string, nullable: true }
+        redistribution_policy: { type: string }
+        word_count: { type: integer }
+        available_locales:
+          type: array
+          items: { type: string }
+        media:
+          type: array
+          items: { $ref: "#/components/schemas/MediaItem" }
+        evidence_claims:
+          type: array
+          items: { $ref: "#/components/schemas/EvidenceClaim" }
+        releases:
+          type: array
+          items: { $ref: "#/components/schemas/ReleaseInfo" }
+        benchmarks:
+          type: array
+          items: { $ref: "#/components/schemas/BenchmarkResult" }
+        capabilities:
+          type: array
+          items: { $ref: "#/components/schemas/CapabilityClaim" }
+        security_scans:
+          type: array
+          items: { $ref: "#/components/schemas/SecurityScanRecord" }
+
+    ReplacementSubject:
+      type: object
+      required: [id, slug, display_name, category_slug, typical_stack, summary, alternative_count]
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        display_name: { type: string }
+        category_slug: { type: string }
+        typical_stack: { type: string }
+        typical_installer_bytes: { type: integer, format: int64, nullable: true }
+        typical_idle_memory_bytes: { type: integer, format: int64, nullable: true }
+        summary: { type: string }
+        alternative_count: { type: integer }
+
+    ReplacementSubjectListResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/ReplacementSubject" }
+
+    AlternativeCandidate:
+      type: object
+      required: [app, fit_score, fit_summary, tradeoff, known_coverage_ratio, capabilities]
+      properties:
+        app: { $ref: "#/components/schemas/AppSummary" }
+        fit_score: { type: integer }
+        fit_summary: { type: string }
+        tradeoff: { type: string }
+        known_coverage_ratio:
+          type: number
+          description: Ratio of known capabilities marked present/partial (never inflates unknown)
+        capabilities:
+          type: array
+          items: { $ref: "#/components/schemas/CapabilityClaim" }
+
+    AlternativesResponse:
+      type: object
+      required: [subject, candidates, required_capabilities]
+      properties:
+        subject: { $ref: "#/components/schemas/ReplacementSubject" }
+        required_capabilities:
+          type: array
+          items: { type: string }
+        candidates:
+          type: array
+          items: { $ref: "#/components/schemas/AlternativeCandidate" }
+
+    CompareResponse:
+      type: object
+      required: [apps, capabilities]
+      properties:
+        apps:
+          type: array
+          items: { $ref: "#/components/schemas/AppDetail" }
+        capabilities:
+          type: array
+          items: { $ref: "#/components/schemas/TaxonomyCapability" }
+
+    InstallPlanRequest:
+      type: object
+      required: [app_slug, os, arch]
+      properties:
+        app_slug: { type: string }
+        os: { type: string }
+        arch: { type: string }
+        abi: { type: string }
+        preferred_format: { type: string }
+        allow_emulated:
+          type: boolean
+          default: false
+
+    InstallPlanResponse:
+      type: object
+      required: [status, app_slug, explanation, candidates, expires_at]
+      properties:
+        status:
+          type: string
+          enum: [exact_match, ambiguous_candidates]
+        app_slug: { type: string }
+        raw_version: { type: string }
+        selected_asset:
+          allOf:
+            - $ref: "#/components/schemas/AssetInfo"
+          nullable: true
+        candidates:
+          type: array
+          items: { $ref: "#/components/schemas/AssetInfo" }
+        explanation: { type: string }
+        expires_at: { type: string, format: date-time }

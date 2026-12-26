@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "categories": [
+    { "slug": "markdown", "name_en": "Markdown & Notes", "name_zh": "Markdown 与笔记", "scope": "gui" },
+    { "slug": "ssh-terminal", "name_en": "SSH & Terminal", "name_zh": "SSH 与终端", "scope": "gui" },
+    { "slug": "editors", "name_en": "Editors & Git", "name_zh": "编辑器与 Git", "scope": "gui" },
+    { "slug": "database-api", "name_en": "Database & API", "name_zh": "数据库与 API", "scope": "gui" },
+    { "slug": "security", "name_en": "Security & Crypto", "name_zh": "安全与加密", "scope": "gui" },
+    { "slug": "files-sync", "name_en": "Files & Archives", "name_zh": "文件与归档", "scope": "gui" },
+    { "slug": "media", "name_en": "Image & Media", "name_zh": "图像与音视频", "scope": "gui" },
+    { "slug": "system", "name_en": "System & Utilities", "name_zh": "系统与效率", "scope": "gui" },
+    { "slug": "cli", "name_en": "CLI Tools", "name_zh": "CLI 命令行专区", "scope": "cli" }
+  ]
+}
