@@ -13,7 +13,7 @@
             "claim_type": "no_webview_binary",
             "source_ref": "https://openbin.store/fixtures/quarantine",
             "status": "verified",
-            "summary": "No WebView2/WebKitGTK/WKWebView/CEF symbols linked (Qt Widgets).",
+            "summary": "Zero browser-engine or hybrid-runtime symbols linked (Qt Widgets).",
             "verified_at": "2026-12-26T23:46:02.985034+08:00",
             "verified_by": "openbin-fixture-audit"
         }

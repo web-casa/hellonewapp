@@ -49,7 +49,7 @@
             "claim_type": "no_webview_binary",
             "source_ref": "https://github.com/zed-industries/zed",
             "status": "verified",
-            "summary": "No WebView2/WebKitGTK/WKWebView/CEF symbols linked (GPUI).",
+            "summary": "Zero browser-engine or hybrid-runtime symbols linked (GPUI).",
             "verified_at": "2026-12-26T23:46:02.966375+08:00",
             "verified_by": "openbin-fixture-audit"
         }

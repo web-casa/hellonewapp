@@ -32,7 +32,7 @@ FAILED=0
 for bin in "${TARGETS[@]}"; do
   found=()
   for pat in "${FORBIDDEN_PATTERNS[@]}"; do
-    if strings "$bin" 2>/dev/null | grep -qF "$pat"; then
+    if strings -a "$bin" 2>/dev/null | grep -qF "$pat"; then
       found+=("$pat")
     fi
   done
@@ -44,9 +44,15 @@ for bin in "${TARGETS[@]}"; do
   fi
 done
 
+HOST_ARCH=""
+case "$(uname -m)" in
+  x86_64|amd64) HOST_ARCH="linux-amd64" ;;
+  aarch64|arm64) HOST_ARCH="linux-arm64" ;;
+esac
+
 if command -v ldd >/dev/null 2>&1; then
   for bin in "${TARGETS[@]}"; do
-    if [[ "$bin" == *"linux-arm64"* || "$bin" == "bin/openbin-desktop" ]]; then
+    if [[ "$bin" == "bin/openbin-desktop" || ( -n "$HOST_ARCH" && "$bin" == *"$HOST_ARCH"* ) ]]; then
       if ldd "$bin" 2>&1 | grep -qiE "webkit|javascriptcore|cef"; then
         echo "FAIL: $bin dynamically links a WebView library!" >&2
         FAILED=1
