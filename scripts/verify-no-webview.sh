@@ -18,29 +18,42 @@ if [[ "${#TARGETS[@]}" -eq 0 ]]; then
   exit 1
 fi
 
+# Exact runtime/loader/framework identifiers that are completely eliminated under
+# -tags mygo_nowebview across ELF, PE, and Mach-O targets (avoiding the dead
+# init() literal "WKWebView" retained by mygo v1.0.0-beta.16/internal/darwin/webkit.go:21
+# while strictly verifying WebKit.framework and WKWebViewConfiguration are gone).
 FORBIDDEN_PATTERNS=(
   "WebView2Loader.dll"
   "CreateCoreWebView2EnvironmentWithOptions"
   "msedgewebview2.exe"
   "WEBVIEW2_USER_DATA_FOLDER"
-  "libwebkitgtk-6.0.so.4"
+  "libwebkitgtk"
+  "libwebkit2gtk"
   "webkit_web_view_new"
-  "WKWebView"
+  "WebKit.framework"
+  "WKWebViewConfiguration"
+  "Chromium Embedded Framework"
+  "libcef.so"
 )
 
 FAILED=0
 for bin in "${TARGETS[@]}"; do
   found=()
+  # Direct byte scan via LC_ALL=C grep -a -F avoids strings|grep SIGPIPE under pipefail.
   for pat in "${FORBIDDEN_PATTERNS[@]}"; do
-    if strings -a "$bin" 2>/dev/null | grep -qF "$pat"; then
+    if LC_ALL=C grep -a -F "$pat" "$bin" >/dev/null 2>&1; then
       found+=("$pat")
     fi
   done
+  if ! LC_ALL=C grep -a -F "mygo_nowebview" "$bin" >/dev/null 2>&1; then
+    echo "FAIL: $bin is missing the positive mygo_nowebview build-tag guard string" >&2
+    FAILED=1
+  fi
   if [[ "${#found[@]}" -gt 0 ]]; then
     echo "FAIL: $bin contains forbidden WebView references: ${found[*]}" >&2
     FAILED=1
   else
-    echo "PASS: $bin (zero forbidden WebView references)"
+    echo "PASS: $bin (zero forbidden WebView loader/framework references, mygo_nowebview verified)"
   fi
 done
 
@@ -53,7 +66,8 @@ esac
 if command -v ldd >/dev/null 2>&1; then
   for bin in "${TARGETS[@]}"; do
     if [[ "$bin" == "bin/openbin-desktop" || ( -n "$HOST_ARCH" && "$bin" == *"$HOST_ARCH"* ) ]]; then
-      if ldd "$bin" 2>&1 | grep -qiE "webkit|javascriptcore|cef"; then
+      ldd_out="$(ldd "$bin" 2>&1 || true)"
+      if printf '%s\n' "$ldd_out" | grep -iE "webkit|javascriptcore|cef" >/dev/null 2>&1; then
         echo "FAIL: $bin dynamically links a WebView library!" >&2
         FAILED=1
       else
