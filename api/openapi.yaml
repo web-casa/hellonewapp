@@ -693,6 +693,12 @@ components:
         source_kind:
           type: string
           enum: [official, pve_lab, community]
+        locale:
+          type: string
+          enum: [any, en, zh]
+        capture_dpi:
+          type: integer
+          enum: [1, 2]
         license_note: { type: string }
         alt: { type: string }
         web_variants:
@@ -781,6 +787,7 @@ components:
         spdx_license: { type: string }
         price_model: { type: string }
         accent_color: { type: string }
+        backdrop_preset: { type: string, nullable: true }
         webview_policy_status: { type: string }
         index_eligible: { type: boolean }
         index_eligible_zh: { type: boolean }

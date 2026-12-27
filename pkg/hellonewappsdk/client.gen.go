@@ -86,6 +86,19 @@ const (
 	ExactMatch          InstallPlanResponseStatus = "exact_match"
 )
 
+// Defines values for MediaItemCaptureDpi.
+const (
+	N1 MediaItemCaptureDpi = 1
+	N2 MediaItemCaptureDpi = 2
+)
+
+// Defines values for MediaItemLocale.
+const (
+	MediaItemLocaleAny MediaItemLocale = "any"
+	MediaItemLocaleEn  MediaItemLocale = "en"
+	MediaItemLocaleZh  MediaItemLocale = "zh"
+)
+
 // Defines values for MediaItemMediaKind.
 const (
 	CliCapture MediaItemMediaKind = "cli_capture"
@@ -102,9 +115,9 @@ const (
 
 // Defines values for MediaItemTheme.
 const (
-	Any   MediaItemTheme = "any"
-	Dark  MediaItemTheme = "dark"
-	Light MediaItemTheme = "light"
+	MediaItemThemeAny   MediaItemTheme = "any"
+	MediaItemThemeDark  MediaItemTheme = "dark"
+	MediaItemThemeLight MediaItemTheme = "light"
 )
 
 // Defines values for MediaVariantFormat.
@@ -336,6 +349,7 @@ type AppListResponseCacheStatus string
 type AppSummary struct {
 	AccentColor         string             `json:"accent_color"`
 	AppType             AppSummaryAppType  `json:"app_type"`
+	BackdropPreset      *string            `json:"backdrop_preset"`
 	Categories          []string           `json:"categories"`
 	ColdStartMedianMs   *float32           `json:"cold_start_median_ms"`
 	GuiFramework        string             `json:"gui_framework"`
@@ -609,12 +623,14 @@ type InstallPlanResponseStatus string
 
 // MediaItem defines model for MediaItem.
 type MediaItem struct {
-	Alt string `json:"alt"`
+	Alt        string               `json:"alt"`
+	CaptureDpi *MediaItemCaptureDpi `json:"capture_dpi,omitempty"`
 
 	// DesktopVariants Variants safe for MyGo native UI (strictly webp or png; never avif)
 	DesktopVariants []MediaVariant      `json:"desktop_variants"`
 	Id              openapi_types.UUID  `json:"id"`
 	LicenseNote     *string             `json:"license_note,omitempty"`
+	Locale          *MediaItemLocale    `json:"locale,omitempty"`
 	MediaKind       MediaItemMediaKind  `json:"media_kind"`
 	SourceKind      MediaItemSourceKind `json:"source_kind"`
 	Theme           MediaItemTheme      `json:"theme"`
@@ -622,6 +638,12 @@ type MediaItem struct {
 	// WebVariants Variants safe for modern browsers (may include avif, webp, png)
 	WebVariants []MediaVariant `json:"web_variants"`
 }
+
+// MediaItemCaptureDpi defines model for MediaItem.CaptureDpi.
+type MediaItemCaptureDpi int
+
+// MediaItemLocale defines model for MediaItem.Locale.
+type MediaItemLocale string
 
 // MediaItemMediaKind defines model for MediaItem.MediaKind.
 type MediaItemMediaKind string
