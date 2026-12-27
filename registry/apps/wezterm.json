@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "GPU-accelerated cross-platform terminal emulator and multiplexer",
-      "description": "WezTerm is a cross-platform GPU terminal emulator and multiplexer written in Rust with Lua configuration, built-in SSH domain support, multiplexing panes, ligatures, and native packages across Windows, macOS, and Linux."
+      "description": "Many engineers juggle a bare terminal emulator, an external multiplexer on every server, and a separate SSH wrapper just to keep sessions intact across laptop sleeps. WezTerm folds those layers into one cohesive MIT-licensed Rust application driven by native OpenGL and wgpu backends—completely free of embedded browser views.\n\n- **Scriptable Lua configuration:** A single `~/.wezterm.lua` file governs key tables, dynamic color palettes, custom status bars, event callbacks, serial port profiles, and automatic font fallback chains with programming ligatures.\n- **First-class SSH and Unix domains:** Integrated multiplexing keeps tabs, scrollback, and split panes alive inside remote domains over SSH, TLS, or Unix sockets without requiring tmux on every destination server.\n- **Broad native packaging:** Official releases span Windows, macOS, and Linux across X86-64 and ARM64 architectures in AppImage, DEB, RPM, and portable archive formats.\n\nEven when noisy compiler output, packet traces, or container logs flood the viewport, hardware-accelerated glyph shaping keeps text legible and regex scrollback search immediate. Engineers who treat workstation configuration as version-controlled code gain unified local and remote workflows inside a single dependable binary."
     },
     "zh": {
       "tagline": "支持 SSH 域与多路复用的跨平台 Rust GPU 终端模拟器",
-      "description": "WezTerm 基于 Rust 打造，采用 OpenGL/WebGPU 原生渲染，支持 Lua 配置、内置 SSH 域连接、分屏多路复用与跨三平台原生安装包。"
+      "description": "跨主机运维时，不少工程师得同时折腾终端模拟器、远端复用器和 SSH 连接脚本，才能保证合盖休眠后工作现场不丢失。WezTerm 用 Rust 将这三层能力整合进同一个 MIT 开源客户端，底层采用 OpenGL 与 wgpu 原生图形后端渲染，彻底摆脱内嵌浏览器内核。\n\n它的配置体系非常统一：只需维护一份 Lua 脚本文件，就能自由编排快捷键表、动态配色方案、状态栏事件回调、串口连接参数，以及带编程连字的多语言字体回退链。内置的多路复用器原生支持 SSH、TLS 与 Unix 域连接——即便远端服务器没有安装 tmux，也能持续保留标签页与分屏会话，断网或重启后迅速恢复。\n\n在分发覆盖面方面，官方完整提供面向 Windows、macOS 与 Linux 的原生安装包，兼顾 X86-64 与 ARM64 处理器，涵盖 AppImage、DEB、RPM 及便携压缩包。面对高吞吐构建日志滚屏时，字形绘制清晰且回滚搜索即时响应，非常适合把开发机配置当作代码来维护、希望跨多台设备保持一致终端体验的工程团队。"
     }
   },
   "replaces": [

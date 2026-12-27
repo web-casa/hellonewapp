@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Minimalist cross-platform OpenGL terminal emulator in Rust",
-      "description": "Alacritty focuses on simplicity and raw rendering speed using OpenGL, winit, and glutin. It avoids browser engines and unnecessary chrome while supporting vi mode, scrollback search, and TOML configuration."
+      "description": "Alacritty treats architectural restraint as a headline feature. Instead of expanding into a miniature operating system packed with tabs, floating drop-downs, and session organizers, this Rust terminal delegates window choreography to the tools already built for it—such as tmux, zellij, or a tiling window manager—and focuses relentlessly on emulating and drawing character cells cleanly.\n\nBuilt atop winit, glutin, and OpenGL, Alacritty omits browser runtimes, plugin interpreters, and persistent background daemons altogether. Dual-licensed under Apache-2.0 OR MIT, its compact codebase stays approachable to audit, cross-compile, and package reliably across Linux, macOS, and Windows.\n\nEveryday interaction leans strongly toward keyboard velocity. A built-in Vi mode lets you move through history, search patterns, and yank selections without reaching for a mouse; configurable regex hints open URLs, commit hashes, or file paths directly from command output; and live TOML reloads apply typography, key bindings, or palette adjustments without killing active shells. Engineers seeking faithful xterm compatibility and a quiet viewport that stays out of the way while compiling or tailing logs will appreciate Alacritty's sharp focus."
     },
     "zh": {
       "tagline": "极简高速的跨平台 Rust OpenGL 终端模拟器",
-      "description": "Alacritty 专注纯粹的终端性能，基于 OpenGL、winit 与 glutin 构建，零浏览器引擎开销，支持 Vi 模式、滚动搜索与 TOML 配置。"
+      "description": "Alacritty 把工程克制当作最鲜明的特色。它没有演变成塞满标签页、下拉悬浮窗和主机管理器的庞大套件，而是自觉把分屏与会话编排交还给 tmux、zellij 或平铺式窗口管理器，自身只专注把字符单元稳定、低延迟地绘制到屏幕上。\n\n项目基于 Rust、winit、glutin 与 OpenGL 管线打造，不夹带任何网页内核、插件解释器或后台常驻守护进程。采用双开源许可的代码库体量精炼，方便安全审计与各发行版打包，原生覆盖 Linux、macOS 与 Windows 三大主流桌面操作系统，兼容规范且表现可预期。\n\n日常交互处处照顾高频键盘用户：内置的 Vi 模式无需鼠标即可在历史输出里移动光标、检索关键字并复制片段；可自定义的正则提示能直接从终端输出中打开网址、提交哈希或本地文件路径；修改 TOML 配置保存即热重载，调整字体、配色与快捷键都不会中断正在执行的任务。追求纯净窗口与极简心智负担的工程师往往对其爱不释手。"
     }
   }
 }

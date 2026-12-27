@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Powerful yet simple native Qt6 screenshot and annotation tool",
-      "description": "Flameshot offers instant region capture with in-place arrows, blur, pixelate, text, and numbered annotations in a lightweight C++/Qt6 binary available for Windows, macOS, and Linux."
+      "description": "Flameshot collapses screen capture and quick visual markup into a single overlay so bug reports, code reviews, and documentation screenshots finish directly on screen without launching a separate image editor. Built with C++ and Qt6 Widgets, it resides quietly in the system tray with zero embedded WebView, zero telemetry prompts, and no mandatory cloud upload account.\n\n1. **Capture**: Freeze an interactive region, active monitor, or full desktop immediately via a global hotkey or scriptable CLI commands such as `flameshot gui`, `flameshot screen`, and `flameshot full`. Optional delay timers help capture ephemeral menus or tooltips cleanly.\n2. **Redact & Annotate**: Drop arrows, rectangles, circles, highlights, pixelate or blur redaction boxes, freehand strokes, text callouts, and auto-incrementing step counters directly onto the live selection, aided by an exact pixel magnifier, geometry indicator, and hex color picker.\n3. **Ship**: Copy the finished image straight to the clipboard, save locally using customizable strftime filename templates, or pipe raw PNG bytes directly into downstream shell tools across Linux (Wayland via xdg-desktop-portal and X11), Windows (Win32), and macOS workstations."
     },
     "zh": {
       "tagline": "基于 C++ 与 Qt6 的轻量跨平台截图与标注工具",
-      "description": "Flameshot 以原生 Qt6 打造，支持即时选区截图、箭头、马赛克、文字与序号标注，覆盖 Windows、macOS 与 Linux。"
+      "description": "Flameshot 把区域截图与即时标注压缩进同一个原生 Qt6 浮层里，让你在提交缺陷报告、撰写教程文档或团队协作沟通时，再也不用反复切换至笨重的修图软件。它以原生图形组件实现，常驻系统托盘，零网页内核嵌入，也不强迫用户登录云端图床账号或上传截图。\n\n### 标注与自动化能力\n唤醒捕获后，屏幕画面即刻冻结，选区四周自动展开紧凑的环绕工具栏：箭头指引、矩形圆框、荧光笔高亮、马赛克与模糊脱敏、文字说明、自动递增步骤圆点、像素放大镜及取色器全部就地可用。编辑完毕既能直入剪贴板快速粘贴，也能按自定义时间格式自动落盘保存；命令行还提供交互框选、单屏抓取、延时捕获和全屏导出等子命令，方便绑定桌面快捷键或接入自动化脚本，完整覆盖三大主流桌面系统，并兼顾新旧显示协议与多屏工作流。不论日常排查问题还是编写操作手册，都能省下大量反复切窗时间。"
     }
   }
 }

@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Cross-platform offline password manager written in C++ and Qt6",
-      "description": "KeePassXC stores passwords locally in AES-256/ChaCha20 encrypted KeePass databases using a native Qt6 desktop UI. It supports hardware YubiKey challenge-response, TOTP, SSH Agent integration, and native cross-platform packages."
+      "description": "KeePassXC puts credential ownership back on local disk instead of a vendor cloud. Built in C++ with Qt6 Widgets, it reads and writes the standard KDBX 4 encrypted database format and deliberately avoids bundling an embedded Chromium or WebView runtime.\n\n### Security Architecture & Daily Integrations\n- **Encryption & KDF**: Vaults rely on AES-256, ChaCha20, or Twofish paired with Argon2id or Argon2d key derivation, keeping offline brute-force attacks expensive without forcing online key escrow.\n- **Hardware & Second Factors**: Native support covers YubiKey HMAC-SHA1 challenge-response unlocking, built-in TOTP generation, key files, and Passkeys management across desktop sessions.\n- **Browser & System Bridges**: The optional KeePassXC-Browser extension communicates over OS native messaging sockets rather than rendering web pages inside the desktop app. Auto-Type injects credentials straight into desktop windows using global shortcuts, while the integrated SSH Agent loads keys automatically for OpenSSH and Pageant.\n\nAn offline password health audit flags weak, expired, or reused entries locally, and `keepassxc-cli` exposes scripting access for automated backups or CI tasks. Prebuilt native packages target Windows, macOS, and Linux across X86-64 and ARM64 desktops, letting users sync encrypted `.kdbx` files through Syncthing, WebDAV, or private Git repositories on their own terms."
     },
     "zh": {
       "tagline": "基于 C++ 与 Qt6 的跨平台本地加密密码管理器",
-      "description": "KeePassXC 使用原生 Qt6 界面本地管理 AES-256/ChaCha20 加密密码库，支持 YubiKey 硬件密钥、TOTP 与 SSH Agent 集成。"
+      "description": "KeePassXC 将密码主权彻底留在本地磁盘，不依赖任何商业云账号或内嵌浏览器引擎。它基于原生桌面界面打造，完整兼容标准的 KDBX 4 加密密码库格式。\n\n### 安全底座与日常联动\n在密码学层面上，数据库支持多种对称加密算法与 Argon2id 抗暴力破解密钥派生机制，用户还可以叠加硬件安全密钥挑战响应、动态口令令牌以及本地密钥文件实现双重保护。浏览器自动填充扩展仅通过系统原生消息管道与主程序安全握手，桌面端自身绝不嵌入任何网页内核；此外它还提供跨窗口自动键入、SSH 密钥代理自动托管、密码健康度离线检测与命令行管理接口。\n\n软件原生覆盖主流桌面操作系统，兼容 X86-64 与 ARM64 处理器架构。若要在多台设备间保持密码同步，只需把加密后的单文件密码库放进私有网盘、WebDAV 或点对点同步工具中，即可自主掌控全部数据与备份策略，免去商业订阅束缚。"
     }
   }
 }

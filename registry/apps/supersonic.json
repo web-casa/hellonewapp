@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Lightweight Go & Fyne desktop client for Subsonic music servers",
-      "description": "Supersonic is a cross-platform native desktop music client for Subsonic, Navidrome, and Jellyfin built in Go with Fyne and libmpv, featuring gapless playback and low memory usage."
+      "description": "Self-hosters who maintain Navidrome or Jellyfin libraries often end up pinning a music tab inside a Chromium browser all day just to play their own FLAC collection. Supersonic replaces that overhead with a focused Go desktop client pairing **Fyne v2** native GPU-backed widgets with **libmpv** (via `go-mpv`) audio decoding—zero Electron, zero Wails, and zero embedded WebView.\n\n### Server Compatibility & Audio Stack\nConnecting smoothly to **Subsonic, OpenSubsonic, Navidrome, and Jellyfin** APIs, Supersonic gathers album artwork grids, composer and artist browsing, genre filters, instant search, smart playlists, favorites, star ratings, and multi-server switching into one clean native window. Users can also scrobble listens back to their server automatically while keeping track of recently added releases. On the playback side, `libmpv` delivers true **gapless playback**, ReplayGain loudness normalization, direct-play or server-side transcoding selection, local artwork caching, synchronized lyrics display, flexible play-queue editing, and OS media-key integration including Linux MPRIS. Official native binaries ship cleanly across Linux, macOS, and Windows for both X86-64 and ARM64 desktop hardware, keeping multi-terabyte collections pleasant to browse daily."
     },
     "zh": {
       "tagline": "基于 Go 与 Fyne 的轻量 Subsonic / Navidrome / Jellyfin 桌面音乐客户端",
-      "description": "Supersonic 使用 Go、Fyne 与 libmpv 构建，原生支持无缝播放、专辑墙与低内存占用，覆盖三平台桌面端。"
+      "description": "不少自建了私人音乐服务的用户，日常听歌却不得不常年在浏览器里挂着一个常驻标签页。Supersonic 用轻量高效的原生界面框架结合口碑极佳的本地音频解码库打造桌面播放器，在毫无网页套壳与浏览器内核依赖的前提下，为自托管无损曲库补齐了专注流畅的听歌入口，让桌面聆听回归纯粹舒适。\n\n### 协议兼容与播放特性\n它全面兼容主流开源自托管音乐接口协议，将大尺寸专辑封面墙、艺术家与作曲家索引、即时检索、智能歌单、星标评分、听歌记录回传以及多服务器快速切换收敛进清爽窗口之中。借助直连的底层解码管线，播放器原生实现真正的无缝曲目衔接、响度均衡、原码直出或服务端按需转码、本地封面缓存、同步歌词滚动以及系统媒体键响应。官方发布包覆盖主流三大桌面系统，原生支持 X86-64 与 ARM64 处理器架构。彻底告别浏览器标签休眠与多余进程消耗。"
     }
   }
 }

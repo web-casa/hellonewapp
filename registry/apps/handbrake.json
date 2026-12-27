@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Open-source native video transcoder for Linux, Windows, and macOS",
-      "description": "HandBrake converts video from nearly any format to modern codecs with hardware encoding support. Active GUIs use GTK4 on Linux, WPF on Windows, and AppKit on macOS with zero embedded WebView."
+      "description": "HandBrake pairs a unified C transcoding core with genuinely native desktop shells on every major OS—avoiding the sluggish cross-platform web wrapper trend altogether. Under the hood, battle-tested FFmpeg, x264, x265, SVT-AV1, and libvpx pipelines decode and compress nearly any video container, while each platform ships its own native GUI alongside a scriptable `HandBrakeCLI` for automated batch pipelines.\n\n- **Linux**: GTK4 (4.6 or newer) interface integrating cleanly with GNOME and tiling desktops.\n- **Windows**: Native WPF frontend supporting X86-64 and ARM64 desktop hardware.\n- **macOS**: AppKit interface tuned cleanly for Apple Silicon and Intel Macs.\n\nBatch queueing supports constant-quality RF encoding, two-pass bitrate targeting, dynamic frame-rate handling, and hardware acceleration via NVIDIA NVENC, Intel Quick Sync Video, Apple VideoToolbox, and AMD VCN. Essential post-processing covers subtitle burn-in, soft subtitle muxing, chapter markers, automatic cropping, deinterlacing and denoising filters, and lossless multi-track audio passthrough. Ready-made device, archive, and web presets help newcomers compress home videos reliably while leaving granular encoder controls, tune profiles, color-depth toggles, and advanced flags accessible to compression specialists. Cross-platform builds remain completely free of embedded browser engines."
     },
     "zh": {
       "tagline": "使用 GTK4 / WPF / AppKit 原生界面的开源跨平台视频转码器",
-      "description": "HandBrake 在 Linux 采用 GTK4、Windows 采用 WPF、macOS 采用 AppKit 原生界面，支持主流视频格式与硬件加速转码，零内嵌 WebView。"
+      "description": "HandBrake 采用罕见而扎实的分层架构：底层压制引擎由 C 语言统一维护，串联起多款久经考验的开源音视频编解码库；顶层界面则在三大桌面操作系统分别打造真正的原生外壳，并额外附带便于服务器脚本调用的命令行版本，杜绝内嵌浏览器带来的额外开销。\n\n具体分工上，Linux 端遵循现代开源桌面规范，Windows 端采用原生界面并兼容 X86-64 与 ARM64 处理器，苹果桌面端则深度贴合系统框架。工作流支持批量队列压制、恒定质量因子调节、二次码率分配，并可直接调用主流显卡与处理器内置的硬件编码加速单元。此外还集成硬字幕烧录与软字幕封装、章节保留、画面裁边、反交错与降噪滤镜以及多音轨无损直通，既方便普通用户套用预设快速归档影片，也为专业玩家敞开细致编码调优空间。无论是整理家庭录像、压缩教学课程，还是构建服务器自动化转码流水线，都能保持高效与透明。"
     }
   }
 }

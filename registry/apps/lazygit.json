@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Simple terminal UI for everyday Git commands",
-      "description": "lazygit brings interactive staging, rebasing, cherry-picking, stash management, and diff browsing into a fast single-binary Go TUI with zero browser runtime."
+      "description": "`lazygit` organizes everyday Git work inside a cohesive split-pane terminal interface written in Go on top of `gocui`. Dedicated panels keep repository status, staged and unstaged files, local and remote branches, the visual commit graph, tags, reflogs, and stashes visible at once—letting you navigate every corner by keyboard rather than juggling half-remembered flags or switching out to a separate desktop app.\n\nFine-grained staging is where it shines: jump straight into the diff pane to toggle individual lines, select arbitrary ranges, build custom patches across commits, or discard stray hunks cleanly before committing. Complex history chores—such as interactive rebase reordering, squashing, fixup autosquash, cherry-picking across branches, bisecting regressions, managing worktrees, and resolving conflict markers—flow naturally through single-keystroke menus, backed by convenient undo and redo powered by Git's reflog. Every action delegates transparently to your system `git` binary and appears inside a live command log panel so nothing feels hidden or magical. YAML configuration unlocks custom keybindings, bespoke shell commands, and external diff pagers like `delta` or `difftastic`. Portable single binaries support Linux, macOS, Windows, and headless SSH servers on X86-64 and ARM64."
     },
     "zh": {
       "tagline": "面向日常 Git 操作的高速 Go 终端 TUI 客户端",
-      "description": "lazygit 以单二进制 Go TUI 提供交互式暂存、变基、挑拣与差异浏览，零浏览器运行时开销。"
+      "description": "`lazygit` 使用 Go 与 `gocui` 将日常高频 Git 操作整合进结构清晰的多栏联动终端界面。工作区状态、已暂存与未暂存文件、本地及远端分支、可视化提交图谱、标签、reflog 与储藏列表同屏呈现，只需简洁快捷键即可在面板之间往返切换，不必频繁离开终端或反复查阅复杂的命令行参数。\n\n精细化暂存是它最受青睐的能力：进入差异面板后可直接按单行、选定区间或整块 hunk 完成暂存与丢弃。对于平时容易出错的历史整理工作——例如交互式变基重排、squash 与 fixup 合并、跨分支挑拣提交、二分排查回归、管理 worktree 以及处理冲突标记——都能在就地菜单里高效完成。更重要的是，所有动作都透明调用宿主机安装的真实 `git` 程序，并在命令日志窗格实时回显具体指令，避免黑盒封装带来的理解断层。通过 YAML 配置文件还可以自定义快捷键、挂载外部脚本命令，或接入 `delta` 与 `difftastic` 等差异渲染器。单文件发行版适配 X86-64 与 ARM64 下的主流系统及无图形 SSH 主机。"
     }
   }
 }

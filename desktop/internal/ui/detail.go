@@ -244,10 +244,10 @@ func (m *Model) about(a App, d *hellonewappsdk.AppDetail, rel *hellonewappsdk.Re
 	ui.Row().Style(fill, s.Gap(40), s.Align(s.Start)).Children(func() {
 		ui.Column().Style(s.Grow(1), s.MinWidth(0), s.Gap(12)).Children(func() {
 			ui.Text(m.tr("About", "简介")).Style(tTitle)
-			ui.Text(d.DescriptionMd).Style(s.FontSize(15), s.LineHeight(1.6), s.TextColor(cInk2))
+			ui.Text(plainMarkdown(d.DescriptionMd)).Style(s.FontSize(15), s.LineHeight(1.6), s.TextColor(cInk2))
 			if d.EditorialReviewMd != "" {
 				ui.Text(m.tr("Editor’s note", "编辑评语")).Style(tStrong, s.Margin(8, 0, 0, 0))
-				ui.Text(d.EditorialReviewMd).Style(tBody)
+				ui.Text(plainMarkdown(d.EditorialReviewMd)).Style(tBody)
 			}
 		})
 		ui.Column().Style(s.Width(290), s.NoShrink(true)).Children(func() {
@@ -470,6 +470,13 @@ func (m *Model) security(a App, d *hellonewappsdk.AppDetail, assets []hellonewap
 				ui.Text(a.Security.Note).Style(tSmall, s.TextColor(cInk2))
 			})
 		}
+		ui.Column().Style(fill, s.Background(cSunken), s.BorderWidth(1), s.BorderColor(cLine), s.Radius(10), s.Padding(12, 14), s.Gap(3)).Children(func() {
+			ui.Text(m.tr("Disclaimer", "安全提示")).Style(tSmall, s.FontWeight(s.Medium), s.TextColor(cInk))
+			ui.Text(m.tr(
+				"This report is generated from automated signature checks, threat-intelligence hash lookups, and sandboxed static scans on the day tested. It is for reference only and cannot 100% guarantee software safety. Verify the official publisher and SHA-256 checksum before running.",
+				"本报告基于检测当天的签名校验、哈希威胁情报与隔离沙箱静态扫描结果自动生成，仅供参考，无法 100% 保障软件安全程度。下载与运行前请自行核实开发者官方来源与 SHA-256 校验和。",
+			)).Style(tSmall, s.TextColor(cInk2))
+		})
 	})
 }
 

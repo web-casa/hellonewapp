@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Fast multi-threaded duplicate, similar image, and junk file finder",
-      "description": "Czkawka is written in memory-safe Rust with native GTK4 and Slint GUIs plus a headless CLI. It scans drives quickly for duplicate files, empty folders, similar images, videos, and broken files."
+      "description": "Disk clutter builds up silently across terabytes of camera backups, downloads, and NAS shares, where single-threaded cleanup scripts grind to a halt. Czkawka tackles the job with multithreaded, memory-safe Rust core logic (`czkawka_core`) shared cleanly across three native entry points—a classic **GTK4** desktop app, a modern **Slint** frontend named **Krokiet**, and a headless CLI—all licensed under MIT with zero WebView overhead.\n\n### What Czkawka Detects\n- **Exact duplicates**: Fast size grouping followed by partial-hash pre-filtering and full cryptographic or checksum verification (such as BLAKE3 or XXH3), avoiding wasted disk reads on unique files.\n- **Perceptual media matches**: Visually similar images across different resolutions, aspect ratios, or lossy formats using perceptual hashing, plus near-duplicate videos and audio tracks via acoustic fingerprints.\n- **Filesystem hygiene**: Empty folders, zero-byte files, oversized caches, temporary leftovers, invalid symlinks, broken media, and mismatched file extensions.\n\nPersistent scan caches dramatically accelerate repeat sweeps across sprawling photo libraries and external drives, while side-by-side previews, flexible glob exclusion rules, automatic keep-highest-resolution helpers, and trash-first deletion help prevent costly mistakes across Windows, macOS, and Linux."
     },
     "zh": {
       "tagline": "基于 Rust 与 GTK4 / Slint 的高速重复文件与垃圾清理工具",
-      "description": "Czkawka 使用 Rust 编写，提供 GTK4 与 Slint 原生图形界面及独立 CLI，高速查重文件、相似图片、空目录与损坏文件。"
+      "description": "当硬盘与网络存储里塞满多年累积的照片备份、重复下载和残余缓存时，单线程清理脚本往往慢得令人崩溃。Czkawka 采用多线程且内存安全的底层核心，同时驱动三套毫无网页内核开销的原生入口：传统桌面组件界面、新一代跨平台轻盈前端 Krokiet，以及适合定时脚本的无头命令行工具。\n\n### 核心扫描维度\n在精确查重环节，程序会先按文件大小初筛、再做局部哈希预过滤，最后执行完整校验，大幅节省海量磁盘读取开销。针对多媒体素材，它还能利用感知哈希找出不同分辨率或压缩格式的相似图片，并凭借声学指纹筛查重复视频与音频。除此之外，空目录、零字节文件、大文件、临时垃圾、失效软链接、损坏文件和异常扩展名都能一网打尽。内置缓存让二次扫描飞快，配合预览对比、路径排除规则与移入回收站机制，兼顾清理效率与数据安全。轻松为多年积压的素材盘腾出宝贵空间。"
     }
   }
 }

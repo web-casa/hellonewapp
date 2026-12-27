@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Fast, easy, and native BitTorrent client across desktop platforms",
-      "description": "Transmission keeps resource usage low with true native frontends on macOS (AppKit), Linux (GTK), and Windows/Linux (Qt), avoiding embedded browser engines in its desktop apps."
+      "description": "Transmission represents subtraction done right in desktop software. Rather than wrapping one generic cross-platform web skin around a BitTorrent engine, it pairs a shared C++ core (including BitTorrent v2 support in modern releases) with **genuinely native frontends tailored to each OS**: AppKit on macOS, GTK on Linux, and Qt on Windows and Linux. Every desktop build stays completely free of embedded browser engines, ad networks, telemetry prompts, and visual clutter.\n\nSensible defaults cover everyday torrenting without forcing marathon configuration sessions: magnet links, selective file priorities, encrypted peer handshakes, blocklist auto-updates, local peer discovery, watched-folder auto-imports, integrity verification, and quiet speed-limit schedules commonly known as turtle mode. Careful resource handling keeps laptops quiet on battery power while seeding in the background. For homelabs, routers, and always-on NAS boxes, `transmission-daemon` exposes the exact same C++ engine over HTTP JSON-RPC so CLI utilities such as `transmission-remote`, web consoles, and lightweight native remote GUIs can supervise long-running transfers cleanly from any workstation across X86-64 and ARM64 hardware, avoiding duplicated engine installs. Quiet background operation stays predictable across long uptimes."
     },
     "zh": {
       "tagline": "跨平台原生轻量 BitTorrent 客户端（Qt / GTK / AppKit）",
-      "description": "Transmission 在 macOS（AppKit）、Linux（GTK）与 Windows/Linux（Qt）分别提供原生客户端，内存占用低且不含内嵌浏览器引擎。"
+      "description": "Transmission 是桌面软件领域「减法哲学」的经典范本。它没有偷懒用一套千篇一律的网页外壳应付全平台，而是以统一的原生协议引擎为基础（现代版本已全面兼容新版种子协议），针对三大桌面系统分别打磨真正的本土原生前端：苹果端采用原生窗口框架，Linux 端贴合开源桌面规范，Windows 与 Linux 也提供经典跨平台控件版本，全程零内嵌浏览器、无广告位与多余弹窗，内存与电量控制向来克制稳健。\n\n默认配置开箱即用，无需繁琐折腾即可覆盖日常下载需求：磁力链解析、单文件优先级与选择性抓取、对等加密握手、黑名单自动更新、监控目录自动添加任务，以及贴心的分时段限速模式。在家庭服务器、软路由与网络存储设备上，独立的无头守护进程通过轻量远程调用接口暴露同一内核，方便命令行或桌面遥控端随时管理长期保种任务，日常挂机安静又省心。"
     }
   }
 }

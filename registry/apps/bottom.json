@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Customizable cross-platform graphical process and system monitor TUI",
-      "description": "bottom (btm) is a cross-platform Rust terminal system monitor with CPU, memory, disk, network, and temperature charts, shipping prebuilt binaries for x64, ARM64, LoongArch64, RISC-V64, and musl."
+      "description": "`bottom` (`btm`) is a cross-platform terminal system dashboard crafted in Rust with `ratatui` and `crossterm`, delivering crisp graphical telemetry without dragging in Node.js or Python monitor stacks. Inside a single screen, responsive Unicode Braille, block, or dot timelines chart per-core and aggregate CPU utilization, memory and swap pools, disk capacity and I/O rates, network receive/transmit bandwidth, hardware temperature sensors, and battery charge alongside a live, sortable process table.\n\nInteractive controls adapt easily to both quick glances and focused triage. You can temporarily maximize any widget to examine fine spikes, toggle process grouping or tree layouts, filter tasks with regex or smart-case queries, click columns with a mouse or navigate via Vim-style bindings, and send POSIX signals directly to runaway processes. Widget composition, refresh cadence, color palettes, and custom layouts persist neatly in `bottom.toml`, while optional flags tune units, retention windows, or basic display modes over older terminals. Prebuilt static musl and native binaries cover Linux, macOS, and Windows across X86-64, ARM64, LoongArch, and RISC-V—ideal for standardizing live diagnostics on mixed fleets."
     },
     "zh": {
       "tagline": "可定制的跨平台 Rust 终端系统与进程监控 TUI 工具",
-      "description": "bottom（btm）在终端提供 CPU、内存、磁盘、网络与温度监控图表，官方发行覆盖 x64、ARM64、LoongArch64、RISC-V64 与 musl。"
+      "description": "`bottom`（`btm`）是一款基于 Rust、`ratatui` 与 `crossterm` 打造的跨平台终端系统监控仪表盘。它摒弃了依赖 Node.js 或 Python 运行时的臃肿监控方案，直接用紧凑清晰的 Unicode 点阵、块状或圆点折线图在单屏内汇聚关键指标：包括各核心与整体 CPU 利用率、内存与交换空间占比、磁盘容量及读写速率、网络收发吞吐、硬件温度传感器、电池状态，以及支持实时排序与搜索的进程管理表格。\n\n交互设计兼顾快速总览与重点深挖：任意组件都可临时放大至全屏查看细微波动，进程视图支持按名称聚合与树状展开，过滤框兼容正则与智能大小写，同时支持鼠标点击列头与 Vim 风格键盘移动，并能直接向失控进程发送终止或挂起信号。面板网格排列、刷新间隔、单位显示和配色主题均可通过 `bottom.toml` 持久保存，也支持面向旧终端的兼容模式。官方发行包覆盖静态 musl 以及 X86-64、ARM64、LoongArch 和 RISC-V 多架构，方便在异构服务器与本地工作站间保持一致的实时排障体验。"
     }
   }
 }

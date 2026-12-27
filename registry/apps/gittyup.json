@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Fast graphical Git client written in C++ and Qt6",
-      "description": "Gittyup is a fork of GitAhead providing a native Qt6 Widgets interface for inspecting commit graphs, staging hunks, resolving merge conflicts, and managing repositories quickly without web runtimes."
+      "description": "Gittyup carries forward the practical foundation of GitAhead as an open-source, MIT-licensed graphical Git client authored in C++ with Qt6 Widgets. Reviewing its CMake build graph confirms direct linkage to core Qt6 desktop modules alone—no QtWebEngine, no Electron shell, and no background web runtime hovering behind your open repositories.\n\nLoading a repository with years of branching history reveals an interactive commit graph, inline blame annotations, searchable commit logs, branch tags, and hunk-level or line-level staging panes inside a compact tabbed desktop interface. Routine branch hygiene flows smoothly through guided native dialogs for rebasing, cherry-picking, stashing, creating tags, and resolving three-way merge conflicts without forcing developers to memorize obscure flag combinations. Submodules and Git LFS assets fit seamlessly alongside existing local SSH and HTTPS credential helpers.\n\nBecause Gittyup operates strictly offline against local repository state without demanding cloud logins, subscription gates, telemetry opt-outs, or background sync agents, it resonates strongly with engineers who prize privacy, predictable native desktop ergonomics, clean diff readability, and transparent version control across Windows, macOS, and Linux."
     },
     "zh": {
       "tagline": "基于 C++ 与 Qt6 Widgets 的轻量图形化 Git 客户端",
-      "description": "Gittyup 采用原生 Qt6 Widgets 界面提供提交图谱浏览、代码片段暂存、冲突解决与仓库管理能力，无浏览器运行时开销。"
+      "description": "Gittyup 继承自经典开源工具 GitAhead，使用 C++ 与原生 Qt6 Widgets 持续维护。核查构建脚本即可确认，它仅链接核心桌面模块，不含任何 QtWebEngine、Electron 或后台网页运行时，在追求轻量可控的开发者群体中口碑扎实。\n\n打开提交历史庞大的工程时，交互式提交图谱、行内责任人注释、高速日志检索、分支标签，以及按代码块或逐行暂存的差异视图，都会在紧凑的多标签窗口中清晰呈现。变基、拣选提交、暂存储藏、创建标签与三方冲突合并均配备引导清晰的原生对话框，同时良好兼容子模块与 Git LFS 大文件扩展，免去频繁记忆冷僻命令行参数的困扰。\n\n同样值得肯定的是它坚持离线优先原则：不强制注册云端账号，也不附带常驻同步服务或私有仓库限制，直接复用本地 Git 配置与系统 SSH、HTTPS 凭据助手。无论是 Windows、macOS 还是 Linux，注重隐私、可控性与简洁工作流的开发者都能借此获得稳健且信息密度恰当的桌面版本管理体验。"
     }
   }
 }

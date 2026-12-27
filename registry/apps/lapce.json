@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Lightning-fast native Rust code editor built with Floem",
-      "description": "Lapce is a fast, open-source code editor written in Rust using the native Floem GPU UI framework. It provides built-in LSP support, modal Vim editing, remote development over SSH, and native releases across all three desktop OSes."
+      "description": "Lapce explores how an open-source code editor can stay genuinely snappy both on local laptops and across high-latency remote Linux servers. Written in Rust under the Apache-2.0 license, it replaces heavyweight Chromium shells with Floem—a reactive native UI toolkit backed by winit and GPU acceleration—painting panes, diagnostics, and diff splits natively on Windows, macOS, and Linux.\n\n### Key Design Choices\n- **Sandboxed WASI plugins:** Instead of booting a sprawling Node.js extension host, Lapce executes plugins inside WebAssembly (WASI) sandboxes, improving safety boundaries, startup consistency, and cross-platform portability.\n- **Built-in SSH remote editing:** Connecting over SSH automatically launches a compact proxy process on the target host, keeping file trees, integrated terminal tabs, and LSP completions responsive without fragile network-mount hacks or slow disk sync layers.\n- **Modal fluency included:** Vim-style keybindings, syntax diagnostics, code lenses, command palettes, and side-by-side diff inspection arrive ready out of the box alongside standard desktop editing controls.\n\nFor engineers evaluating pure-Rust editor stacks, sandboxed extensibility, and native remote editing—especially across ARM64 laptops or headless cloud machines—Lapce offers an ambitious, lightweight alternative completely free of embedded browser overhead."
     },
     "zh": {
       "tagline": "基于 Rust 与 Floem 原生 GPU 框架的高速代码编辑器",
-      "description": "Lapce 采用 Rust 与 Floem 原生 GPU UI 框架开发，提供内置 LSP、Vim 模式编辑与远程 SSH 开发能力，覆盖三平台原生安装包。"
+      "description": "Lapce 聚焦一个很实在的工程命题：彻底告别浏览器外壳后，能否同时兼顾本地编辑的跟手度与高延迟远端开发的流畅感？这个采用 Rust 与 Apache-2.0 许可打造的开源编辑器，选用了响应式原生图形框架 Floem（基于 winit），在 Windows、macOS 与 Linux 上直接借助 GPU 绘制编辑区、诊断提示与并排差异分屏。\n\n在扩展机制方面，它摒弃了资源占用偏高的 Node.js 脚本宿主，转而让插件运行在跨平台 WebAssembly 沙箱模块内，权限边界更清晰且行为更具一致性。远程开发更是核心亮点：通过 SSH 连接目标服务器时，会自动在远端拉起轻量代理进程，使目录浏览、代码补全与内置终端保持接近本地的反馈节奏，免去繁琐的网络挂载配置。\n\n编辑器默认提供模态键位模式、语义诊断、代码透镜、命令面板与并排差异对比，同时也保留常规桌面操作习惯。如果你关注纯 Rust 工具链、重视插件隔离安全性，或经常在 ARM64 笔记本上直连云服务器修改代码，它提供了一条清晰且克制的开源路线。"
     }
   },
   "replaces": [

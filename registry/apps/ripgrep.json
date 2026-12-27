@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Line-oriented recursive regex search CLI written in Rust",
-      "description": "ripgrep (rg) recursively searches directories for regex patterns while respecting gitignore rules. It ships fast static musl, Windows x64/ARM64, macOS, and RISC-V64 binaries with zero GUI overhead."
+      "description": "ripgrep (`rg`) brings linear-time regular expression search to the terminal by pairing Rust's `regex` finite-automata engine with SIMD literal scanning. Unlike traditional recursive tools that drag build artifacts, cache folders, and VCS internals into search output, `rg` reads `.gitignore`, `.ignore`, and `.rgignore` files automatically while skipping hidden dotfiles and binary content. That default restraint keeps results sharp even inside sprawling polyglot monorepos.\n\n- Parallel directory traversal spreads filesystem work across available CPU cores via the `ignore` crate.\n- Practical flags cover smart-case matching (`-S`), curated file-type presets (`-t`), glob rules (`-g`), multiline search (`-U`), replacement previews (`-r`), and `--json` event streams built for editors and scripts.\n- Opt-in PCRE2 support (`-P`) unlocks lookarounds and backreferences whenever standard finite-automata expressions are insufficient, and `-uuu` lifts all ignore, hidden, and binary restrictions at once.\n\nripgrep also supports compressed file inspection (`-z`) and flexible output formatting such as file lists (`-l`) or match counts (`-c`). Prebuilt static musl and native binaries cover Linux, macOS, and Windows across X86-64, ARM64, and RISC-V environments with zero runtime dependencies, making it straightforward to embed inside minimal containers, CI runners, and remote jump hosts."
     },
     "zh": {
       "tagline": "Rust 编写的极速递归正则命令行搜索工具",
-      "description": "ripgrep（rg）默认遵循 gitignore 规则高速递归检索文本，提供 musl 静态包、Windows x64/ARM64、macOS 与 RISC-V64 二进制。"
+      "description": "ripgrep（`rg`）将 Rust 的有限自动机正则引擎与 SIMD 字面量预扫描结合起来，从根本上避免传统回溯引擎在复杂表达式或长行文本上的性能塌陷。在日常检索大型代码仓库时，它默认读取各级目录的 `.gitignore`、`.ignore` 和 `.rgignore` 规则，自动跳过版本库元数据、依赖目录、隐藏点文件以及二进制文件，无需再反复拼接冗长的排除路径参数。\n\n- 底层借助 `ignore` 组件并发遍历目录树，充分释放多核存储与读取吞吐能力。\n- 内置智能大小写切换（`-S`）、按语言预设过滤（`-t`）、灵活通配符（`-g`）、跨行匹配（`-U`）、仅预览不落盘的替换模拟（`-r`），以及便于编辑器、代码代理和自动化脚本解析的 `--json` 结构化事件流。\n- 遇到环视、反向引用等高级语法时可按需开启 `-P`（PCRE2）；排查受忽略文件或编译产物时，叠加 `-u` 至 `-uuu` 即可逐级放宽过滤。\n- 支持配合 `-l` 列出命中文件名、`-c` 统计匹配行数，并可通过 `-z` 直接检索常见压缩文本文件。\n\n发行包涵盖静态 musl 与原生单文件可执行程序，适配 Linux、macOS 和 Windows 下的 X86-64、ARM64 与 RISC-V 架构，不依赖任何外部运行时或解释器，既适合开发者本地高频使用，也能零成本放入最小化容器镜像、持续集成任务节点和无图形远端主机中。"
     }
   }
 }

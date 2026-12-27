@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Feature-rich native Qt6 BitTorrent client with libtorrent",
-      "description": "qBittorrent provides a native C++/Qt6 desktop interface on top of libtorrent with zero ads, sequential downloading, RSS automation, IP filtering, and an integrated torrent search engine."
+      "description": "qBittorrent strips commercial clutter—bundled installers, banner ads, and embedded browser panes—away from desktop BitTorrent downloading. Built directly with C++ and Qt6 Widgets on top of libtorrent-rasterbar, it delivers full BitTorrent v1 and v2 hybrid support alongside DHT, PEX, LSD, MSE/PE protocol encryption, and sequential downloading for previewing media while transfers are still in flight.\n\n### Core Protocol & Automation\nBeyond basic magnet links, selective file priorities, and queue controls, qBittorrent includes a built-in RSS reader with regex auto-download rules, P2P and DAT IP blocklists, scheduled bandwidth limits, category-based save paths, and a practical torrent creator. Granular per-interface network binding halts traffic immediately if a VPN tunnel disconnects, reducing accidental exposure on untrusted networks. An optional plugin-based search engine queries public trackers from one unified tab without spawning an internal browser, while operators managing headless boxes or home NAS servers can switch to `qbittorrent-nox` and administer the exact same libtorrent engine over an integrated HTTP Web UI. Official and community native desktop builds cover Windows, macOS, and Linux across X86-64 and ARM64 platforms."
     },
     "zh": {
       "tagline": "基于 C++ 与 Qt6 的无广告跨平台 BitTorrent 客户端",
-      "description": "qBittorrent 基于 libtorrent 与原生 Qt6 Widgets 构建，无广告干扰，支持顺序下载、RSS 自动订阅与 IP 过滤。"
+      "description": "qBittorrent 将桌面端种子下载从广告弹窗、捆绑安装与浏览器套壳中解放出来，在成熟的 libtorrent 引擎之上以原生界面提供纯粹体验。它完整支持新版混合种子协议、分布式节点发现、对等连接加密，以及方便边下边看的顺序下载与首尾优先策略。\n\n### 进阶下载与远程控制\n面向重度下载场景，软件内置支持正则匹配的订阅自动抓种规则、黑名单地址过滤、分时段限速计划、分类保存路径与种子制作工具。高级设置中可将传输流量直接绑定到指定虚拟网卡，一旦代理隧道意外断开便会立刻停止收发，有效降低网络泄漏风险。若需聚合检索资源，可启用可扩展搜索插件；部署在无桌面环境的家庭服务器或网络存储设备时，还能改用无头守护版本，通过轻量网页控制台远程调度全部任务。发行包完整覆盖三大主流桌面平台并兼容 X86-64 与 ARM64 处理器架构。日常长期挂机稳定可靠，省去繁琐维护。"
     }
   }
 }

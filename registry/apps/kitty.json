@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Cross-platform GPU-based terminal emulator with SSH kitten",
-      "description": "kitty offloads rendering to the GPU via GLFW and OpenGL and ships fast Go-based kittens including ssh kitten for automatic terminfo copying and shell integration on Linux and macOS."
+      "description": "Engineered specifically for Unix workstations rather than lowest-common-denominator portability, kitty pairs a tight C rendering engine over GLFW and OpenGL with fast Go-based built-in utilities—called kittens—plus Python extensibility for custom workflows. Released under GPL-3.0-only, it targets Linux and macOS natively without an embedded WebView or QtWebEngine layer.\n\n### Standout Capabilities\n- **Protocol leadership:** kitty pioneered a widely adopted terminal graphics protocol for sharp inline image previews alongside an enhanced keyboard protocol that cleanly separates tricky modifier chords for modal editors like Neovim.\n- **Frictionless remote hops:** Its bundled `ssh` kitten propagates terminfo entries and caches shell integration scripts on remote Unix machines automatically, removing common backspace or color glitches on fresh hosts.\n- **Built-in orchestration:** Tab bars, flexible split layouts, programming ligatures, session files, and scriptable remote control over Unix sockets ship ready without installing external multiplexers.\n\nBy intentionally declining to maintain a Windows native port, kitty concentrates its engineering budget on Wayland, X11, and Cocoa display stacks. Developers operating across Linux desktops, macOS laptops, and remote servers gain remarkable text fidelity, fast keyboard ergonomics, and programmable layouts."
     },
     "zh": {
       "tagline": "基于 GLFW 与 OpenGL 的跨平台 GPU 终端模拟器，内置 SSH kitten",
-      "description": "kitty 通过 GLFW/OpenGL 进行 GPU 加速渲染，并附带 Go 编写的高速 kitten 工具（含自动同步 terminfo 的 SSH 工具），支持 Linux 与 macOS。"
+      "description": "kitty 并不追求面面俱到的全平台通吃，而是把全部精力投入 Linux 与 macOS 上的 Unix 桌面体验。它采用 C 语言与 OpenGL 驱动紧密的核心渲染循环，搭配 Go 编写的高速内置扩展工具及 Python 自定义接口，遵循 GPL-3.0-only 开源协议，完全不含内嵌网页引擎或 QtWebEngine 组件。\n\n在协议创新方面，它率先推动了两项影响深远的标准：支持高清内联图片渲染的终端图形协议，以及能让 Vim 或 Neovim 精确区分复杂修饰键组合的增强键盘协议。内置的 `ssh` 扩展工具尤为省心，登录新服务器时会自动同步终端能力描述文件并缓存外壳集成脚本，大幅减少退格键失灵、快捷键失效或配色错乱等老毛病。\n\n此外，标签页、多布局分屏、字体连字、会话快照与基于本地套接字的脚本遥控均已内置，无需额外依赖外部复用器。主动舍弃原生 Windows 构建，使维护团队得以深耕 Wayland、X11 与 Cocoa 显示管线，为 Unix 工程师与系统管理员带来细腻清晰的字体排版与高效的键盘流体验。"
     }
   },
   "replaces": [

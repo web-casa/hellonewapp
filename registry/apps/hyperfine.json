@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Statistical command-line benchmarking tool written in Rust",
-      "description": "hyperfine runs repeated command benchmarks with warmup runs, outlier detection, parameterized inputs, and CSV/JSON/Markdown exports across Windows, macOS, and Linux."
+      "description": "`hyperfine` turns casual shell timing into disciplined, reproducible statistical benchmarking. Rather than trusting a single noisy `time` invocation, it runs automated `--warmup` iterations to stabilize operating-system page caches, executes a configurable batch of timed runs, flags statistical outliers, and reports mean, standard deviation, min/max bounds, and relative speedup factors whenever multiple commands are compared head-to-head.\n\nExperiment hygiene is built right into its lifecycle hooks. Use `--setup` once per benchmarked command, `--prepare` to reset caches or regenerate input fixtures between samples without polluting measurements, `--conclude` to validate exit output, `--cleanup` to remove scratch artifacts afterward, and `--shell=none` (`-N`) to bypass shell spawning when timing fast executables directly. Parameterized sweeps via `-P` and `-L` make evaluating compiler flags, thread counts, or input sizes effortless across a single matrix, while built-in exporters write Markdown tables, JSON, CSV, AsciiDoc, or Org-mode reports ready for pull requests or engineering notes. Shipped as a standalone Rust binary for Linux, macOS, and Windows across X86-64 and ARM64, `hyperfine` drops cleanly into local tuning loops and CI performance checks."
     },
     "zh": {
       "tagline": "支持预热与统计分析的 Rust 命令行基准测试工具",
-      "description": "hyperfine 自动执行预热运行、异常值检测与参数化命令对比，支持导出 CSV、JSON 与 Markdown 报告。"
+      "description": "`hyperfine` 将日常随手敲下的 `time` 测速升级为可复现的统计级命令行基准测试。它不再轻信容易受偶发抖动影响的单次耗时，而是自动执行 `--warmup` 预热轮次让操作系统页缓存趋于稳定，再按设定次数重复采样、自动标记异常离群值，输出平均值、标准差以及最短与最长耗时范围，并在同时对比多条命令时直接给出清晰的相对加速比和波动估算。\n\n为了保证对照实验干净严谨，工具提供了完整的生命周期钩子：`--setup` 在每组命令开始前一次性准备环境，`--prepare` 在每次正式采样前重置状态（耗时不计入结果），`--conclude` 负责收尾校验，`--cleanup` 清理临时产物，而 `--shell=none`（`-N`）可在测量短命令时直接绕过子 Shell 启动开销。借助 `-P` 与 `-L` 参数扫描，可以一次遍历不同编译选项、线程数或输入规模，快速比较多种方案的真实吞吐差异；测试结果能直接导出为 Markdown 表格、JSON、CSV、AsciiDoc 或 Org-mode 文档，方便附入合并请求说明与长期回归档案。跨平台单文件覆盖 X86-64 与 ARM64 下的主流桌面操作系统。"
     }
   }
 }

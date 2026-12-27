@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "cat clone with syntax highlighting and Git integration",
-      "description": "bat enhances terminal file viewing with syntax highlighting for dozens of languages, Git diff gutter marks, automatic paging, and static single-binary builds across Windows, macOS, and Linux."
+      "description": "`bat` acts as a dual-mode `cat` replacement: expressive and legible for human eyes inside an interactive terminal, yet completely invisible inside shell pipelines. When stdout points to a TTY, it renders source code, configuration files, and documentation through the `syntect` TextMate grammar engine—adding line numbers, subtle file headers, optional Git diff gutter marks showing added, modified, or removed lines, non-printable character visualization (`-A`), and automatic paging via `less`. The moment output is piped or redirected to another file, all formatting steps aside and raw untouched bytes flow straight through.\n\nCustomization stays straightforward and composable. You can pick light or dark truecolor themes, trim chrome via `--style`, force a parser with `-l`, highlight specific line ranges using `-r`, or load third-party TextMate syntax definitions compiled with `bat cache --build`. Beyond ad-hoc reading, `bat` slots neatly into `MANPAGER` for structured, readable manual pages and serves as a fast syntax-aware preview backend for `fzf`, `ripgrep`, or shell wrappers. Compiled into a single Rust executable across X86-64 and ARM64 on Linux, macOS, and Windows, it brings zero daemon overhead to local workstations and remote SSH sessions alike."
     },
     "zh": {
       "tagline": "带语法高亮与 Git 变更提示的增强型 cat 命令行工具",
-      "description": "bat 为终端文本查看提供多语言语法高亮、Git 行号状态提示与自动分页，并发行跨平台单文件二进制。"
+      "description": "`bat` 为终端查看文本设计了一套非常克制的“双态”行为：当标准输出连接交互式终端时，它补齐行号、文件头分隔栏、多语言语法高亮、标示新增修改与删除状态的 Git 边栏，以及用于排查制表符、行尾空格与混合换行符的不可见字符视图（`-A`），并在内容超出屏幕高度时自动唤起 `less` 分页；一旦输出被重定向到文件或接入管道，它会立即收起全部边框、行号与颜色控制码，像原生 `cat` 一样原样透传纯字节流，不破坏任何既有脚本。\n\n语法解析由 `syntect` 引擎与 TextMate 语法包驱动，支持按深浅终端背景切换真彩色配色、用 `--style` 自由裁剪界面元素、用 `-l` 手动指定文件语言、用 `-r` 截取指定行区间查看，也可以通过 `bat cache --build` 编译自己的语法和主题缓存。在日常工具链中，它既能作为 `MANPAGER` 让系统手册页层次分明，也常充当 `fzf` 与 `ripgrep` 的实时彩色预览后端，还能配合 `--diff` 只聚焦展示改动行附近上下文。跨平台单文件 Rust 二进制覆盖 X86-64 与 ARM64 下的 Linux、macOS 与 Windows，无需后台服务或解释器依赖。"
     }
   }
 }

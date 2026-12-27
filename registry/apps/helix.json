@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Post-modern modal terminal text editor with built-in LSP and tree-sitter",
-      "description": "Helix is a terminal modal code editor inspired by Kakoune and Neovim with built-in tree-sitter syntax highlighting, multiple selections, and Language Server Protocol support out of the box."
+      "description": "`Helix` (`hx`) reimagines modal terminal code editing around a cohesive, batteries-included Rust core built directly on `helix-tui` and `crossterm`. Taking inspiration from Kakoune's selection-first model—highlight one or more regions first, then invoke an editing command—it elevates multiple cursors to a first-class primitive baked into everyday movement, regex filtering, refactoring, and formatting instead of bolting them on later.\n\nImmediately after installation, bundled Tree-sitter grammars deliver resilient syntax highlighting, smart indentation, and structural AST text-object motions alongside built-in fuzzy pickers for files, buffers, diagnostics, and workspace symbols. A native Language Server Protocol client wires up autocomplete, hover docs, inlay hints, code actions, and workspace renames, complemented by integrated DAP debugging hooks, keyboard macros, registers, and helpful pop-up keybinding hints for discoverability. Configuration stays concise inside two TOML files (`config.toml` and `languages.toml`), avoiding brittle plugin-manager lockfiles or scripting glue, while `hx --health` reports missing language servers at a glance and `tutor` helps newcomers practice selection workflows quickly. Prebuilt binaries ship for Linux, macOS, and Windows across X86-64 and ARM64—delivering consistent IDE-caliber editing locally and over headless SSH."
     },
     "zh": {
       "tagline": "内置 LSP 与 tree-sitter 的现代终端模态代码编辑器",
-      "description": "Helix 是受 Kakoune 与 Neovim 启发的 Rust 终端编辑器，开箱即用内置 tree-sitter 语法分析、多光标选择与 LSP 支持。"
+      "description": "`Helix`（`hx`）以“开箱即用、零插件堆砌”为设计宗旨，基于 Rust、`helix-tui` 与 `crossterm` 重塑现代模态终端代码编辑器。它吸收了 Kakoune 的“先选后动”（selection-first）编辑语法，先选中文本或语法节点再执行操作，并将多光标能力作为原生底层原语贯穿正则匹配筛选、移动、重命名与修改动作，所见即所得地降低盲操作失误。\n\n安装完成即可直接体验内置 Tree-sitter 语法解析带来的精准高亮、智能缩进与结构化文本对象跳转，以及面向文件、缓冲区、诊断信息和工作区符号的模糊选择器。原生 LSP 客户端开箱支持自动补全、悬浮文档、内联类型提示、代码动作与跨文件重命名，并内置 DAP 调试支持、寄存器、键盘宏录制与实时按键弹窗提示。日常定制只需维护 `config.toml` 与 `languages.toml` 两个精简文件，免去繁琐的插件管理器依赖锁与脚本维护负担；运行 `hx --health` 还能一键核查当前语言的服务端安装状态。官方构建覆盖 X86-64 与 ARM64 下的主流系统，在本地开发机与无图形 SSH 服务器间都能获得一致体验。"
     }
   }
 }

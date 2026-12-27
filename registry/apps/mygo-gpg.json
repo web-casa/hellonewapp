@@ -23,16 +23,18 @@
       "url": "https://github.com/web-casa/mygo-gpg"
     }
   ],
-  "categories": ["security"],
+  "categories": [
+    "security"
+  ],
   "replaces": [],
   "localizations": {
     "en": {
       "tagline": "Zero-external-binary OpenPGP vault, crypto workbench, and RPM/APT signer",
-      "description": "Cross-platform OpenPGP v4 and v6 post-quantum vault built with Go 1.27 (CGO_ENABLED=0) and MyGo Native GPU UI, supporting native hardware unlock and pure-Go RPM/DEB signing."
+      "description": "Managing OpenPGP keys and signing Linux repository packages traditionally forces engineers to glue together fragile shell invocations around external `gpg` binaries and system pinentry daemons. mygo-gpg consolidates those high-trust workflows inside a single self-contained desktop vault written in Go 1.27 and statically compiled using `CGO_ENABLED=0 -tags mygo_noinspector`.\n\nBuilt atop MyGo Native GPU UI with zero embedded webview windows, the application natively implements OpenPGP v4 as well as next-generation v6 post-quantum key formats—removing every external CLI dependency across target systems. Core cryptographic chores stay unified inside one focused workbench: inspecting and organizing keyrings, encrypting or decrypting sensitive payloads, unlocking vaults through native hardware keys, and verifying or generating detached signatures directly in pure Go.\n\nPackage maintainers also gain built-in pure-Go RPM and APT/DEB signing pipelines, eliminating platform-specific shell scripts and fragile toolchain setups across CI and build hosts. Released under the MIT license for cross-platform deployment, mygo-gpg fits security-conscious engineers, open-source maintainers, and release automation teams who want auditable, reproducible, zero-external-binary cryptography inside a crisp, dependable, fully self-contained native desktop interface across operating systems."
     },
     "zh": {
       "tagline": "零外部依赖的 OpenPGP 保险库、加解密工作台与 RPM/APT 签名器",
-      "description": "基于 Go 1.27（CGO_ENABLED=0）与 MyGo Native GPU UI 构建的跨平台 OpenPGP v4/v6 后量子保险库，支持硬件密钥解锁与纯 Go RPM/DEB 签名。"
+      "description": "管理 OpenPGP 密钥并为 Linux 软件仓库签署包文件，过去往往需要拼接一串脆弱的命令行脚本，并强依赖外部可执行文件与系统弹窗守护进程。mygo-gpg 将这套高敏感度工作流收拢进高度自包含的桌面保险库，使用 Go 1.27 开发，并通过静态编译彻底消除运行时外部 CLI 依赖。\n\n界面层基于原生 GPU 图形框架 MyGo 直接绘制，完全不包含任何内嵌网页窗口；密码学核心则由纯 Go 原生实现，同时兼容传统 v4 与面向后量子时代的 v6 密钥格式。日常密钥环维护、文件加解密、硬件密钥原生解锁以及分离签名生成与校验均集中于同一工作台内完成，免去在多个工具之间反复切换的摩擦。\n\n针对发行版与软件打包维护者，程序还内置了纯 Go 实现的 RPM 与 APT/DEB 软件包签名流程，减少跨构建机维护外部签名环境的麻烦。项目采用 MIT 开源许可，非常适合看重供应链简洁度、可审计性与原生交互效率的安全工程师与发布团队。"
     }
   }
 }

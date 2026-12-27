@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Fast, minimalist cross-platform Rust image viewer and editor",
-      "description": "Oculante is a lightweight native image viewer and basic editor built with Rust, notan, and egui. It opens large image formats rapidly and offers cropping, color inspection, and lossless edits without web bloat."
+      "description": "Oculante rejects the sprawling catalog-import model of heavy photo suites and returns to what a default image viewer should do: open almost any image on double-click and respond fluidly on the GPU. Crafted in Rust using `notan` and the immediate-mode `egui` UI library, it completely avoids embedded browsers, background indexers, telemetry daemons, and clunky sidecar databases under a clean MIT license.\n\nBroad format coverage spans PNG, JPEG, WebP, AVIF, GIF, TIFF, HDR, BMP, TGA, flattened PSD previews, and a wide range of camera RAW files, making it equally handy for photographers, designers, and graphics programmers. Beyond smooth pan-and-zoom inspection, Oculante equips users with R/G/B/A color-channel isolation, pixel coordinate and RGBA value eyedroppers, histogram readouts, EXIF metadata inspection, and side-by-side image comparisons. A compact non-destructive sidebar handles everyday tweaks—cropping, rotation, brightness, contrast, LUT adjustments, resizing, animation playback controls, frame stepping, batch format conversion, and experimental background removal—without leaving the viewer, shipping natively across Windows, macOS, and Linux desktops with X86-64 and ARM64 compatibility. Every interaction stays keyboard-friendly and free of cloud accounts."
     },
     "zh": {
       "tagline": "基于 Rust、notan 与 egui 的极速跨平台原生图片浏览器",
-      "description": "Oculante 采用 Rust 与 egui 构建，启动迅捷，支持多种常见与专业图像格式浏览、色彩分析与基础裁剪编辑。"
+      "description": "Oculante 抛弃了大型相册软件「先导入建库、再慢慢浏览」的沉重模式，回归默认看图器应有的直接与敏捷。它采用内存安全的原生语言结合即时模式图形界面打造，遵循宽松开源协议，零网页内核、无后台常驻索引服务，双击图片即刻在显卡管线上顺滑呈现，非常适合设为系统默认看图工具，随时随地即开即看。\n\n格式覆盖面十分宽广，除了常见网页与摄影格式外，还兼容高动态范围图像、专业分层文件预览以及多种相机原始底片。除流畅缩放漫游外，工具还内置红绿蓝与透明单通道隔离、像素坐标与色值取样器、直方图统计、拍摄元数据查阅及双图并排对比，方便设计师与图形工程师核验渲染素材。侧边栏则整合了裁剪、旋转、明暗对比调色、色彩查找表、缩放、批量格式转换与实验性去背等轻量非破坏编辑功能，覆盖三大主流桌面系统。日常查图高效又清爽。"
     }
   }
 }

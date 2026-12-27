@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "No-nonsense native GPU GUI client for Neovim",
-      "description": "Neovide is a lightweight cross-platform graphical frontend for Neovim written in Rust with Skia GPU rendering, smooth cursor/scroll animations, ligatures, and native IME handling without a browser engine."
+      "description": "Neovide makes one architectural promise and honors it strictly: it is a graphical frontend for Neovim, never a competing standalone IDE. Speaking directly to an unmodified Neovim server over RPC, it preserves every Lua plugin, Lazy.nvim profile, Tree-sitter query, LSP client, and DAP debugger setup untouched while lifting typography and animation beyond traditional terminal grid limits.\n\nWritten in Rust on top of Skia, glutin, and winit, Neovide draws frames directly through the GPU with zero Electron or system WebView dependencies. Multi-grid UI support renders floating completion menus, command-line overlays, popup documentation, and split borders cleanly with crisp retina scaling across macOS, Windows, and Linux. Signature cursor trails, smooth scroll physics, programming ligatures, floating shadows, and native OS input method (IME) handling make sustained reading and refactoring noticeably calmer on the eyes.\n\nRemote workflows fit naturally into the same design. Developers can attach Neovide straight to headless Neovim processes running inside WSL or listening over TCP sockets, keeping heavy builds on remote hardware while enjoying smooth local rendering and full dotfile fidelity under the permissive MIT license."
     },
     "zh": {
       "tagline": "基于 Rust 与 Skia GPU 渲染的轻量 Neovim 原生图形前端",
-      "description": "Neovide 是无浏览器引擎的 Neovim 跨平台原生图形客户端，使用 Skia 与 glutin 渲染，提供流畅光标与滚动动效、连字和输入法支持。"
+      "description": "Neovide 的产品边界极为清晰：它不是另一款试图替代 Neovim 的独立集成开发环境，而是专门服务于原生编辑内核的图形前端。通过标准 RPC 协议直连未修改的后台进程，它完整保留了用户原有的 Lua 配置、插件管理器、语言服务与调试器链路，同时突破传统终端字符网格在排版细腻度与动效表达上的物理限制。\n\n项目基于 Rust、Skia 与 glutin 渲染管线开发，不掺杂任何内嵌网页容器。借助多网格界面协议，补全浮窗、命令行弹层与分屏边界在 macOS、Windows 与 Linux 的高分屏上都能精准缩放；标志性的光标拖影、平滑滚动缓冲、字体连字、柔和阴影以及系统原生输入法兼容，大幅缓解了长时间阅读与重构代码时的视觉疲劳。\n\n远程办公场景同样契合：既可直接对接 WSL 环境内的无头实例，也能经由 TCP 端口连接远端开发机，把编译压力留在服务器，把丝滑界面与完整的自定义键位体验留在本地桌面。"
     }
   },
   "replaces": [

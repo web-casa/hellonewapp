@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Blazing-fast terminal file manager written in async Rust",
-      "description": "Yazi is an asynchronous terminal file manager with non-blocking I/O, image previews, plugin extensibility in Lua, and cross-platform builds including musl and RISC-V64."
+      "description": "`Yazi` is a terminal file manager built from the ground up on Rust and the `tokio` async runtime so directory enumeration, bulk copies, archive browsing, and live previews never stall the interface—even on slow network mounts or folders holding thousands of assets. Background task queues preload upcoming entries around your cursor and expose live progress inside a dedicated task manager, while keeping multi-tab workflows, visual selection, bulk renaming in `$EDITOR`, and Vim-inspired navigation crisp.\n\nIts preview pipeline adapts automatically across Kitty graphics, Sixel, iTerm2 inline images, Überzug++, and Chafa fallbacks, letting compatible terminals render sharp images beside syntax-highlighted code. Optional external CLI helpers extend previews seamlessly to video frames, PDF pages, JSON trees, and compressed archives. Out of the box, `Yazi` hooks into `ripgrep`, `fd`, `fzf`, and `zoxide` for fast content search and directory jumps, while an embedded Lua runtime and companion `ya` CLI manage community plugins, flavors, custom fetchers, and preloaders without separate scripting tools. Cross-platform single binaries cover Linux (including static musl), macOS, and Windows across X86-64, ARM64, and RISC-V."
     },
     "zh": {
       "tagline": "基于异步 Rust 的极速终端文件管理器",
-      "description": "Yazi 采用非阻塞异步 I/O 架构，支持终端图片预览、Lua 插件扩展及 musl 与 RISC-V64 在内的多架构发行包。"
+      "description": "`Yazi` 从底层架构出发基于 Rust 与 `tokio` 异步运行时构建终端文件管理器，把目录枚举、批量复制、文件删除、压缩包读取与预览渲染全部放进非阻塞后台任务队列调度。即使面对高延迟网络挂载目录或上万个文件的媒体素材夹，界面滚动、多标签切换、任务进度查看、批量重命名（调用外部编辑器）以及 Vim 风格移动也始终保持轻快响应。\n\n它的媒体预览管线能自动探测终端环境，适配 Kitty 图形协议、Sixel、iTerm2 内联图像、Überzug++ 及 Chafa 回退模式；按需安装辅助工具后还可无缝预览视频帧、PDF 页面、结构化数据与常见压缩包内容。日常工作流内置了对内容检索、文件查找、模糊筛选与智能跳转工具的联动快捷键，并附带 `ya` 包管理命令行与内嵌 Lua 运行时，无需额外配置系统脚本环境即可安装社区插件、视觉主题、自定义数据抓取器与预览器。跨平台发行包涵盖静态 musl 及三大桌面系统下的 X86-64、ARM64 与 RISC-V 架构，适合终端重度用户长期使用。"
     }
   }
 }

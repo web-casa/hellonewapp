@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Simple, fast, and user-friendly alternative to find",
-      "description": "fd is a fast parallel filesystem search CLI written in Rust with sensible defaults, smart case, colorized output, and prebuilt musl, Windows ARM64, macOS, and Linux binaries."
+      "description": "`fd` trims the ceremony of POSIX `find` into concise, readable filesystem queries built for everyday engineering work. Passing a single fragment searches entry names with regular expressions by default, applies smart-case folding automatically, and colorizes output according to file permissions and types without asking for escaped parentheses, `-name` flags, or trailing `-print` clauses.\n\n### Everyday highlights\n\nIts parallel directory walker builds on the `ignore` crate to skip `.git` internals, hidden files, and paths excluded by `.gitignore` out of the box—cutting visual noise dramatically inside Rust, Node.js, Python, or Go workspaces. Focused options handle extension filters (`-e`), entry types (`-t`), maximum depth (`-d`), size bounds (`-S`), modification windows (`--changed-within`), and glob mode (`-g`) when literal wildcards feel clearer than regex. For follow-up actions, `-x` executes a command per match in parallel while `-X` batches every matched path into a single invocation, avoiding fragile `xargs` quoting bugs when filenames contain spaces.\n\nStandalone binaries target Linux (including static musl), macOS, and Windows across X86-64 and ARM64. On Debian and Ubuntu systems, the package ships as `fd-find` with a `fdfind` executable to avoid conflicting with the historical `fdclone` utility, so users often add a local symlink or shell alias."
     },
     "zh": {
       "tagline": "简洁高速、默认友好的 Rust 并行文件查找 CLI 工具",
-      "description": "fd 是面向 find 的高速 Rust 替代品，支持智能大小写、gitignore 忽略与跨平台 musl/ARM64 发行包。"
+      "description": "`fd` 省去传统 POSIX `find` 冗长晦涩的引号、括号转义与 `-name`、`-print` 仪式，用更符合人类直觉的短参数完成日常文件与目录定位。只需输入一个关键词片段，它就会默认按正则表达式和智能大小写匹配路径名称，并根据目录、符号链接与可执行权限着色输出，让定位配置文件或源码模块的过程清爽很多。\n\n### 核心设计亮点\n\n底层采用基于 `ignore` 组件的多线程并行遍历器，默认跳过 `.git` 内部目录、隐藏点文件以及被 `.gitignore` 屏蔽的依赖包与编译产物，在混合多语言工程中能过滤掉绝大多数无关条目。日常组合参数非常顺手：`-e` 按扩展名筛选、`-t` 区分文件与目录类型、`-d` 控制递归深度、`-S` 过滤体积区间、`--changed-within` 追踪近期变动文件，也可以切到 `-g` 使用传统通配符语法。当需要对结果做后续处理时，`-x` 会为每个匹配项并行启动命令，而 `-X` 会把全部结果合并为一次批量调用，天然规避文件名含空格时的分词隐患。\n\n官方构建覆盖 X86-64 与 ARM64 平台的 Linux（含静态 musl）、macOS 和 Windows 单文件包。需留意在 Debian 与 Ubuntu 源中，为避让历史工具 `fdclone`，安装包名为 `fd-find`，命令名称为 `fdfind`。"
     }
   }
 }

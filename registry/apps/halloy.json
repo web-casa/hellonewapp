@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Fast, lightweight native IRC client built with Rust and iced",
-      "description": "Halloy is a clean, cross-platform IRC client implemented in Rust using the iced native GPU GUI toolkit. It supports IRCv3, SASL, multiple servers, custom themes, and desktop notifications without Electron."
+      "description": "Desktop messaging clients increasingly behave like full web browsers, even for protocols as lean and efficient as IRC. Halloy moves firmly in the opposite direction: implemented in Rust using the iced native GUI toolkit and wgpu rendering, it delivers a calm, modern IRC client across Linux, macOS, and Windows under GPL-3.0-only with zero Electron or WebView layers.\n\nBeneath its clean interface, Halloy implements contemporary IRCv3 capabilities thoroughly:\n- **Persistent networks:** Full support for SASL authentication, server-side chat history playback, batch message grouping, typing notifications, auto-reconnection, and smooth bouncer workflows alongside Soju or ZNC.\n- **Declarative setup:** A tidy TOML configuration file defines multiple servers, TLS certificates, proxy routing, keyword highlights, nickname rules, and tailored color themes without digging through buried preference dialogs.\n- **Comfortable reading:** Split panes, searchable user lists, desktop notifications, buffer shortcuts, and optional inline media previews keep active open-source channels legible throughout long engineering days.\n\nFor communities anchored on Libera.Chat or self-hosted private IRC networks, Halloy demonstrates that protocol-native desktop chat can feel refined, responsive, and quietly dependable without web-engine bloat."
     },
     "zh": {
       "tagline": "基于 Rust 与 iced 原生 GPU 框架的轻量 IRC 客户端",
-      "description": "Halloy 使用 Rust 与 iced 构建，提供无 Electron 的跨平台 IRCv3 聊天体验，支持 SASL 认证、多服务器管理与主题定制。"
+      "description": "即便是以轻巧著称的 IRC 协议，如今不少桌面客户端也越来越像臃肿的网页容器。Halloy 选择反其道而行之：采用 Rust 与基于 wgpu 的原生界面库 iced 构建，遵循 GPL-3.0-only 许可，在 Linux、macOS 与 Windows 上提供安静、利落且完全不含网页内核的聊天客户端。\n\n在克制的双栏与分屏布局背后，它完整落地了现代 IRCv3 扩展规范：不仅支持 SASL 身份认证、服务端历史消息回放、批量消息归组与输入状态提示，还能与 Soju、ZNC 等常用消息中继服务顺滑配合，笔记本合盖休眠唤醒后也能自动重连并可靠补齐断线期间的讨论。\n\n所有设置均采用声明式 TOML 文件管理，多服务器地址、TLS 证书、代理转发、关键词高亮、昵称规则与自定义配色方案都可以随 dotfiles 跨设备轻松同步。辅以桌面通知、可检索成员列表与可选内联媒体预览，无论是长期驻守 Libera.Chat 等开源社区还是运营内部私有聊天网络，它都能带来现代、克制、安静且省心的日常阅读体验。"
     }
   }
 }

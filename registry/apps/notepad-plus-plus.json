@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Classic native Win32 source code editor powered by Scintilla",
-      "description": "Notepad++ is a fast, Windows-native text and source code editor written in pure C++ with Win32 API and Scintilla. It ships native x64 and ARM64 installers and portable archives with minimal memory usage."
+      "description": "Few desktop utilities earn over twenty years of daily loyalty from developers, analysts, and system administrators without adopting bloated runtimes. Notepad++ stays faithful to pure C++, the native Win32 API, and the Scintilla/Lexilla editing engine—delivering fast, zero-WebView text and source code editing exclusively for Windows under GPL-3.0-only.\n\n### Everyday Workhorse Features\n- **Instant file inspection:** Opens sprawling server logs, XML payloads, CSV exports, JSON snippets, and configuration scripts effortlessly without waiting for heavy workspace indexing, background language servers, or splash screens.\n- **Precision editing tools:** Pairs column-mode selection, multi-caret editing, macro recording, customizable syntax lexers, encoding conversion, and PCRE regular-expression search-and-replace across entire directory trees.\n- **Flexible native packaging:** Publishes signed installers alongside portable ZIP archives for both Windows X86-64 and ARM64 devices, complemented by an integrated Plugin Admin catalog for side-by-side diffs, formatters, and hex inspection.\n\nFree of JavaScript runtimes, mandatory logins, background telemetry services, and unnecessary interface chrome, Notepad++ remains an indispensable everyday companion across aging office desktops, locked-down production servers, portable USB toolkits, and modern ARM64 Windows laptops alike, keeping everyday editing lean and predictable."
     },
     "zh": {
       "tagline": "基于纯 C++、Win32 与 Scintilla 的经典轻量源码编辑器",
-      "description": "Notepad++ 是面向 Windows 的纯原生 C++ 文本与代码编辑器，基于 Win32 API 与 Scintilla，提供 x64 与 ARM64 安装包和便携版。"
+      "description": "在桌面软件领域，能够连续二十多年赢得开发者、运维工程师与数据分析人员高频信赖，却始终拒绝引入重型框架的工具凤毛麟角。Notepad++ 始终坚持纯 C++、原生 Win32 接口与 Scintilla 编辑引擎，专注在 Windows 平台提供不含网页内核的轻快文本与源码编辑体验。\n\n它最擅长处理需要立刻打开并精准修改的日常任务：面对动辄庞杂的服务器日志、XML 报文、CSV 表格、JSON 片段与各类配置脚本，无需等待漫长的工程索引即可载入浏览。内置列块编辑、多光标操作、宏录制、字符编码转换、可扩展词法高亮，以及支持跨目录批量替换的正则搜索引擎，足以覆盖绝大多数文本清洗与配置比对需求。\n\n官方不仅提供经过签名的常规安装版，也同步维护免安装的便携压缩包，原生覆盖 Windows X86-64 与 ARM64 硬件，并可通过内置插件管理按需扩充文件对比、格式化与十六进制查看等实用能力，无论老旧办公机还是应急 U 盘都离不开它。"
     }
   },
   "replaces": [

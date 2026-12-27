@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Visual native Qt tool to inspect, design, and edit SQLite databases",
-      "description": "DB Browser for SQLite provides a fast native Qt Widgets spreadsheet-style database inspector, SQL editor, schema builder, and CSV/JSON import-export with Windows ARM64, x64, macOS, and Linux packages."
+      "description": "Whenever you need to inspect an app cache, mobile backup, browser profile, or embedded device dump stored in SQLite, spinning up a heavy database server or an Electron IDE feels wildly excessive. DB Browser for SQLite opens `.sqlite`, `.sqlite3`, and `.db` files directly inside a fast, native C++ and Qt6 Widgets desktop workbench with zero embedded WebView.\n\nTables display in a responsive spreadsheet-style grid featuring instant column filtering, conditional sorting, inline cell editing, safe row insertion, and convenient binary BLOB previews. A visual schema designer handles table creation, indexes, triggers, views, and foreign-key constraints without forcing hand-typed DDL scripts, while the multi-tab SQL editor offers syntax highlighting, auto-completion, query execution logs, and timing metrics alongside an interactive plot view for quick numeric checks. Built-in CSV, JSON, and SQL dump import and export tools simplify routine data migrations, fixture preparation, and reporting chores. **Read-only mode** shields production snapshots from accidental edits, optional **SQLCipher** builds open encrypted application vaults, and official native packages ship across Windows (X86-64 and ARM64), macOS, and Linux."
     },
     "zh": {
       "tagline": "基于原生 Qt 的轻量 SQLite 数据库可视化管理与查询工具",
-      "description": "DB Browser for SQLite 采用 Qt Widgets 原生界面，支持表结构设计、数据浏览、SQL 调试与导入导出，提供 Windows ARM64/x64、macOS 与 Linux 安装包。"
+      "description": "排查本地应用缓存、移动端备份或嵌入式设备导出的数据文件时，既不需要启动数据库服务端，也没必要拉起笨重的网页套壳客户端。DB Browser for SQLite 以纯原生桌面组件构建工作台，双击单个本地数据库文件即可直接阅览与维护，清爽敏捷，全程无内嵌浏览器。\n\n核心体验围绕单文件数据库场景细心打磨：数据浏览页采用电子表格风格，支持即时列筛选、就地改值、二进制字段预览与快捷排序；可视化结构设计器可直观增改表字段、索引、外键、视图及触发器，不必手敲复杂建表语句；多标签查询编辑器配备语法高亮与执行耗时提示，还附带简易图表预览数值分布。日常迁移支持常见表格、结构化文本与脚本批量导入导出；面对线上快照可启用只读模式防止误改，而集成 SQLCipher 的构建版本还能直接解密管理加密库。安装包覆盖三大桌面平台并兼容 X86-64 与 ARM64 架构。"
     }
   }
 }

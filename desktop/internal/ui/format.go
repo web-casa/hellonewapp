@@ -7,11 +7,29 @@ import (
 	"time"
 )
 
-var osNames = map[string]string{"windows": "Windows", "macos": "macOS", "linux": "Linux", "freebsd": "FreeBSD"}
+var osNames = map[string]string{"windows": "Windows", "macos": "macOS", "linux": "Linux"}
 
-var archNames = map[string]string{"x86_64": "x64", "aarch64": "ARM64", "x86": "x86", "armv7": "ARMv7", "loongarch64": "LoongArch", "riscv64": "RISC-V", "ppc64le": "POWER", "s390x": "Z"}
+var archNames = map[string]string{"x86_64": "X86-64", "aarch64": "ARM64", "loongarch64": "LoongArch", "riscv64": "RISC-V"}
 
-var archOrder = []string{"x86_64", "aarch64", "x86", "armv7", "loongarch64", "riscv64", "ppc64le", "s390x"}
+var archOrder = []string{"x86_64", "aarch64", "loongarch64", "riscv64"}
+
+// plainMarkdown strips simple Markdown heading/bold/code markers for plain desktop text labels.
+func plainMarkdown(src string) string {
+	lines := strings.Split(src, "\n")
+	for i, line := range lines {
+		t := strings.TrimSpace(line)
+		for strings.HasPrefix(t, "#") {
+			t = strings.TrimPrefix(t, "#")
+		}
+		if strings.HasPrefix(line, "#") {
+			line = strings.TrimSpace(t)
+		}
+		line = strings.ReplaceAll(line, "**", "")
+		line = strings.ReplaceAll(line, "`", "")
+		lines[i] = line
+	}
+	return strings.TrimSpace(strings.Join(lines, "\n"))
+}
 
 // archName is the common name of a CPU code; one we don't know shows its code.
 func archName(code string) string {

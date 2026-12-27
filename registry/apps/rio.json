@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "Hardware-accelerated GPU terminal powered by WebGPU",
-      "description": "Rio is a modern cross-platform terminal emulator written in Rust with the Sugarloaf rendering engine on top of wgpu. It ships native builds for Windows x64/ARM64, macOS, and Linux x64/ARM64."
+      "description": "Rio is a contemporary terminal emulator anchored on Sugarloaf—its own text-shaping and GPU rendering engine authored in Rust atop wgpu. By routing low-level graphics commands through wgpu, Rio targets Metal on macOS, Vulkan on Linux, and DirectX 12 on Windows cleanly, sidestepping legacy OpenGL driver quirks as well as embedded browser engines or Electron shells.\n\nOfficial release pipelines publish native binaries for Windows (X86-64 and ARM64), macOS, and Linux (X86-64 and ARM64). Visual polish arrives thoughtfully without cluttering the viewport: native tabbed browsing, adaptive glyph shaping for multilingual scripts and programming ligatures, optional retro CRT shaders, window transparency controls, split views, and readable TOML configuration cover daily tweaks without sprawling dotfiles.\n\nA built-in Vi navigation mode simplifies mouse-free scrollback inspection and yank workflows, while the MIT-licensed workspace keeps windowing cleanly decoupled from Sugarloaf so downstream tools can reuse the renderer directly. Engineers seeking a crisp, approachable terminal engineered from day one for modern graphics APIs and Apple Silicon or ARM64 Linux desktops will find Rio an appealing drop-in upgrade over aging OS consoles."
     },
     "zh": {
       "tagline": "基于 Rust 与 wgpu 的跨平台硬件加速终端模拟器",
-      "description": "Rio 使用 Rust 与自研 Sugarloaf（wgpu）渲染引擎打造，原生覆盖 Windows x64/ARM64、macOS 与 Linux x64/ARM64。"
+      "description": "Rio 是从第一行代码就面向现代图形接口设计的跨平台终端，核心竞争力在于用 Rust 与 wgpu 自研的排版渲染引擎 Sugarloaf。借助这一现代图形抽象层，它得以在 macOS 自动调用 Metal、在 Linux 上选择 Vulkan、在 Windows 上启用 DirectX 12，既避开陈旧 OpenGL 驱动的各种兼容怪癖，也彻底拒绝引入浏览器外壳或网页引擎。\n\n在多平台支持上，官方持续发布面向 Windows 与 Linux 的 X86-64 及 ARM64 原生包，并完整照顾苹果芯片设备。日常功能强调清爽克制、开箱即用：原生标签页、兼顾多语言混排与编程连字的自适应字形绘制、可选复古滤镜、分屏视图以及窗口透明度调节，全部收拢在一份结构易读的 TOML 配置文件中，初次上手几乎没有负担。\n\n内置的键盘导航模式方便脱离鼠标检索历史输出与快速复制文本，遵循 MIT 许可的解耦工程结构也让渲染引擎能够被其他项目复用，非常适合在日常开发中希望获得现代观感与稳定图形体验的跨平台用户。"
     }
   },
   "replaces": [

@@ -171,6 +171,10 @@ func (m *Model) ready(a App, p hellonewappsdk.InstallPlanResponse) {
 		if a.Fixture {
 			ui.Text(m.tr("Sample data, so the developer’s link isn’t live.", "示例数据，开发者链接不可用。")).Style(tSmall)
 		}
+		ui.Text(m.tr(
+			"For reference only: automated scan results cannot 100% guarantee software safety. Verify the official publisher and SHA-256 checksum before running.",
+			"安全提示：扫描结果仅供参考，无法 100% 保障软件安全程度；运行前请核实开发者官方来源与 SHA-256 校验和。",
+		)).Style(tSmall, s.Background(cSunken), s.Radius(8), s.Padding(8, 10), s.TextColor(cInk2), fill)
 	})
 }
 

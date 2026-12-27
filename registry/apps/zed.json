@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "High-performance multiplayer GPU code editor written in Rust",
-      "description": "Zed is a next-generation code editor built from scratch in Rust with the custom GPUI framework, delivering native GPU rendering, built-in LSP support, Git workflows, and optional collaboration with zero Electron overhead."
+      "description": "Zed rethinks what a modern desktop editor can feel like when browser engines are left out of the stack entirely. Engineered in Rust on top of GPUI—an in-house UI toolkit that composites every pane, overlay, and command palette directly through the GPU—it keeps typing, scrolling, and split resizing crisp across sprawling codebases and monorepos.\n\n### Core Architecture Highlights\n- **Incremental parsing & async intelligence:** Tree-sitter drives live syntax trees while Language Server Protocol (LSP) workers run off the UI thread, preventing stalls during heavy project indexing or symbol navigation.\n- **Integrated daily tools:** Multi-buffer editing lets you inspect and modify search hits across dozens of files in one continuous view, alongside built-in Git diffs, task runners, and integrated terminal splits.\n- **Native multiplayer:** Shared editing sessions rely on conflict-free replicated data types (CRDTs) for live pairing and voice-ready review rooms without forcing solo developers onto cloud servers.\n\nDistributed under GPL-3.0-or-later as a freemium desktop product, Zed links straight to native platform windowing and graphics APIs with zero Electron, CEF, or WebView dependencies. Developers on macOS and Linux (including X86-64 and ARM64 machines) gain responsive typography, fast navigation, and disciplined keyboard workflows out of the box."
     },
     "zh": {
       "tagline": "基于 Rust 与自研 GPUI 的高性能多人协作 GPU 代码编辑器",
-      "description": "Zed 使用 Rust 与自研 GPUI 框架从零构建，以原生 GPU 渲染替代 Electron，内置 LSP 语言服务、Git 工作流与可选实时协作能力。"
+      "description": "Zed 彻底抛开浏览器渲染外壳，以 Rust 与自研 GPUI 框架直接调用 GPU 合成窗口、命令面板与分屏界面，从底层规避了套壳编辑器常见的输入粘滞与滚动掉帧。\n\n在核心链路设计上，它把所有耗时工作都剥离出主渲染线程：Tree-sitter 负责维护实时增量语法树，LSP 语言服务在后台异步通信，哪怕正在索引规模庞大的多模块仓库，光标移动、代码折叠与文件切换依然跟手。多缓冲视图允许你在同一页里集中审阅并修改分散在数十个文件中的搜索命中结果，内置的 Git 差异对比、任务运行器与终端分屏也均开箱即用。需要远程结对时，基于 CRDT 的多人协作会话可按需开启，绝不强制单机用户联网。\n\n作为遵循 GPL-3.0-or-later 许可的免费增值软件，Zed 编译产物完全不含 Electron、CEF 或系统 WebView，原生覆盖主流 X86-64 与 ARM64 桌面环境。对于看重高刷新率绘制、清晰排版与流畅键盘流的开发者而言，它代表了原生代码编辑器一次非常扎实的架构重构。"
     }
   },
   "replaces": [

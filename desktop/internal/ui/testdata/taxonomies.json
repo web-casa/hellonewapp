@@ -203,29 +203,6 @@
         },
         {
             "aliases": [
-                "i386",
-                "i686",
-                "win32"
-            ],
-            "bitness": 32,
-            "code": "x86",
-            "endianness": "little",
-            "is_active": true,
-            "tier": "secondary"
-        },
-        {
-            "aliases": [
-                "armhf",
-                "armv7l"
-            ],
-            "bitness": 32,
-            "code": "armv7",
-            "endianness": "little",
-            "is_active": true,
-            "tier": "reserved"
-        },
-        {
-            "aliases": [
                 "loong64"
             ],
             "bitness": 64,
@@ -244,26 +221,6 @@
             "endianness": "little",
             "is_active": true,
             "tier": "secondary"
-        },
-        {
-            "aliases": [
-                "ppc64el"
-            ],
-            "bitness": 64,
-            "code": "ppc64le",
-            "endianness": "little",
-            "is_active": true,
-            "tier": "reserved"
-        },
-        {
-            "aliases": [
-                "s390"
-            ],
-            "bitness": 64,
-            "code": "s390x",
-            "endianness": "big",
-            "is_active": true,
-            "tier": "reserved"
         }
     ],
     "operating_systems": [
@@ -283,12 +240,6 @@
             "code": "linux",
             "display_name": "Linux",
             "family": "unix",
-            "is_active": true
-        },
-        {
-            "code": "freebsd",
-            "display_name": "FreeBSD",
-            "family": "bsd",
             "is_active": true
         }
     ],

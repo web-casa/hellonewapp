@@ -28,11 +28,11 @@
   "localizations": {
     "en": {
       "tagline": "General-purpose command-line fuzzy finder written in Go",
-      "description": "fzf is an interactive Unix filter and fuzzy finder built in Go with broad multi-architecture releases covering x64, ARM64, LoongArch64, and RISC-V64 across Linux, macOS, and Windows."
+      "description": "`fzf` takes an intentionally narrow Unix stance: read any newline-delimited stream from standard input, let the user whittle it down interactively with responsive fuzzy matching, and emit the selected entries to stdout. Because it avoids hardcoding assumptions about filesystems, Git repositories, or container orchestrators, the exact same Go binary powers shell history lookup, branch switching, Kubernetes pod selection, process inspection, SSH host pickers, and custom engineering menus.\n\nIts interactive toolkit scales gracefully from one-liners to full mini-apps. You get inline `--height` rendering or `--tmux` popups, live `--preview` panes with scrolling and flexible placement, multi-selection (`-m`) for batch workflows, query syntax supporting exact, prefix, suffix, and negated terms, and event-driven `--bind` hooks such as `reload`, `change`, `execute`, and `become`. Recent releases also bundle an optional built-in `--walker` so directory selection works briskly without external helpers, alongside `--bash`, `--zsh`, and `--fish` integration generators that wire up `Ctrl-R`, `Ctrl-T`, and `Alt-C` bindings plus tab completion. Official static binaries cover X86-64, ARM64, LoongArch, and RISC-V across Linux, macOS, and Windows, carrying zero external runtime dependencies."
     },
     "zh": {
       "tagline": "Go 编写的通用交互式命令行模糊查找器",
-      "description": "fzf 是极轻量的命令行模糊搜索过滤器，官方发行包覆盖 Windows、macOS、Linux x64/ARM64 以及龙芯 LoongArch64 和 RISC-V64。"
+      "description": "`fzf` 始终坚持极简而通用的 Unix 过滤器立场：从标准输入接纳任意按行分隔的文本流，借助灵敏的实时模糊匹配算法让用户交互式缩小范围，最后把选中条目写回标准输出。正因为它不强行绑定文件系统、Git 或容器等具体领域语义，同一个 Go 单文件二进制既能检索命令历史，也能筛选分支、Kubernetes Pod、系统进程、SSH 主机列表以及各类团队自研脚本菜单。\n\n交互能力覆盖从一行管道命令到轻量级终端小应用的完整区间：支持不占满全屏的内联 `--height` 模式与 `--tmux` 弹窗模式、可滚动与自由调整位置的实时 `--preview` 预览窗、面向批量操作的 `-m` 多选开关、支持精确匹配与反向排除的查询语法，以及通过 `--bind` 挂接 `reload`、`execute`、`become` 等动态事件动作。较新版本还内置了可选的 `--walker` 目录遍历器，不依赖外部命令即可快速列举文件，并提供 `--bash`、`--zsh`、`--fish` 集成脚本生成器，方便启用 `Ctrl-R`、`Ctrl-T` 与 `Alt-C` 快捷键和命令补全。官方发行覆盖 X86-64、ARM64、LoongArch 与 RISC-V 架构，跨主流桌面操作系统运行且无外部运行时依赖，也常被各类编辑器插件直接调用。"
     }
   }
 }
