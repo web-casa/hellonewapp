@@ -13,22 +13,74 @@ var archNames = map[string]string{"x86_64": "X86-64", "aarch64": "ARM64", "loong
 
 var archOrder = []string{"x86_64", "aarch64", "loongarch64", "riscv64"}
 
-// plainMarkdown strips simple Markdown heading/bold/code markers for plain desktop text labels.
+// plainMarkdown strips syntactic Markdown markers for plain desktop text labels
+// while preserving fenced code blocks and inline code spans verbatim.
 func plainMarkdown(src string) string {
+	src = strings.ReplaceAll(src, "\r\n", "\n")
 	lines := strings.Split(src, "\n")
-	for i, line := range lines {
-		t := strings.TrimSpace(line)
-		for strings.HasPrefix(t, "#") {
-			t = strings.TrimPrefix(t, "#")
+	var out []string
+	inFence := false
+	fenceMarker := ""
+	for _, line := range lines {
+		trimmed := strings.TrimSpace(line)
+		if !inFence {
+			if strings.HasPrefix(trimmed, "```") || strings.HasPrefix(trimmed, "~~~") {
+				inFence = true
+				fenceMarker = trimmed[:3]
+				continue
+			}
+			// Strip leading heading hashes only outside fenced code blocks.
+			if strings.HasPrefix(trimmed, "#") {
+				i := 0
+				for i < len(trimmed) && trimmed[i] == '#' {
+					i++
+				}
+				if i <= 6 && i < len(trimmed) && trimmed[i] == ' ' {
+					line = strings.TrimSpace(trimmed[i+1:])
+				}
+			}
+			line = stripInlineOutsideCode(line)
+			out = append(out, line)
+		} else {
+			if strings.HasPrefix(trimmed, fenceMarker) {
+				inFence = false
+				fenceMarker = ""
+				continue
+			}
+			out = append(out, line)
 		}
-		if strings.HasPrefix(line, "#") {
-			line = strings.TrimSpace(t)
-		}
-		line = strings.ReplaceAll(line, "**", "")
-		line = strings.ReplaceAll(line, "`", "")
-		lines[i] = line
 	}
-	return strings.TrimSpace(strings.Join(lines, "\n"))
+	return strings.TrimSpace(strings.Join(out, "\n"))
+}
+
+func stripInlineOutsideCode(line string) string {
+	var b strings.Builder
+	i := 0
+	for i < len(line) {
+		if line[i] == '`' {
+			end := strings.IndexByte(line[i+1:], '`')
+			if end >= 0 {
+				// Preserve inline code content verbatim without surrounding backticks.
+				b.WriteString(line[i+1 : i+1+end])
+				i += end + 2
+				continue
+			}
+			b.WriteByte('`')
+			i++
+			continue
+		}
+		if strings.HasPrefix(line[i:], "**") {
+			end := strings.Index(line[i+2:], "**")
+			if end > 0 {
+				b.WriteString(line[i+2 : i+2+end])
+				i += end + 4
+				continue
+			}
+		}
+		b.WriteByte(line[i])
+		i++
+	}
+	return b.String()
 }
 
 // archName is the common name of a CPU code; one we don't know shows its code.

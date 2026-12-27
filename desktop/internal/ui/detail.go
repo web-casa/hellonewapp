@@ -473,8 +473,8 @@ func (m *Model) security(a App, d *hellonewappsdk.AppDetail, assets []hellonewap
 		ui.Column().Style(fill, s.Background(cSunken), s.BorderWidth(1), s.BorderColor(cLine), s.Radius(10), s.Padding(12, 14), s.Gap(3)).Children(func() {
 			ui.Text(m.tr("Disclaimer", "安全提示")).Style(tSmall, s.FontWeight(s.Medium), s.TextColor(cInk))
 			ui.Text(m.tr(
-				"This report is generated from automated signature checks, threat-intelligence hash lookups, and sandboxed static scans on the day tested. It is for reference only and cannot 100% guarantee software safety. Verify the official publisher and SHA-256 checksum before running.",
-				"本报告基于检测当天的签名校验、哈希威胁情报与隔离沙箱静态扫描结果自动生成，仅供参考，无法 100% 保障软件安全程度。下载与运行前请自行核实开发者官方来源与 SHA-256 校验和。",
+				"Only the checks listed above have recorded results on the day tested; layers marked pending were not run. Automated results are for reference only and cannot 100% guarantee software safety. Verify the official publisher and SHA-256 checksum before running.",
+				"本报告仅汇总上方已记录的检查结果，标记为“暂无记录”的检测层尚未执行。自动化检查结果仅供参考，无法 100% 保障软件安全程度；下载与运行前请自行核实开发者官方来源与 SHA-256 校验和。",
 			)).Style(tSmall, s.TextColor(cInk2))
 		})
 	})

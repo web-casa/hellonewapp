@@ -444,3 +444,11 @@ func TestDownloadAndVerifyAndExtractPortableUI(t *testing.T) {
 		t.Fatalf("expected persisted receipt for velotype")
 	}
 }
+
+func TestPlainMarkdownPreservesCode(t *testing.T) {
+	in := "### Title\nUse **bold** and `a**b` here.\n```sh\n# keep comment\necho **raw**\n```\nAfter `# literal`."
+	want := "Title\nUse bold and a**b here.\n# keep comment\necho **raw**\nAfter # literal."
+	if got := plainMarkdown(in); got != want {
+		t.Fatalf("plainMarkdown mismatch:\ngot:\n%s\nwant:\n%s", got, want)
+	}
+}
