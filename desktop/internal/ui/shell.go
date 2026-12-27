@@ -8,8 +8,8 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/command"
 
-	"github.com/web-casa/openbin/desktop/internal/downloader"
-	"github.com/web-casa/openbin/desktop/internal/installer"
+	"github.com/web-casa/hellonewapp/desktop/internal/downloader"
+	"github.com/web-casa/hellonewapp/desktop/internal/installer"
 
 	s "github.com/egoist/mygo/style"
 )
@@ -142,7 +142,7 @@ func (m *Model) sidebar(c *ui.Context) {
 	ui.Column().Style(s.Width(216), s.NoShrink(true), s.Height(s.Fill), s.Padding(18, 12, 14, 12), s.Gap(4), s.BorderWidth(0, 1, 0, 0), s.BorderColor(cLine)).Children(func() {
 		ui.Row().Style(s.Gap(10), s.Padding(0, 8, 14, 8)).Children(func() {
 			brandMark()
-			ui.Text("OpenBin").Style(s.FontSize(16), s.FontWeight(s.Bold), s.TextColor(cInk))
+			ui.Text("HelloNewAPP").Style(s.FontSize(16), s.FontWeight(s.Bold), s.TextColor(cInk))
 		})
 		search := m.tr("Search", "搜索")
 		pressable(search, func() { m.palette.Set(true) }, s.Of(fill, s.Background(cSurface), s.BorderWidth(1), s.BorderColor(cLineStrong), s.Radius(10), s.Margin(0, 0, 12, 0)), func() {
@@ -219,7 +219,7 @@ func (m *Model) offlineBanner(c *ui.Context) {
 	ui.Show(func() bool { return !m.loading.Get() && m.catalog.Get().Source == SourceSnapshot }, func() {
 		ui.Row().Role(ui.RoleStatus).Style(fill, s.NoShrink(true), s.Padding(10, 32), s.Gap(12), s.Background(cWarnTint)).Children(func() {
 			at := m.catalog.Peek().At.Local()
-			ui.Text(fmt.Sprintf(m.tr("Can’t reach OpenBin. Showing the catalog saved on %s at %s; downloads and details need a connection.", "无法连接 OpenBin。当前显示 %s %s 保存的目录，下载与详情需要联网。"), dateText(at, m.locale.Peek()), at.Format("15:04"))).Style(s.FontSize(13), s.TextColor(cInk), s.Grow(1))
+			ui.Text(fmt.Sprintf(m.tr("Can’t reach HelloNewAPP. Showing the catalog saved on %s at %s; downloads and details need a connection.", "无法连接 HelloNewAPP。当前显示 %s %s 保存的目录，下载与详情需要联网。"), dateText(at, m.locale.Peek()), at.Format("15:04"))).Style(s.FontSize(13), s.TextColor(cInk), s.Grow(1))
 			linkButton(m.tr("Try again", "重试"), func() { m.load(c) })
 		})
 	})
@@ -253,7 +253,7 @@ func (m *Model) page(k viewKey) {
 	if cat.Source == SourceNone && !local {
 		c := ui.Current()
 		ui.Column().Style(page).Children(func() {
-			emptyState(m.tr("Can’t reach OpenBin", "无法连接 OpenBin"), m.tr("There is no saved catalog on this computer yet. Check your connection and try again.", "这台电脑上还没有保存的目录，请检查网络后重试。"), m.tr("Try again", "重试"), func() { m.load(c) })
+			emptyState(m.tr("Can’t reach HelloNewAPP", "无法连接 HelloNewAPP"), m.tr("There is no saved catalog on this computer yet. Check your connection and try again.", "这台电脑上还没有保存的目录，请检查网络后重试。"), m.tr("Try again", "重试"), func() { m.load(c) })
 		})
 		return
 	}
@@ -303,7 +303,7 @@ func (m *Model) backButton() {
 }
 
 func (m *Model) commandPalette(c *ui.Context, pal *command.State) {
-	pal.Label = m.tr("Search OpenBin", "搜索 OpenBin")
+	pal.Label = m.tr("Search HelloNewAPP", "搜索 HelloNewAPP")
 	pal.Placeholder = m.tr("Search apps, alternatives, actions…", "搜索应用、替代方案、操作…")
 	pal.EmptyText = m.tr("No matches", "没有结果")
 	pal.Width, pal.Height = 620, 380

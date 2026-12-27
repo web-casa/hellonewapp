@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hellonewapp.com/schemas/bundle.schema.json",
   "title": "HelloNewAPP Native Stack Bundle",
-  "description": "Portable list of verified zero-WebView native applications exported from hellonewapp.com for reproducible batch planning and download via openbin CLI or future desktop clients.",
+  "description": "Portable list of verified zero-WebView native applications exported from hellonewapp.com for reproducible batch planning and download via hellonewapp (or hna) CLI or future desktop clients.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "name", "created_at", "apps"],

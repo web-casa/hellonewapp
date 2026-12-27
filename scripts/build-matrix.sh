@@ -14,7 +14,7 @@ TARGETS=(
   "windows/arm64"
 )
 
-echo "Building OpenBin.Store desktop & CLI matrix (CGO_ENABLED=0, mygo_nowebview,mygo_noinspector)..."
+echo "Building HelloNewAPP desktop & CLI matrix (CGO_ENABLED=0, mygo_nowebview,mygo_noinspector)..."
 for pair in "${TARGETS[@]}"; do
   os="${pair%/*}"
   arch="${pair#*/}"
@@ -24,21 +24,27 @@ for pair in "${TARGETS[@]}"; do
     ext=".exe"
     extra_ld="-H windowsgui"
   fi
-  gui_out="${OUT_DIR}/openbin-desktop-${os}-${arch}${ext}"
-  cli_out="${OUT_DIR}/openbin-${os}-${arch}${ext}"
+  gui_out="${OUT_DIR}/hellonewapp-desktop-${os}-${arch}${ext}"
+  cli_out="${OUT_DIR}/hellonewapp-${os}-${arch}${ext}"
+  hna_out="${OUT_DIR}/hna-${os}-${arch}${ext}"
   echo "  -> ${os}/${arch}"
   CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" go build \
     -trimpath \
     -tags mygo_nowebview,mygo_noinspector \
     -ldflags "-s -w ${extra_ld}" \
-    -o "$gui_out" ./desktop/cmd/openbin-desktop
+    -o "$gui_out" ./desktop/cmd/hellonewapp-desktop
   CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" go build \
     -trimpath \
     -ldflags "-s -w" \
-    -o "$cli_out" ./desktop/cmd/openbin
+    -o "$cli_out" ./desktop/cmd/hellonewapp
+  CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" go build \
+    -trimpath \
+    -ldflags "-s -w" \
+    -o "$hna_out" ./desktop/cmd/hna
   gui_sz=$(du -h "$gui_out" | awk '{print $1}')
   cli_sz=$(du -h "$cli_out" | awk '{print $1}')
-  printf "     desktop: %s (%s) | cli: %s (%s)\n" "$gui_out" "$gui_sz" "$cli_out" "$cli_sz"
+  hna_sz=$(du -h "$hna_out" | awk '{print $1}')
+  printf "     desktop: %s (%s) | cli: %s (%s) | alias: %s (%s)\n" "$gui_out" "$gui_sz" "$cli_out" "$cli_sz" "$hna_out" "$hna_sz"
 done
 
 echo "All ${#TARGETS[@]} targets built successfully."

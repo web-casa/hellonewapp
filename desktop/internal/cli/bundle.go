@@ -1,4 +1,4 @@
-package main
+package cli
 
 import (
 	"context"
@@ -7,9 +7,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/web-casa/openbin/desktop/internal/downloader"
-	"github.com/web-casa/openbin/desktop/internal/installer"
-	"github.com/web-casa/openbin/pkg/openbinsdk"
+	"github.com/web-casa/hellonewapp/desktop/internal/downloader"
+	"github.com/web-casa/hellonewapp/desktop/internal/installer"
+	"github.com/web-casa/hellonewapp/pkg/hellonewappsdk"
 )
 
 type bundleItemResult struct {
@@ -25,7 +25,7 @@ type bundleItemResult struct {
 
 func cmdBundle(ctx context.Context, cfg cliConfig, rest []string) int {
 	if len(rest) < 2 || (rest[0] != "plan" && rest[0] != "download") {
-		fmt.Fprintln(cfg.stderr, "usage: openbin bundle <plan|download> <bundle.json> [--os X] [--arch Y] [--dir PATH] [--extract] [--json]")
+		fmt.Fprintf(cfg.stderr, "usage: %s bundle <plan|download> <bundle.json> [--os X] [--arch Y] [--dir PATH] [--extract] [--json]\n", cfg.progName)
 		return 2
 	}
 	action := rest[0]
@@ -49,7 +49,7 @@ func cmdBundle(ctx context.Context, cfg cliConfig, rest []string) int {
 		fmt.Fprintf(cfg.stderr, "error: open bundle: %v\n", err)
 		return 1
 	}
-	bundle, err := openbinsdk.ParseBundle(f)
+	bundle, err := hellonewappsdk.ParseBundle(f)
 	_ = f.Close()
 	if err != nil {
 		fmt.Fprintf(cfg.stderr, "error: invalid bundle: %v\n", err)

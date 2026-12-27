@@ -17,7 +17,7 @@ type listedPkg struct {
 // accidentally importing server drivers or private modules.
 func TestNoServerDepsInPublicRepo(t *testing.T) {
 	forbidden := []string{
-		"github.com/web-casa/openbin/internal/",
+		"github.com/web-casa/hellonewapp/internal/",
 		"github.com/jackc/pgx",
 		"github.com/valkey-io/valkey-go",
 		"github.com/pressly/goose",
@@ -26,13 +26,15 @@ func TestNoServerDepsInPublicRepo(t *testing.T) {
 	}
 
 	targets := [][]string{
-		{"list", "-json", "github.com/web-casa/openbin/pkg/openbinsdk/..."},
-		{"list", "-json", "github.com/web-casa/openbin/desktop/cmd/openbin"},
-		{"list", "-json", "github.com/web-casa/openbin/desktop/internal/catalogcache/..."},
-		{"list", "-json", "github.com/web-casa/openbin/desktop/internal/downloader/..."},
-		{"list", "-json", "github.com/web-casa/openbin/desktop/internal/installer/..."},
-		{"list", "-tags=mygo_nowebview,mygo_noinspector", "-json", "github.com/web-casa/openbin/desktop/internal/ui/..."},
-		{"list", "-tags=mygo_nowebview,mygo_noinspector", "-json", "github.com/web-casa/openbin/desktop/cmd/openbin-desktop"},
+		{"list", "-json", "github.com/web-casa/hellonewapp/pkg/hellonewappsdk/..."},
+		{"list", "-json", "github.com/web-casa/hellonewapp/desktop/internal/cli/..."},
+		{"list", "-json", "github.com/web-casa/hellonewapp/desktop/cmd/hellonewapp"},
+		{"list", "-json", "github.com/web-casa/hellonewapp/desktop/cmd/hna"},
+		{"list", "-json", "github.com/web-casa/hellonewapp/desktop/internal/catalogcache/..."},
+		{"list", "-json", "github.com/web-casa/hellonewapp/desktop/internal/downloader/..."},
+		{"list", "-json", "github.com/web-casa/hellonewapp/desktop/internal/installer/..."},
+		{"list", "-tags=mygo_nowebview,mygo_noinspector", "-json", "github.com/web-casa/hellonewapp/desktop/internal/ui/..."},
+		{"list", "-tags=mygo_nowebview,mygo_noinspector", "-json", "github.com/web-casa/hellonewapp/desktop/cmd/hellonewapp-desktop"},
 	}
 	for _, args := range targets {
 		cmd := exec.Command("go", args...)

@@ -73,10 +73,10 @@ func TestTamperedChecksumDeletesPartFile(t *testing.T) {
 		t.Fatalf("expected ErrChecksumMismatch, got %v", err)
 	}
 	if _, statErr := os.Stat(task.PartPath); !os.IsNotExist(statErr) {
-		t.Fatalf(".openbin.part file MUST be deleted on checksum mismatch")
+		t.Fatalf(".hellonewapp.part file MUST be deleted on checksum mismatch")
 	}
 	if _, statErr := os.Stat(task.PartPath + ".meta"); !os.IsNotExist(statErr) {
-		t.Fatalf(".openbin.part.meta file MUST be deleted on checksum mismatch")
+		t.Fatalf(".hellonewapp.part.meta file MUST be deleted on checksum mismatch")
 	}
 	if _, statErr := os.Stat(task.DestPath); !os.IsNotExist(statErr) {
 		t.Fatalf("destination file MUST NOT exist on checksum mismatch")
@@ -141,7 +141,7 @@ func TestRangeResume206AndRestart200(t *testing.T) {
 	if _, err := m.DownloadSync(context.Background(), req, nil); err == nil {
 		t.Fatal("expected mid-stream disconnect error on first attempt")
 	}
-	if _, err := os.Stat(filepath.Join(dir, "rg.tar.gz.openbin.part")); err != nil {
+	if _, err := os.Stat(filepath.Join(dir, "rg.tar.gz.hellonewapp.part")); err != nil {
 		t.Fatalf("expected .part file preserved after disconnect: %v", err)
 	}
 	final, err := m.DownloadSync(context.Background(), req, nil)
@@ -159,7 +159,7 @@ func TestRangeResume206AndRestart200(t *testing.T) {
 	}))
 	defer ts200.Close()
 	dir2 := t.TempDir()
-	partPath := filepath.Join(dir2, "app.zip.openbin.part")
+	partPath := filepath.Join(dir2, "app.zip.hellonewapp.part")
 	_ = os.WriteFile(partPath, []byte("stale-partial-bytes"), 0o600)
 	_ = os.WriteFile(partPath+".meta", []byte(`{"url":"`+ts200.URL+`/app.zip","expected_sha256":"`+wantSHA+`","expected_size":`+strconv.Itoa(len(payload))+`}`), 0o600)
 

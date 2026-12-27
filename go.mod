@@ -1,4 +1,4 @@
-module github.com/web-casa/openbin
+module github.com/web-casa/hellonewapp
 
 go 1.27.3
 

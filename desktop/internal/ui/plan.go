@@ -5,7 +5,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/web-casa/openbin/pkg/openbinsdk"
+	"github.com/web-casa/hellonewapp/pkg/hellonewappsdk"
 
 	s "github.com/egoist/mygo/style"
 )
@@ -69,7 +69,7 @@ func (m *Model) exactPicker(sel *ui.Signal[string], list []Named, label string) 
 	ui.SelectNamed(sel, codes[1:], name).Label(label).Style(quiet, s.MinWidth(130))
 }
 
-func (m *Model) pickFormat(p openbinsdk.InstallPlanResponse, format, assetID *ui.Signal[string]) {
+func (m *Model) pickFormat(p hellonewappsdk.InstallPlanResponse, format, assetID *ui.Signal[string]) {
 	ui.Column().Style(fill, s.Gap(8)).Children(func() {
 		ui.Text(m.tr("More than one safe format fits. Pick one:", "有多种安全格式可用，请选择：")).Style(tStrong)
 		for _, f := range p.Candidates {
@@ -90,7 +90,7 @@ func (m *Model) pickFormat(p openbinsdk.InstallPlanResponse, format, assetID *ui
 	})
 }
 
-func (m *Model) ready(a App, p openbinsdk.InstallPlanResponse) {
+func (m *Model) ready(a App, p hellonewappsdk.InstallPlanResponse) {
 	c := ui.Current()
 	f := *p.SelectedAsset
 	kept := SavedPlan{App: a, File: f.Filename, Format: f.PackageFormat, Version: val(p.RawVersion), SHA: val(f.Sha256), URL: f.OfficialDownloadUrl, SecurityStatus: string(f.SecurityStatus), Signature: f.SignatureStatus, Size: f.SizeBytes}
@@ -151,7 +151,7 @@ func (m *Model) ready(a App, p openbinsdk.InstallPlanResponse) {
 	})
 }
 
-func (m *Model) refused(p openbinsdk.ProblemDetails) {
+func (m *Model) refused(p hellonewappsdk.ProblemDetails) {
 	title, body, ink, tint, ic := m.tr("No matching build", "没有匹配的安装包"), m.tr("There is no safe native build for this system and CPU. Try another CPU, or allow emulated builds.", "该系统与 CPU 暂无安全的原生版本。可换个 CPU，或允许模拟运行的版本。"), cInk, cSunken, icUnknown
 	if val(p.Code) == "asset_quarantined" {
 		title, body, ink, tint, ic = m.tr("Blocked by security policy", "已被安全策略拦截"), m.tr("The matching file is quarantined or withdrawn, so no download plan was issued.", "匹配的文件已被隔离或撤回，因此没有生成下载计划。"), cBad, cBadTint, icBlocked

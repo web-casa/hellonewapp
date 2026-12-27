@@ -1,6 +1,6 @@
-# OpenBin.Store Open Registry
+# HelloNewAPP Open Registry
 
-This directory stores **public, human-reviewable application declarations** for [OpenBin.Store](https://openbin.store).
+This directory stores **public, human-reviewable application declarations** for [HelloNewAPP](https://hellonewapp.com).
 
 ## Admission Rules (Strict Zero-WebView)
 

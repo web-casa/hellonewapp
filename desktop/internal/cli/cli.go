@@ -1,4 +1,4 @@
-package main
+package cli
 
 import (
 	"context"
@@ -20,15 +20,16 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/web-casa/openbin/desktop/internal/catalogcache"
-	"github.com/web-casa/openbin/desktop/internal/downloader"
-	"github.com/web-casa/openbin/desktop/internal/installer"
-	"github.com/web-casa/openbin/pkg/openbinsdk"
+	"github.com/web-casa/hellonewapp/desktop/internal/catalogcache"
+	"github.com/web-casa/hellonewapp/desktop/internal/downloader"
+	"github.com/web-casa/hellonewapp/desktop/internal/installer"
+	"github.com/web-casa/hellonewapp/pkg/hellonewappsdk"
 )
 
 const version = "0.5.0-w5"
 
 type cliConfig struct {
+	progName     string
 	apiURL       string
 	cacheDir     string
 	downloadsDir string
@@ -39,20 +40,20 @@ type cliConfig struct {
 	stderr       io.Writer
 }
 
-func main() {
-	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
-}
-
-func run(argv []string, stdout, stderr io.Writer) int {
+// Run executes the HelloNewAPP CLI using progName (e.g. "hellonewapp" or "hna").
+func Run(progName string, argv []string, stdout, stderr io.Writer) int {
+	if strings.TrimSpace(progName) == "" {
+		progName = "hellonewapp"
+	}
 	defCache, defDL, defApps := defaultDirs()
-	fs := flag.NewFlagSet("openbin", flag.ContinueOnError)
+	fs := flag.NewFlagSet(progName, flag.ContinueOnError)
 	fs.SetOutput(stderr)
-	cfg := cliConfig{stdout: stdout, stderr: stderr}
-	fs.StringVar(&cfg.apiURL, "api", envOr("OPENBIN_API_PUBLIC_URL", "https://hellonewapp.com"), "HelloNewAPP / OpenBin API base URL")
-	fs.StringVar(&cfg.cacheDir, "cache-dir", envOr("OPENBIN_CACHE_DIR", defCache), "catalog cache directory")
-	fs.StringVar(&cfg.downloadsDir, "downloads-dir", envOr("OPENBIN_DOWNLOADS_DIR", defDL), "default download directory")
-	fs.StringVar(&cfg.appsDir, "apps-dir", envOr("OPENBIN_APPS_DIR", defApps), "portable apps extraction directory")
-	fs.StringVar(&cfg.pubKeyRaw, "snapshot-pubkey", envOr("OPENBIN_SNAPSHOT_PUBLIC_KEY", ""), "optional pinned Ed25519 snapshot public key (base64 or hex)")
+	cfg := cliConfig{progName: progName, stdout: stdout, stderr: stderr}
+	fs.StringVar(&cfg.apiURL, "api", envOr("HELLONEWAPP_API_PUBLIC_URL", "https://hellonewapp.com"), "HelloNewAPP API base URL")
+	fs.StringVar(&cfg.cacheDir, "cache-dir", envOr("HELLONEWAPP_CACHE_DIR", defCache), "catalog cache directory")
+	fs.StringVar(&cfg.downloadsDir, "downloads-dir", envOr("HELLONEWAPP_DOWNLOADS_DIR", defDL), "default download directory")
+	fs.StringVar(&cfg.appsDir, "apps-dir", envOr("HELLONEWAPP_APPS_DIR", defApps), "portable apps extraction directory")
+	fs.StringVar(&cfg.pubKeyRaw, "snapshot-pubkey", envOr("HELLONEWAPP_SNAPSHOT_PUBLIC_KEY", ""), "optional pinned Ed25519 snapshot public key (base64 or hex)")
 	fs.BoolVar(&cfg.jsonOut, "json", false, "emit structured JSON output")
 	if err := fs.Parse(argv); err != nil {
 		return 2
@@ -60,9 +61,9 @@ func run(argv []string, stdout, stderr io.Writer) int {
 	args := fs.Args()
 	if len(args) == 0 || args[0] == "version" {
 		if cfg.jsonOut {
-			writeJSON(stdout, map[string]string{"version": version, "os": runtime.GOOS, "arch": runtime.GOARCH})
+			writeJSON(stdout, map[string]string{"binary": progName, "version": version, "os": runtime.GOOS, "arch": runtime.GOARCH})
 		} else {
-			fmt.Fprintf(stdout, "openbin %s (%s/%s)\n", version, runtime.GOOS, runtime.GOARCH)
+			fmt.Fprintf(stdout, "%s %s (%s/%s)\n", progName, version, runtime.GOOS, runtime.GOARCH)
 		}
 		return 0
 	}
@@ -95,8 +96,8 @@ func run(argv []string, stdout, stderr io.Writer) int {
 	}
 }
 
-func newSDKClient(apiURL string, timeout time.Duration) (*openbinsdk.ClientWithResponses, error) {
-	return openbinsdk.NewClientWithResponses(strings.TrimRight(apiURL, "/"), openbinsdk.WithHTTPClient(&http.Client{Timeout: timeout}))
+func newSDKClient(apiURL string, timeout time.Duration) (*hellonewappsdk.ClientWithResponses, error) {
+	return hellonewappsdk.NewClientWithResponses(strings.TrimRight(apiURL, "/"), hellonewappsdk.WithHTTPClient(&http.Client{Timeout: timeout}))
 }
 
 func cmdHealth(ctx context.Context, cfg cliConfig) int {
@@ -155,8 +156,8 @@ func cmdSearch(ctx context.Context, cfg cliConfig, rest []string) int {
 	if !*offline {
 		client, err := newSDKClient(cfg.apiURL, 10*time.Second)
 		if err == nil {
-			loc := openbinsdk.ListAppsParamsLocale(*locale)
-			p := &openbinsdk.ListAppsParams{
+			loc := hellonewappsdk.ListAppsParamsLocale(*locale)
+			p := &hellonewappsdk.ListAppsParams{
 				Locale:     &loc,
 				NativeOnly: nativeOnly,
 				Limit:      ptrInt(50),
@@ -171,7 +172,7 @@ func cmdSearch(ctx context.Context, cfg cliConfig, rest []string) int {
 				p.Arch = archCode
 			}
 			if *appType != "" {
-				t := openbinsdk.ListAppsParamsAppType(*appType)
+				t := hellonewappsdk.ListAppsParamsAppType(*appType)
 				p.AppType = &t
 			}
 			if *category != "" {
@@ -243,7 +244,7 @@ func cmdSearch(ctx context.Context, cfg cliConfig, rest []string) int {
 
 func cmdInfo(ctx context.Context, cfg cliConfig, rest []string) int {
 	if len(rest) < 1 {
-		fmt.Fprintln(cfg.stderr, "usage: openbin info <slug> [--locale en|zh]")
+		fmt.Fprintf(cfg.stderr, "usage: %s info <slug> [--locale en|zh]\n", cfg.progName)
 		return 2
 	}
 	slug := rest[0]
@@ -259,8 +260,8 @@ func cmdInfo(ctx context.Context, cfg cliConfig, rest []string) int {
 		fmt.Fprintf(cfg.stderr, "error: %v\n", err)
 		return 1
 	}
-	loc := openbinsdk.GetAppParamsLocale(*locale)
-	resp, err := client.GetAppWithResponse(ctx, slug, &openbinsdk.GetAppParams{Locale: &loc})
+	loc := hellonewappsdk.GetAppParamsLocale(*locale)
+	resp, err := client.GetAppWithResponse(ctx, slug, &hellonewappsdk.GetAppParams{Locale: &loc})
 	if err != nil {
 		fmt.Fprintf(cfg.stderr, "error: %v\n", err)
 		return 1
@@ -290,7 +291,7 @@ func cmdInfo(ctx context.Context, cfg cliConfig, rest []string) int {
 
 func cmdAlternatives(ctx context.Context, cfg cliConfig, rest []string) int {
 	if len(rest) < 1 {
-		fmt.Fprintln(cfg.stderr, "usage: openbin alternatives <subject> [--os X] [--arch Y] [--require cap1,cap2]")
+		fmt.Fprintf(cfg.stderr, "usage: %s alternatives <subject> [--os X] [--arch Y] [--require cap1,cap2]\n", cfg.progName)
 		return 2
 	}
 	subj := rest[0]
@@ -309,8 +310,8 @@ func cmdAlternatives(ctx context.Context, cfg cliConfig, rest []string) int {
 		fmt.Fprintf(cfg.stderr, "error: %v\n", err)
 		return 1
 	}
-	loc := openbinsdk.GetAlternativesParamsLocale(*locale)
-	p := &openbinsdk.GetAlternativesParams{Locale: &loc}
+	loc := hellonewappsdk.GetAlternativesParamsLocale(*locale)
+	p := &hellonewappsdk.GetAlternativesParams{Locale: &loc}
 	if *osCode != "" {
 		p.Os = osCode
 	}
@@ -344,12 +345,12 @@ func cmdAlternatives(ctx context.Context, cfg cliConfig, rest []string) int {
 	return 0
 }
 
-func resolvePlan(ctx context.Context, cfg cliConfig, slug, osCode, archCode, format, assetIDStr string, allowEmulated bool) (*openbinsdk.InstallPlanResponse, *openbinsdk.ProblemDetails, int, error) {
+func resolvePlan(ctx context.Context, cfg cliConfig, slug, osCode, archCode, format, assetIDStr string, allowEmulated bool) (*hellonewappsdk.InstallPlanResponse, *hellonewappsdk.ProblemDetails, int, error) {
 	client, err := newSDKClient(cfg.apiURL, 15*time.Second)
 	if err != nil {
 		return nil, nil, 0, err
 	}
-	req := openbinsdk.InstallPlanRequest{
+	req := hellonewappsdk.InstallPlanRequest{
 		AppSlug:       slug,
 		Os:            osCode,
 		Arch:          archCode,
@@ -404,7 +405,7 @@ func hostTargetDefaults() (osCode, archCode string) {
 
 func cmdPlan(ctx context.Context, cfg cliConfig, rest []string) int {
 	if len(rest) < 1 {
-		fmt.Fprintln(cfg.stderr, "usage: openbin plan <slug> [--os X] [--arch Y] [--format F] [--asset-id UUID] [--allow-emulated]")
+		fmt.Fprintf(cfg.stderr, "usage: %s plan <slug> [--os X] [--arch Y] [--format F] [--asset-id UUID] [--allow-emulated]\n", cfg.progName)
 		return 2
 	}
 	slug := rest[0]
@@ -456,7 +457,7 @@ func cmdPlan(ctx context.Context, cfg cliConfig, rest []string) int {
 
 func cmdDownload(ctx context.Context, cfg cliConfig, rest []string) int {
 	if len(rest) < 1 {
-		fmt.Fprintln(cfg.stderr, "usage: openbin download <slug> [--os X] [--arch Y] [--format F] [--asset-id UUID] [--dir PATH] [--resume=true] [--extract]")
+		fmt.Fprintf(cfg.stderr, "usage: %s download <slug> [--os X] [--arch Y] [--format F] [--asset-id UUID] [--dir PATH] [--resume=true] [--extract]\n", cfg.progName)
 		return 2
 	}
 	slug := rest[0]
@@ -468,7 +469,7 @@ func cmdDownload(ctx context.Context, cfg cliConfig, rest []string) int {
 	format := fs.String("format", "", "preferred package format")
 	assetID := fs.String("asset-id", "", "exact asset UUID")
 	dir := fs.String("dir", cfg.downloadsDir, "destination download directory")
-	resume := fs.Bool("resume", true, "resume existing .openbin.part file if metadata matches")
+	resume := fs.Bool("resume", true, "resume existing .hellonewapp.part file if metadata matches")
 	extract := fs.Bool("extract", false, "extract portable archive/binary into apps dir after SHA-256 verification")
 	allowEmu := fs.Bool("allow-emulated", false, "allow emulated builds")
 	jsonOut := fs.Bool("json", cfg.jsonOut, "emit JSON")
@@ -510,8 +511,8 @@ func cmdDownload(ctx context.Context, cfg cliConfig, rest []string) int {
 		ver = *plan.RawVersion
 	}
 	if !*resume {
-		_ = os.Remove(filepath.Join(*dir, ast.Filename+".openbin.part"))
-		_ = os.Remove(filepath.Join(*dir, ast.Filename+".openbin.part.meta"))
+		_ = os.Remove(filepath.Join(*dir, ast.Filename+".hellonewapp.part"))
+		_ = os.Remove(filepath.Join(*dir, ast.Filename+".hellonewapp.part.meta"))
 	}
 
 	dlMgr, err := downloader.NewManager(downloader.Options{
@@ -626,7 +627,7 @@ func cmdReceipts(cfg cliConfig, rest []string) int {
 		return 0
 	case "show":
 		if len(rest) < 2 {
-			fmt.Fprintln(cfg.stderr, "usage: openbin receipts show <slug>")
+			fmt.Fprintf(cfg.stderr, "usage: %s receipts show <slug>\n", cfg.progName)
 			return 2
 		}
 		items := store.FindBySlug(rest[1])
@@ -692,8 +693,8 @@ func cmdCache(ctx context.Context, cfg cliConfig, rest []string) int {
 			fmt.Fprintf(cfg.stderr, "error: %v\n", err)
 			return 1
 		}
-		loc := openbinsdk.GetCatalogSnapshotParamsLocale(*locale)
-		params := &openbinsdk.GetCatalogSnapshotParams{Locale: &loc}
+		loc := hellonewappsdk.GetCatalogSnapshotParamsLocale(*locale)
+		params := &hellonewappsdk.GetCatalogSnapshotParams{Locale: &loc}
 		if meta, _, err := st.Meta(); err == nil && meta.Signed && meta.ETag != "" && (meta.Locale == "" || meta.Locale == *locale) {
 			params.IfNoneMatch = &meta.ETag
 		}
@@ -717,7 +718,7 @@ func cmdCache(ctx context.Context, cfg cliConfig, rest []string) int {
 		}
 		env := resp.JSON200
 		var dec struct {
-			Apps []openbinsdk.AppSummary `json:"apps"`
+			Apps []hellonewappsdk.AppSummary `json:"apps"`
 		}
 		if err := json.Unmarshal([]byte(env.PayloadJson), &dec); err != nil {
 			fmt.Fprintf(cfg.stderr, "error: decode snapshot payload: %v\n", err)
@@ -757,18 +758,18 @@ func cmdCache(ctx context.Context, cfg cliConfig, rest []string) int {
 func defaultDirs() (cacheDir, dlDir, appsDir string) {
 	uc, err := os.UserCacheDir()
 	if err != nil {
-		uc = filepath.Join(os.TempDir(), "openbin-cache")
+		uc = filepath.Join(os.TempDir(), "hellonewapp-cache")
 	}
 	ucfg, err := os.UserConfigDir()
 	if err != nil {
 		ucfg = uc
 	}
 	home, _ := os.UserHomeDir()
-	dlDir = filepath.Join(uc, "openbin", "downloads")
+	dlDir = filepath.Join(uc, "hellonewapp", "downloads")
 	if home != "" {
-		dlDir = filepath.Join(home, "Downloads", "OpenBin")
+		dlDir = filepath.Join(home, "Downloads", "HelloNewAPP")
 	}
-	return filepath.Join(uc, "openbin"), dlDir, filepath.Join(ucfg, "openbin", "apps")
+	return filepath.Join(uc, "hellonewapp"), dlDir, filepath.Join(ucfg, "hellonewapp", "apps")
 }
 
 func parsePubKey(raw string) (ed25519.PublicKey, error) {

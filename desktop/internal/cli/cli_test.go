@@ -1,4 +1,4 @@
-package main
+package cli
 
 import (
 	"archive/zip"
@@ -19,7 +19,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/web-casa/openbin/pkg/openbinsdk"
+	"github.com/web-casa/hellonewapp/pkg/hellonewappsdk"
 )
 
 func TestCLISnapshotOfflinePlanDownloadAndReceipts(t *testing.T) {
@@ -82,7 +82,7 @@ func TestCLISnapshotOfflinePlanDownloadAndReceipts(t *testing.T) {
 				w.WriteHeader(http.StatusNotModified)
 				return
 			}
-			env := openbinsdk.SignedCatalogSnapshot{
+			env := hellonewappsdk.SignedCatalogSnapshot{
 				SchemaVersion: 1,
 				KeyId:         "testkid",
 				PublicKey:     pubB64,
@@ -94,23 +94,23 @@ func TestCLISnapshotOfflinePlanDownloadAndReceipts(t *testing.T) {
 			w.Header().Set("Content-Type", "application/json")
 			_ = json.NewEncoder(w).Encode(env)
 		case "/v1/install-plans":
-			var req openbinsdk.InstallPlanRequest
+			var req hellonewappsdk.InstallPlanRequest
 			_ = json.NewDecoder(r.Body).Decode(&req)
 			if req.AppSlug == "quarantined-app" {
 				w.Header().Set("Content-Type", "application/problem+json")
 				w.WriteHeader(http.StatusConflict)
-				_, _ = w.Write([]byte(`{"type":"https://openbin.store/problems/asset_quarantined","title":"Blocked","status":409,"detail":"quarantined","code":"asset_quarantined"}`))
+				_, _ = w.Write([]byte(`{"type":"https://hellonewapp.com/problems/asset_quarantined","title":"Blocked","status":409,"detail":"quarantined","code":"asset_quarantined"}`))
 				return
 			}
 			ver := "16.0.0"
 			sha := zipSHA
-			plan := openbinsdk.InstallPlanResponse{
-				Status:      openbinsdk.ExactMatch,
+			plan := hellonewappsdk.InstallPlanResponse{
+				Status:      hellonewappsdk.ExactMatch,
 				AppSlug:     "ripgrep",
 				RawVersion:  &ver,
 				Explanation: "Exact match",
 				ExpiresAt:   time.Now().Add(10 * time.Minute),
-				SelectedAsset: &openbinsdk.AssetInfo{
+				SelectedAsset: &hellonewappsdk.AssetInfo{
 					Id:                  uuid.New(),
 					Filename:            "rg.zip",
 					PackageFormat:       "portable_zip",
@@ -118,7 +118,7 @@ func TestCLISnapshotOfflinePlanDownloadAndReceipts(t *testing.T) {
 					Sha256:              &sha,
 					OfficialDownloadUrl: ts.URL + "/dl/rg.zip",
 					SignatureStatus:     "unsigned",
-					SecurityStatus:      openbinsdk.AssetInfoSecurityStatusVerifiedClean,
+					SecurityStatus:      hellonewappsdk.AssetInfoSecurityStatusVerifiedClean,
 					LifecycleStatus:     "active",
 				},
 			}
@@ -147,7 +147,7 @@ func TestCLISnapshotOfflinePlanDownloadAndReceipts(t *testing.T) {
 
 	execCLI := func(extra ...string) (int, string, string) {
 		var out, errBuf bytes.Buffer
-		code := run(append(append([]string{}, baseArgs...), extra...), &out, &errBuf)
+		code := Run("hellonewapp", append(append([]string{}, baseArgs...), extra...), &out, &errBuf)
 		return code, out.String(), errBuf.String()
 	}
 
@@ -177,8 +177,8 @@ func TestCLISnapshotOfflinePlanDownloadAndReceipts(t *testing.T) {
 	if code, _, errOut := execCLI("download", "ripgrep", "--os", "linux", "--arch", "aarch64", "--extract"); code == 0 || !strings.Contains(errOut, "SHA-256") {
 		t.Fatalf("tampered download must fail: code=%d err=%s", code, errOut)
 	}
-	if _, err := os.Stat(filepath.Join(dlDir, "rg.zip.openbin.part")); !os.IsNotExist(err) {
-		t.Fatal(".openbin.part must be deleted after tampered CLI download")
+	if _, err := os.Stat(filepath.Join(dlDir, "rg.zip.hellonewapp.part")); !os.IsNotExist(err) {
+		t.Fatal(".hellonewapp.part must be deleted after tampered CLI download")
 	}
 
 	// 5. valid download --extract writes extracted_portable receipt
@@ -214,23 +214,23 @@ func TestCLIBundlePlanDownloadAndQuarantine(t *testing.T) {
 	ts = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/v1/install-plans":
-			var req openbinsdk.InstallPlanRequest
+			var req hellonewappsdk.InstallPlanRequest
 			_ = json.NewDecoder(r.Body).Decode(&req)
 			if req.AppSlug == "quarantined-app" {
 				w.Header().Set("Content-Type", "application/problem+json")
 				w.WriteHeader(http.StatusConflict)
-				_, _ = w.Write([]byte(`{"type":"https://openbin.store/problems/asset_quarantined","title":"Blocked","status":409,"detail":"quarantined","code":"asset_quarantined"}`))
+				_, _ = w.Write([]byte(`{"type":"https://hellonewapp.com/problems/asset_quarantined","title":"Blocked","status":409,"detail":"quarantined","code":"asset_quarantined"}`))
 				return
 			}
 			ver := "16.0.0"
 			sha := zipSHA
-			plan := openbinsdk.InstallPlanResponse{
-				Status:      openbinsdk.ExactMatch,
+			plan := hellonewappsdk.InstallPlanResponse{
+				Status:      hellonewappsdk.ExactMatch,
 				AppSlug:     req.AppSlug,
 				RawVersion:  &ver,
 				Explanation: "Exact match",
 				ExpiresAt:   time.Now().Add(10 * time.Minute),
-				SelectedAsset: &openbinsdk.AssetInfo{
+				SelectedAsset: &hellonewappsdk.AssetInfo{
 					Id:                  uuid.New(),
 					Filename:            "rg.zip",
 					PackageFormat:       "portable_zip",
@@ -238,7 +238,7 @@ func TestCLIBundlePlanDownloadAndQuarantine(t *testing.T) {
 					Sha256:              &sha,
 					OfficialDownloadUrl: ts.URL + "/dl/rg.zip",
 					SignatureStatus:     "unsigned",
-					SecurityStatus:      openbinsdk.AssetInfoSecurityStatusVerifiedClean,
+					SecurityStatus:      hellonewappsdk.AssetInfoSecurityStatusVerifiedClean,
 					LifecycleStatus:     "active",
 				},
 			}
@@ -260,7 +260,7 @@ func TestCLIBundlePlanDownloadAndQuarantine(t *testing.T) {
 	execCLI := func(extra ...string) (int, string, string) {
 		var out, errBuf bytes.Buffer
 		args := append([]string{"--api", ts.URL, "--cache-dir", cacheDir, "--downloads-dir", dlDir, "--apps-dir", appsDir, "--json"}, extra...)
-		code := run(args, &out, &errBuf)
+		code := Run("hna", args, &out, &errBuf)
 		return code, out.String(), errBuf.String()
 	}
 
@@ -272,5 +272,22 @@ func TestCLIBundlePlanDownloadAndQuarantine(t *testing.T) {
 	}
 	if code, out, errOut := execCLI("bundle", "plan", badBundle, "--os", "linux", "--arch", "aarch64"); code == 0 || !strings.Contains(out, "asset_quarantined") {
 		t.Fatalf("bundle with quarantined app must fail closed: code=%d out=%s err=%s", code, out, errOut)
+	}
+}
+
+func TestCLIDualBinaryNames(t *testing.T) {
+	for _, name := range []string{"hellonewapp", "hna"} {
+		var out, errBuf bytes.Buffer
+		if code := Run(name, []string{"version"}, &out, &errBuf); code != 0 {
+			t.Fatalf("%s version exited %d: %s", name, code, errBuf.String())
+		}
+		if !strings.HasPrefix(out.String(), name+" ") {
+			t.Fatalf("expected version prefix %q, got %q", name+" ", out.String())
+		}
+		out.Reset()
+		errBuf.Reset()
+		if code := Run(name, []string{"--json", "version"}, &out, &errBuf); code != 0 || !strings.Contains(out.String(), `"binary": "`+name+`"`) {
+			t.Fatalf("%s --json version unexpected: code=%d out=%s err=%s", name, code, out.String(), errBuf.String())
+		}
 	}
 }

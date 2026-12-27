@@ -85,7 +85,7 @@ type ExtractRequest struct {
 	UpstreamSigStat string
 }
 
-// IsPortableFormat reports whether pkgFormat can be safely extracted by OpenBin.
+// IsPortableFormat reports whether pkgFormat can be safely extracted by HelloNewAPP.
 func IsPortableFormat(pkgFormat string) bool {
 	switch strings.ToLower(strings.TrimSpace(pkgFormat)) {
 	case "portable_zip", "tar_gz", "tar_xz", "binary":

@@ -1,5 +1,5 @@
-package: openbinsdk
-output: pkg/openbinsdk/client.gen.go
+package: hellonewappsdk
+output: pkg/hellonewappsdk/client.gen.go
 generate:
   client: true
   models: true

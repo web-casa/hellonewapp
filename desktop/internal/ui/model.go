@@ -13,8 +13,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/web-casa/openbin/desktop/internal/downloader"
-	"github.com/web-casa/openbin/desktop/internal/installer"
+	"github.com/web-casa/hellonewapp/desktop/internal/downloader"
+	"github.com/web-casa/hellonewapp/desktop/internal/installer"
 )
 
 // Route is a place in the app. Slug names the app or subject of a detail page.
@@ -337,7 +337,7 @@ func (m *Model) enqueueDownload(c *ui.Context, kept SavedPlan) {
 	}
 	destDir := m.o.DownloadsDir
 	if destDir == "" {
-		destDir = filepath.Join(os.TempDir(), "openbin-downloads")
+		destDir = filepath.Join(os.TempDir(), "hellonewapp-downloads")
 	}
 	_, err := m.o.Downloader.Enqueue(downloader.Request{
 		AppSlug:         kept.App.Slug,
@@ -369,7 +369,7 @@ func (m *Model) extractTask(c *ui.Context, t downloader.Task) {
 	}
 	appsDir := m.o.AppsDir
 	if appsDir == "" {
-		appsDir = filepath.Join(os.TempDir(), "openbin-apps")
+		appsDir = filepath.Join(os.TempDir(), "hellonewapp-apps")
 	}
 	go func() {
 		rec, err := m.o.Installer.ExtractPortable(context.Background(), installer.ExtractRequest{

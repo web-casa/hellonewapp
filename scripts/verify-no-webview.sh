@@ -3,18 +3,18 @@ set -euo pipefail
 
 DIR="${1:-bin/matrix}"
 if [[ ! -d "$DIR" ]]; then
-  if [[ -f "bin/openbin-desktop" ]]; then
-    TARGETS=("bin/openbin-desktop")
+  if [[ -f "bin/hellonewapp-desktop" ]]; then
+    TARGETS=("bin/hellonewapp-desktop")
   else
-    echo "ERROR: directory $DIR does not exist and bin/openbin-desktop not found" >&2
+    echo "ERROR: directory $DIR does not exist and bin/hellonewapp-desktop not found" >&2
     exit 1
   fi
 else
-  mapfile -t TARGETS < <(find "$DIR" -maxdepth 1 -type f -name "openbin-desktop-*" | sort)
+  mapfile -t TARGETS < <(find "$DIR" -maxdepth 1 -type f -name "hellonewapp-desktop-*" | sort)
 fi
 
 if [[ "${#TARGETS[@]}" -eq 0 ]]; then
-  echo "ERROR: no openbin-desktop binaries found to verify" >&2
+  echo "ERROR: no hellonewapp-desktop binaries found to verify" >&2
   exit 1
 fi
 
@@ -65,7 +65,7 @@ esac
 
 if command -v ldd >/dev/null 2>&1; then
   for bin in "${TARGETS[@]}"; do
-    if [[ "$bin" == "bin/openbin-desktop" || ( -n "$HOST_ARCH" && "$bin" == *"$HOST_ARCH"* ) ]]; then
+    if [[ "$bin" == "bin/hellonewapp-desktop" || ( -n "$HOST_ARCH" && "$bin" == *"$HOST_ARCH"* ) ]]; then
       ldd_out="$(ldd "$bin" 2>&1 || true)"
       if printf '%s\n' "$ldd_out" | grep -iE "webkit|javascriptcore|cef" >/dev/null 2>&1; then
         echo "FAIL: $bin dynamically links a WebView library!" >&2

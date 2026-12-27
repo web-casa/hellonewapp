@@ -1,6 +1,6 @@
-// Package ui is the OpenBin.Store desktop interface: MyGo Native views drawn on
+// Package ui is the HelloNewAPP desktop interface: MyGo Native views drawn on
 // the GPU, with no WebView anywhere. It reads the public API through
-// pkg/openbinsdk and falls back to the last catalog snapshot when offline.
+// pkg/hellonewappsdk and falls back to the last catalog snapshot when offline.
 package ui
 
 import (
@@ -19,8 +19,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/web-casa/openbin/desktop/internal/catalogcache"
-	"github.com/web-casa/openbin/pkg/openbinsdk"
+	"github.com/web-casa/hellonewapp/desktop/internal/catalogcache"
+	"github.com/web-casa/hellonewapp/pkg/hellonewappsdk"
 )
 
 const (
@@ -144,7 +144,7 @@ type Results struct {
 // Backend reads the API, keeping a snapshot of the catalog for offline use.
 type Backend struct {
 	base       string
-	client     *openbinsdk.ClientWithResponses
+	client     *hellonewappsdk.ClientWithResponses
 	cache      *catalogcache.Store // nil when it could not be opened
 	trustedPub ed25519.PublicKey
 }
@@ -178,7 +178,7 @@ func NewBackend(base string, cache *catalogcache.Store) (*Backend, error) {
 	if u, err := url.Parse(base); err != nil || u.Host == "" || (u.Scheme != "http" && u.Scheme != "https") {
 		return nil, fmt.Errorf("invalid API URL %q", base)
 	}
-	c, err := openbinsdk.NewClientWithResponses(base, openbinsdk.WithHTTPClient(&http.Client{Timeout: 8 * time.Second}))
+	c, err := hellonewappsdk.NewClientWithResponses(base, hellonewappsdk.WithHTTPClient(&http.Client{Timeout: 8 * time.Second}))
 	if err != nil {
 		return nil, err
 	}
@@ -222,9 +222,9 @@ func (b *Backend) Catalog(ctx context.Context, locale string) Catalog {
 }
 
 type decodedSnapshotPayload struct {
-	Taxonomies openbinsdk.TaxonomiesResponse   `json:"taxonomies"`
-	Subjects   []openbinsdk.ReplacementSubject `json:"subjects"`
-	Apps       []openbinsdk.AppSummary         `json:"apps"`
+	Taxonomies hellonewappsdk.TaxonomiesResponse   `json:"taxonomies"`
+	Subjects   []hellonewappsdk.ReplacementSubject `json:"subjects"`
+	Apps       []hellonewappsdk.AppSummary         `json:"apps"`
 }
 
 func (b *Backend) catalogFromSignedPayload(payload catalogcache.SignedPayload, source Source, partial bool) (Catalog, error) {
@@ -287,7 +287,7 @@ func (b *Backend) cachedAppsOf(apps []App) []catalogcache.CachedApp {
 }
 
 func (b *Backend) fetchSignedSnapshot(ctx context.Context, locale string) (Catalog, bool, error) {
-	params := &openbinsdk.GetCatalogSnapshotParams{Locale: ptr(openbinsdk.GetCatalogSnapshotParamsLocale(locale))}
+	params := &hellonewappsdk.GetCatalogSnapshotParams{Locale: ptr(hellonewappsdk.GetCatalogSnapshotParamsLocale(locale))}
 	if b.cache != nil {
 		if meta, _, err := b.cache.Meta(); err == nil && meta.Signed && meta.ETag != "" && (meta.Locale == "" || meta.Locale == locale) {
 			params.IfNoneMatch = &meta.ETag
@@ -310,7 +310,7 @@ func (b *Backend) fetchSignedSnapshot(ctx context.Context, locale string) (Catal
 			}
 		}
 		// Cached copy failed verification or missing; retry once without If-None-Match.
-		resp, err = b.client.GetCatalogSnapshotWithResponse(ctx, &openbinsdk.GetCatalogSnapshotParams{Locale: ptr(openbinsdk.GetCatalogSnapshotParamsLocale(locale))})
+		resp, err = b.client.GetCatalogSnapshotWithResponse(ctx, &hellonewappsdk.GetCatalogSnapshotParams{Locale: ptr(hellonewappsdk.GetCatalogSnapshotParamsLocale(locale))})
 		if err != nil {
 			return Catalog{}, true, err
 		}
@@ -395,7 +395,7 @@ func (b *Backend) fetchCatalog(ctx context.Context, locale string) (Catalog, err
 		c.Capabilities = append(c.Capabilities, Capability{k.Code, k.CategorySlug, k.NameEn, k.NameZh})
 	}
 
-	subs, err := b.client.ListReplacementSubjectsWithResponse(ctx, &openbinsdk.ListReplacementSubjectsParams{Locale: ptr(openbinsdk.ListReplacementSubjectsParamsLocale(locale))})
+	subs, err := b.client.ListReplacementSubjectsWithResponse(ctx, &hellonewappsdk.ListReplacementSubjectsParams{Locale: ptr(hellonewappsdk.ListReplacementSubjectsParamsLocale(locale))})
 	if err != nil {
 		return c, err
 	}
@@ -408,7 +408,7 @@ func (b *Backend) fetchCatalog(ctx context.Context, locale string) (Catalog, err
 
 	var cursor *string
 	for range 50 { // 5,000 apps; a guard against a cursor that never ends
-		page, err := b.client.ListAppsWithResponse(ctx, &openbinsdk.ListAppsParams{Locale: ptr(openbinsdk.ListAppsParamsLocale(locale)), Limit: ptr(100), Cursor: cursor})
+		page, err := b.client.ListAppsWithResponse(ctx, &hellonewappsdk.ListAppsParams{Locale: ptr(hellonewappsdk.ListAppsParamsLocale(locale)), Limit: ptr(100), Cursor: cursor})
 		if err != nil {
 			return c, err
 		}
@@ -433,12 +433,12 @@ func covered(all []Named, seen map[string]bool) []string {
 	return out
 }
 
-func subjectOf(s openbinsdk.ReplacementSubject) Subject {
+func subjectOf(s hellonewappsdk.ReplacementSubject) Subject {
 	return Subject{s.Slug, s.DisplayName, s.CategorySlug, s.TypicalStack, s.Summary, val(s.TypicalInstallerBytes), val(s.TypicalIdleMemoryBytes), s.AlternativeCount}
 }
 
 // summaries converts a page of apps directly from the API's aggregated summary.
-func (b *Backend) summaries(items []openbinsdk.AppSummary) []App {
+func (b *Backend) summaries(items []hellonewappsdk.AppSummary) []App {
 	out := make([]App, 0, len(items))
 	for _, it := range items {
 		out = append(out, b.appOf(it))
@@ -446,7 +446,7 @@ func (b *Backend) summaries(items []openbinsdk.AppSummary) []App {
 	return out
 }
 
-func (b *Backend) appOf(s openbinsdk.AppSummary) App {
+func (b *Backend) appOf(s hellonewappsdk.AppSummary) App {
 	a := App{
 		Slug: s.Slug, Name: s.Name, Tagline: s.Tagline, Publisher: val(s.PublisherName),
 		Type: string(s.AppType), Language: s.PrimaryLanguage, Framework: s.GuiFramework,
@@ -469,8 +469,8 @@ func (b *Backend) appOf(s openbinsdk.AppSummary) App {
 
 // mediaURL picks the picture to show. ADR 0002: only desktop_variants, only WebP
 // or PNG. This build has no AVIF decoder, so an AVIF URL is never returned.
-func (b *Backend) mediaURL(m openbinsdk.MediaItem) string {
-	for _, format := range []openbinsdk.MediaVariantFormat{"webp", "png"} {
+func (b *Backend) mediaURL(m hellonewappsdk.MediaItem) string {
+	for _, format := range []hellonewappsdk.MediaVariantFormat{"webp", "png"} {
 		for _, v := range m.DesktopVariants {
 			if v.Format != format || strings.HasSuffix(strings.ToLower(v.Url), ".avif") {
 				continue
@@ -488,13 +488,13 @@ func (b *Backend) mediaURL(m openbinsdk.MediaItem) string {
 	return ""
 }
 
-func summarySecurity(s openbinsdk.SecuritySummary) Security {
+func summarySecurity(s hellonewappsdk.SecuritySummary) Security {
 	return Security{string(s.Status), s.MaliciousCount + s.SuspiciousCount, s.EnginesTotal, val(s.SignatureStatus), s.Note}
 }
 
 // Search answers a query from the API, or from the snapshot's index when offline.
 func (b *Backend) Search(ctx context.Context, q Query) Results {
-	p := &openbinsdk.ListAppsParams{Locale: ptr(openbinsdk.ListAppsParamsLocale(q.Locale)), NativeOnly: &q.Native, Limit: ptr(100)}
+	p := &hellonewappsdk.ListAppsParams{Locale: ptr(hellonewappsdk.ListAppsParamsLocale(q.Locale)), NativeOnly: &q.Native, Limit: ptr(100)}
 	if t := strings.TrimSpace(q.Text); t != "" {
 		p.Q = &t
 	}
@@ -505,7 +505,7 @@ func (b *Backend) Search(ctx context.Context, q Query) Results {
 		p.Arch = &q.Arch
 	}
 	if q.Type != "" {
-		p.AppType = ptr(openbinsdk.ListAppsParamsAppType(q.Type))
+		p.AppType = ptr(hellonewappsdk.ListAppsParamsAppType(q.Type))
 	}
 	if q.CleanOnly {
 		p.VerifiedCleanOnly = ptr(true)
@@ -540,8 +540,8 @@ func (b *Backend) searchSnapshot(q Query) Results {
 }
 
 // Detail reads one app. There is no offline copy of details.
-func (b *Backend) Detail(ctx context.Context, slug, locale string) (*openbinsdk.AppDetail, error) {
-	r, err := b.client.GetAppWithResponse(ctx, slug, &openbinsdk.GetAppParams{Locale: ptr(openbinsdk.GetAppParamsLocale(locale))})
+func (b *Backend) Detail(ctx context.Context, slug, locale string) (*hellonewappsdk.AppDetail, error) {
+	r, err := b.client.GetAppWithResponse(ctx, slug, &hellonewappsdk.GetAppParams{Locale: ptr(hellonewappsdk.GetAppParamsLocale(locale))})
 	if err != nil {
 		return nil, err
 	}
@@ -553,8 +553,8 @@ func (b *Backend) Detail(ctx context.Context, slug, locale string) (*openbinsdk.
 
 // Alternatives reads every vetted candidate; the view filters them itself so it
 // can say why one was ruled out.
-func (b *Backend) Alternatives(ctx context.Context, subject, locale string) (*openbinsdk.AlternativesResponse, error) {
-	r, err := b.client.GetAlternativesWithResponse(ctx, subject, &openbinsdk.GetAlternativesParams{Locale: ptr(openbinsdk.GetAlternativesParamsLocale(locale)), NativeOnly: ptr(false)})
+func (b *Backend) Alternatives(ctx context.Context, subject, locale string) (*hellonewappsdk.AlternativesResponse, error) {
+	r, err := b.client.GetAlternativesWithResponse(ctx, subject, &hellonewappsdk.GetAlternativesParams{Locale: ptr(hellonewappsdk.GetAlternativesParamsLocale(locale)), NativeOnly: ptr(false)})
 	if err != nil {
 		return nil, err
 	}
@@ -572,14 +572,14 @@ type PlanKey struct {
 
 // PlanResult holds the plan, or the refusal the API gave.
 type PlanResult struct {
-	Plan    *openbinsdk.InstallPlanResponse
-	Problem *openbinsdk.ProblemDetails
+	Plan    *hellonewappsdk.InstallPlanResponse
+	Problem *hellonewappsdk.ProblemDetails
 }
 
 // Plan asks the API which file to get. It downloads nothing. When the API can't
 // be reached there is no plan: the client never guesses one.
 func (b *Backend) Plan(ctx context.Context, k PlanKey) (PlanResult, error) {
-	req := openbinsdk.InstallPlanRequest{AppSlug: k.Slug, Os: k.OS, Arch: k.Arch, AllowEmulated: &k.Emulated}
+	req := hellonewappsdk.InstallPlanRequest{AppSlug: k.Slug, Os: k.OS, Arch: k.Arch, AllowEmulated: &k.Emulated}
 	if k.Format != "" {
 		req.PreferredFormat = &k.Format
 	}

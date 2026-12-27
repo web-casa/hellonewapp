@@ -1,5 +1,5 @@
 // Package downloader implements a pure-Go, resumable, SHA-256-verified file
-// downloader with bbolt history persistence for the OpenBin desktop and CLI clients.
+// downloader with bbolt history persistence for the HelloNewAPP desktop and CLI clients.
 // It contains zero server or private platform imports.
 package downloader
 
@@ -403,7 +403,7 @@ func (m *Manager) Enqueue(req Request) (Task, error) {
 		return Task{}, err
 	}
 	destPath := filepath.Join(destDir, name)
-	partPath := destPath + ".openbin.part"
+	partPath := destPath + ".hellonewapp.part"
 
 	m.mu.Lock()
 	for _, existing := range m.tasks {
@@ -478,7 +478,7 @@ func (m *Manager) DownloadSync(ctx context.Context, req Request, onProgress func
 		Filename:        name,
 		DestDir:         destDir,
 		DestPath:        destPath,
-		PartPath:        destPath + ".openbin.part",
+		PartPath:        destPath + ".hellonewapp.part",
 		URL:             req.URL,
 		ExpectedSHA256:  sha,
 		ExpectedSize:    req.ExpectedSize,
@@ -569,7 +569,7 @@ func (m *Manager) startTask(id string) {
 	}()
 }
 
-// Pause stops an active download while preserving .openbin.part and .part.meta for resumption.
+// Pause stops an active download while preserving .hellonewapp.part and .part.meta for resumption.
 func (m *Manager) Pause(id string) error {
 	m.mu.Lock()
 	run, running := m.active[id]
@@ -619,7 +619,7 @@ func (m *Manager) Resume(id string) error {
 	return nil
 }
 
-// Cancel stops a download and deletes its .openbin.part and .part.meta files.
+// Cancel stops a download and deletes its .hellonewapp.part and .part.meta files.
 func (m *Manager) Cancel(id string) error {
 	m.mu.Lock()
 	run, running := m.active[id]
@@ -682,7 +682,7 @@ func (m *Manager) doWithRedirects(ctx context.Context, rawURL string, extraHeade
 		if err != nil {
 			return nil, err
 		}
-		req.Header.Set("User-Agent", "OpenBin-Client/0.4 (+https://openbin.store)")
+		req.Header.Set("User-Agent", "HelloNewAPP-Client/0.5 (+https://hellonewapp.com)")
 		for k, v := range extraHeaders {
 			if strings.EqualFold(k, "Authorization") && hop > 0 {
 				orig, _ := url.Parse(rawURL)

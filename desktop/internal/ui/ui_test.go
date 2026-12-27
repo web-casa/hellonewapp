@@ -18,10 +18,10 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/google/uuid"
 
-	"github.com/web-casa/openbin/desktop/internal/catalogcache"
-	"github.com/web-casa/openbin/desktop/internal/downloader"
-	"github.com/web-casa/openbin/desktop/internal/installer"
-	"github.com/web-casa/openbin/pkg/openbinsdk"
+	"github.com/web-casa/hellonewapp/desktop/internal/catalogcache"
+	"github.com/web-casa/hellonewapp/desktop/internal/downloader"
+	"github.com/web-casa/hellonewapp/desktop/internal/installer"
+	"github.com/web-casa/hellonewapp/pkg/hellonewappsdk"
 )
 
 // fakeAPI answers with recorded responses of the development API. Pictures are
@@ -74,7 +74,7 @@ func newFakeAPI(t *testing.T) *fakeAPI {
 		case p == "/v1/alternatives/termius":
 			send(w, 200, "alternatives.termius.json")
 		case p == "/v1/install-plans":
-			var req openbinsdk.InstallPlanRequest
+			var req hellonewappsdk.InstallPlanRequest
 			_ = json.NewDecoder(r.Body).Decode(&req)
 			if req.AppSlug == "quarantine-demo" {
 				send(w, 409, "plan.409.json")
@@ -261,7 +261,7 @@ func TestOfflineFallsBackToSnapshot(t *testing.T) {
 	if m.catalog.Peek().Source != SourceSnapshot {
 		t.Fatalf("source is %v", m.catalog.Peek().Source)
 	}
-	if !tt.HasText("Can’t reach OpenBin") || !tt.HasText("Offline snapshot") || !tt.HasText("Velotype") {
+	if !tt.HasText("Can’t reach HelloNewAPP") || !tt.HasText("Offline snapshot") || !tt.HasText("Velotype") {
 		t.Errorf("offline page is wrong: %q", tt.Texts())
 	}
 	m.open(Route{Page: pageBrowse})
@@ -302,18 +302,18 @@ func TestUnknownCapabilityIsNeverSupport(t *testing.T) {
 
 func TestMediaNeverAVIF(t *testing.T) {
 	b := &Backend{base: "http://api.test"}
-	v := func(f, u string) openbinsdk.MediaVariant {
-		return openbinsdk.MediaVariant{Format: openbinsdk.MediaVariantFormat(f), Url: u}
+	v := func(f, u string) hellonewappsdk.MediaVariant {
+		return hellonewappsdk.MediaVariant{Format: hellonewappsdk.MediaVariantFormat(f), Url: u}
 	}
 	for name, c := range map[string]struct {
-		in   openbinsdk.MediaItem
+		in   hellonewappsdk.MediaItem
 		want string
 	}{
-		"prefers webp":          {openbinsdk.MediaItem{DesktopVariants: []openbinsdk.MediaVariant{v("png", "https://x/a.png"), v("webp", "https://x/a.webp")}}, "https://x/a.webp"},
-		"skips avif":            {openbinsdk.MediaItem{DesktopVariants: []openbinsdk.MediaVariant{v("avif", "https://x/a.avif"), v("png", "https://x/a.png")}}, "https://x/a.png"},
-		"skips mislabelled":     {openbinsdk.MediaItem{DesktopVariants: []openbinsdk.MediaVariant{v("webp", "https://x/a.AVIF")}}, ""},
-		"ignores web variants":  {openbinsdk.MediaItem{WebVariants: []openbinsdk.MediaVariant{v("png", "https://x/a.png")}}, ""},
-		"follows the API's URL": {openbinsdk.MediaItem{DesktopVariants: []openbinsdk.MediaVariant{v("png", "http://127.0.0.1:18080/dev-media/icon/a.png")}}, "http://api.test/dev-media/icon/a.png"},
+		"prefers webp":          {hellonewappsdk.MediaItem{DesktopVariants: []hellonewappsdk.MediaVariant{v("png", "https://x/a.png"), v("webp", "https://x/a.webp")}}, "https://x/a.webp"},
+		"skips avif":            {hellonewappsdk.MediaItem{DesktopVariants: []hellonewappsdk.MediaVariant{v("avif", "https://x/a.avif"), v("png", "https://x/a.png")}}, "https://x/a.png"},
+		"skips mislabelled":     {hellonewappsdk.MediaItem{DesktopVariants: []hellonewappsdk.MediaVariant{v("webp", "https://x/a.AVIF")}}, ""},
+		"ignores web variants":  {hellonewappsdk.MediaItem{WebVariants: []hellonewappsdk.MediaVariant{v("png", "https://x/a.png")}}, ""},
+		"follows the API's URL": {hellonewappsdk.MediaItem{DesktopVariants: []hellonewappsdk.MediaVariant{v("png", "http://127.0.0.1:18080/dev-media/icon/a.png")}}, "http://api.test/dev-media/icon/a.png"},
 	} {
 		if got := b.mediaURL(c.in); got != c.want {
 			t.Errorf("%s: got %q, want %q", name, got, c.want)
@@ -378,13 +378,13 @@ func TestDownloadAndVerifyAndExtractPortableUI(t *testing.T) {
 		case "/v1/install-plans":
 			ver := "0.9.4"
 			sha := zipSHA
-			plan := openbinsdk.InstallPlanResponse{
-				Status:      openbinsdk.ExactMatch,
+			plan := hellonewappsdk.InstallPlanResponse{
+				Status:      hellonewappsdk.ExactMatch,
 				AppSlug:     "velotype",
 				RawVersion:  &ver,
 				Explanation: "Exact portable zip match.",
 				ExpiresAt:   time.Now().Add(10 * time.Minute),
-				SelectedAsset: &openbinsdk.AssetInfo{
+				SelectedAsset: &hellonewappsdk.AssetInfo{
 					Id:                  uuid.New(),
 					Filename:            "demo-portable.zip",
 					PackageFormat:       "portable_zip",
@@ -392,9 +392,9 @@ func TestDownloadAndVerifyAndExtractPortableUI(t *testing.T) {
 					Sha256:              &sha,
 					OfficialDownloadUrl: dlSrv.URL + "/files/demo-portable.zip",
 					SignatureStatus:     "unsigned",
-					SecurityStatus:      openbinsdk.AssetInfoSecurityStatusVerifiedClean,
+					SecurityStatus:      hellonewappsdk.AssetInfoSecurityStatusVerifiedClean,
 					LifecycleStatus:     "active",
-					Targets:             []openbinsdk.AssetTargetInfo{{OsCode: "linux", ArchCode: "aarch64", SupportMode: openbinsdk.AssetTargetInfoSupportModeNative}},
+					Targets:             []hellonewappsdk.AssetTargetInfo{{OsCode: "linux", ArchCode: "aarch64", SupportMode: hellonewappsdk.AssetTargetInfoSupportModeNative}},
 				},
 			}
 			w.Header().Set("Content-Type", "application/json")

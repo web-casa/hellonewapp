@@ -1,4 +1,4 @@
-package openbinsdk
+package hellonewappsdk
 
 import (
 	"fmt"
@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// DeepLink represents a parsed hellonewapp:// or legacy openbin:// URI.
+// DeepLink represents a parsed hellonewapp:// URI.
 type DeepLink struct {
 	Scheme  string
 	Action  string // install | app | bundle
@@ -17,15 +17,15 @@ type DeepLink struct {
 	URL     string
 }
 
-// ParseDeepLink parses both hellonewapp:// and legacy openbin:// deep links.
+// ParseDeepLink parses hellonewapp:// deep links.
 func ParseDeepLink(raw string) (DeepLink, error) {
 	u, err := url.Parse(strings.TrimSpace(raw))
 	if err != nil {
 		return DeepLink{}, fmt.Errorf("parse deep link: %w", err)
 	}
 	scheme := strings.ToLower(u.Scheme)
-	if scheme != "hellonewapp" && scheme != "openbin" {
-		return DeepLink{}, fmt.Errorf("unsupported deep-link scheme %q (want hellonewapp or openbin)", u.Scheme)
+	if scheme != "hellonewapp" {
+		return DeepLink{}, fmt.Errorf("unsupported deep-link scheme %q (want hellonewapp)", u.Scheme)
 	}
 	action := strings.ToLower(u.Host)
 	q := u.Query()

@@ -8,7 +8,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/web-casa/openbin/pkg/openbinsdk"
+	"github.com/web-casa/hellonewapp/pkg/hellonewappsdk"
 
 	s "github.com/egoist/mygo/style"
 )
@@ -24,7 +24,7 @@ func (m *Model) app(slug string) {
 		m.offlineApp(summary)
 		return
 	}
-	detail := ui.NewAsync(func() detailKey { return detailKey{slug, m.locale.Get(), m.revision.Get()} }, func(ctx context.Context, k detailKey) (*openbinsdk.AppDetail, error) {
+	detail := ui.NewAsync(func() detailKey { return detailKey{slug, m.locale.Get(), m.revision.Get()} }, func(ctx context.Context, k detailKey) (*hellonewappsdk.AppDetail, error) {
 		return m.o.Backend.Detail(ctx, k.Slug, k.Locale)
 	})
 	scrollPage(func() {
@@ -101,10 +101,10 @@ func (m *Model) appHeader(a App, targets []Target) {
 	})
 }
 
-func (m *Model) appBody(d *openbinsdk.AppDetail) {
+func (m *Model) appBody(d *hellonewappsdk.AppDetail) {
 	a := m.o.Backend.appOf(d.Summary)
-	var assets []openbinsdk.AssetInfo
-	var rel *openbinsdk.ReleaseInfo
+	var assets []hellonewappsdk.AssetInfo
+	var rel *hellonewappsdk.ReleaseInfo
 	for i := range d.Releases {
 		if r := &d.Releases[i]; rel == nil || (r.Channel == "stable" && r.LifecycleStatus == "active" && rel.Channel != "stable") {
 			rel = r
@@ -126,7 +126,7 @@ func (m *Model) appBody(d *openbinsdk.AppDetail) {
 			ui.Icon(icBlocked).Style(s.FontSize(22), s.TextColor(cBad))
 			ui.Column().Style(s.Grow(1), s.Gap(4)).Children(func() {
 				ui.Text(m.tr("This app is quarantined", "该应用已被隔离")).Style(tStrong, s.TextColor(cBad))
-				ui.Text(m.tr("Scanners flagged the file, so OpenBin will not hand out a download plan for it. The API answers every request with 409 Conflict until a review clears it.", "扫描引擎判定文件有风险，OpenBin 不会为它生成下载计划。在复核解除之前，接口对所有请求一律返回 409 Conflict。")).Style(tBody)
+				ui.Text(m.tr("Scanners flagged the file, so HelloNewAPP will not hand out a download plan for it. The API answers every request with 409 Conflict until a review clears it.", "扫描引擎判定文件有风险，HelloNewAPP 不会为它生成下载计划。在复核解除之前，接口对所有请求一律返回 409 Conflict。")).Style(tBody)
 				ui.Text(a.Security.Note).Style(tMono)
 			})
 		})
@@ -169,7 +169,7 @@ func (m *Model) facts(a App) {
 	})
 }
 
-func (m *Model) gallery(a App, media []openbinsdk.MediaItem) {
+func (m *Model) gallery(a App, media []hellonewappsdk.MediaItem) {
 	type picture struct{ URL, Theme, Alt, Source string }
 	var all []picture
 	for _, it := range media {
@@ -240,7 +240,7 @@ func (m *Model) gallery(a App, media []openbinsdk.MediaItem) {
 	})
 }
 
-func (m *Model) about(a App, d *openbinsdk.AppDetail, rel *openbinsdk.ReleaseInfo) {
+func (m *Model) about(a App, d *hellonewappsdk.AppDetail, rel *hellonewappsdk.ReleaseInfo) {
 	ui.Row().Style(fill, s.Gap(40), s.Align(s.Start)).Children(func() {
 		ui.Column().Style(s.Grow(1), s.MinWidth(0), s.Gap(12)).Children(func() {
 			ui.Text(m.tr("About", "简介")).Style(tTitle)
@@ -268,11 +268,11 @@ func (m *Model) about(a App, d *openbinsdk.AppDetail, rel *openbinsdk.ReleaseInf
 	})
 }
 
-func (m *Model) builds(a App, rel openbinsdk.ReleaseInfo) {
+func (m *Model) builds(a App, rel hellonewappsdk.ReleaseInfo) {
 	cat := m.catalog.Peek()
 	type line struct {
-		f openbinsdk.AssetInfo
-		t openbinsdk.AssetTargetInfo
+		f hellonewappsdk.AssetInfo
+		t hellonewappsdk.AssetTargetInfo
 	}
 	var lines []line
 	for _, f := range rel.Assets {
@@ -344,7 +344,7 @@ func (m *Model) builds(a App, rel openbinsdk.ReleaseInfo) {
 	})
 }
 
-func (m *Model) evidence(d *openbinsdk.AppDetail) {
+func (m *Model) evidence(d *hellonewappsdk.AppDetail) {
 	ui.Column().Style(card, fill, s.Gap(12)).Children(func() {
 		ui.Text(m.tr("Zero-WebView evidence", "零 WebView 证据")).Style(tHeading)
 		if len(d.EvidenceClaims) == 0 {
@@ -372,7 +372,7 @@ func (m *Model) evidence(d *openbinsdk.AppDetail) {
 	})
 }
 
-func (m *Model) capabilities(d *openbinsdk.AppDetail) {
+func (m *Model) capabilities(d *hellonewappsdk.AppDetail) {
 	if len(d.Capabilities) == 0 {
 		return
 	}
@@ -388,7 +388,7 @@ func (m *Model) capabilities(d *openbinsdk.AppDetail) {
 }
 
 // layerOf puts a scan record in one of the four security layers.
-func layerOf(r openbinsdk.SecurityScanRecord) int {
+func layerOf(r hellonewappsdk.SecurityScanRecord) int {
 	switch {
 	case r.Provider == "signature" || r.Provider == "slsa":
 		return 0
@@ -400,10 +400,10 @@ func layerOf(r openbinsdk.SecurityScanRecord) int {
 	return 1
 }
 
-func (m *Model) security(a App, d *openbinsdk.AppDetail, assets []openbinsdk.AssetInfo) {
+func (m *Model) security(a App, d *hellonewappsdk.AppDetail, assets []hellonewappsdk.AssetInfo) {
 	type record struct {
 		file string
-		r    openbinsdk.SecurityScanRecord
+		r    hellonewappsdk.SecurityScanRecord
 	}
 	var layers [4][]record
 	scanned := 0
@@ -473,7 +473,7 @@ func (m *Model) security(a App, d *openbinsdk.AppDetail, assets []openbinsdk.Ass
 	})
 }
 
-func (m *Model) performance(a App, d *openbinsdk.AppDetail) {
+func (m *Model) performance(a App, d *hellonewappsdk.AppDetail) {
 	if len(d.Benchmarks) == 0 {
 		return
 	}

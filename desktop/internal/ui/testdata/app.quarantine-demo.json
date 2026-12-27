@@ -11,14 +11,14 @@
     "evidence_claims": [
         {
             "claim_type": "no_webview_binary",
-            "source_ref": "https://openbin.store/fixtures/quarantine",
+            "source_ref": "https://hellonewapp.com/fixtures/quarantine",
             "status": "verified",
             "summary": "Zero browser-engine or hybrid-runtime symbols linked (Qt Widgets).",
             "verified_at": "2026-12-26T23:46:02.985034+08:00",
-            "verified_by": "openbin-fixture-audit"
+            "verified_by": "hellonewapp-fixture-audit"
         }
     ],
-    "homepage_url": "https://openbin.store/fixtures/quarantine",
+    "homepage_url": "https://hellonewapp.com/fixtures/quarantine",
     "license_url": null,
     "media": [
         {
@@ -98,7 +98,7 @@
                     "filename": "quarantine-demo-0.0.1-x64.exe",
                     "id": "01a2b307-ce68-727e-9d85-4360a24a6d6f",
                     "lifecycle_status": "quarantined",
-                    "official_download_url": "https://openbin.store/fixtures/quarantine/releases/download/v0.0.1/quarantine-demo-0.0.1-x64.exe",
+                    "official_download_url": "https://hellonewapp.com/fixtures/quarantine/releases/download/v0.0.1/quarantine-demo-0.0.1-x64.exe",
                     "package_format": "exe",
                     "release_id": "01a2b307-ce67-7ce2-a037-cdc0a5fa0c18",
                     "revision": 1,
@@ -144,7 +144,7 @@
             "version_scheme": "semver"
         }
     ],
-    "repo_url": "https://openbin.store/fixtures/quarantine",
+    "repo_url": "https://hellonewapp.com/fixtures/quarantine",
     "resolved_from_alias": null,
     "security_scans": [
         {

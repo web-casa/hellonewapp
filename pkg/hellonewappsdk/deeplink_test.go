@@ -1,4 +1,4 @@
-package openbinsdk
+package hellonewappsdk
 
 import "testing"
 
@@ -11,9 +11,9 @@ func TestParseDeepLink(t *testing.T) {
 		t.Fatalf("unexpected parsed link: %+v", dl)
 	}
 
-	legacy, err := ParseDeepLink("openbin://app/zed")
-	if err != nil || legacy.Scheme != "openbin" || legacy.Action != "app" || legacy.Slug != "zed" {
-		t.Fatalf("legacy openbin:// failed: dl=%+v err=%v", legacy, err)
+	appLink, err := ParseDeepLink("hellonewapp://app/zed")
+	if err != nil || appLink.Scheme != "hellonewapp" || appLink.Action != "app" || appLink.Slug != "zed" {
+		t.Fatalf("app link failed: dl=%+v err=%v", appLink, err)
 	}
 
 	b, err := ParseDeepLink("hellonewapp://bundle?url=https%3A%2F%2Fhellonewapp.com%2Fstack")
@@ -24,7 +24,7 @@ func TestParseDeepLink(t *testing.T) {
 	for _, bad := range []string{
 		"javascript://alert(1)",
 		"hellonewapp://install/INVALID",
-		"openbin://bundle?url=http://127.0.0.1/x.json",
+		"hellonewapp://bundle?url=http://127.0.0.1/x.json",
 		"hellonewapp://unknown/zed",
 	} {
 		if _, err := ParseDeepLink(bad); err == nil {

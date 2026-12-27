@@ -1,9 +1,9 @@
 openapi: 3.0.3
 info:
-  title: OpenBin.Store Public Catalog API
+  title: HelloNewAPP Public Catalog API
   version: 1.0.0
   description: |
-    Public versioned REST API for OpenBin.Store — the zero-WebView native desktop app market,
+    Public versioned REST API for HelloNewAPP — the zero-WebView native desktop app market,
     replacement discovery engine, and multi-architecture verified distribution catalog.
     All errors follow RFC 9457 Problem Details.
 servers:
@@ -341,7 +341,7 @@ paths:
     post:
       operationId: verifySubmissionBadge
       tags: [submissions]
-      summary: Verify an optional OpenBin README/website badge backlink via SSRF-safe fetch
+      summary: Verify an optional HelloNewAPP README/website badge backlink via SSRF-safe fetch
       parameters:
         - name: id
           in: path

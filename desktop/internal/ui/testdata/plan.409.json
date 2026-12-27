@@ -3,5 +3,5 @@
     "detail": "Matching asset is quarantined or withdrawn and cannot be planned for installation.",
     "status": 409,
     "title": "Blocked by Security Policy",
-    "type": "https://openbin.store/problems/asset_quarantined"
+    "type": "https://hellonewapp.com/problems/asset_quarantined"
 }

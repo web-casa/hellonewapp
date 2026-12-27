@@ -8,7 +8,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/web-casa/openbin/pkg/openbinsdk"
+	"github.com/web-casa/hellonewapp/pkg/hellonewappsdk"
 
 	s "github.com/egoist/mygo/style"
 )
@@ -24,7 +24,7 @@ func (m *Model) alternatives() {
 	})
 }
 
-func levelOf(c openbinsdk.AlternativeCandidate, code string) string {
+func levelOf(c hellonewappsdk.AlternativeCandidate, code string) string {
 	for _, k := range c.Capabilities {
 		if k.CapabilityCode == code {
 			return string(k.SupportLevel)
@@ -35,9 +35,9 @@ func levelOf(c openbinsdk.AlternativeCandidate, code string) string {
 
 // ruledOut says why a candidate fails the filters, or "" when it passes.
 // Unknown support never counts as support.
-func (m *Model) ruledOut(c openbinsdk.AlternativeCandidate, os, arch string, native bool, must []string, name func(string) string) string {
+func (m *Model) ruledOut(c hellonewappsdk.AlternativeCandidate, os, arch string, native bool, must []string, name func(string) string) string {
 	if os != "" || arch != "" {
-		if !slices.ContainsFunc(c.App.SupportedTargets, func(t openbinsdk.TargetBadge) bool {
+		if !slices.ContainsFunc(c.App.SupportedTargets, func(t hellonewappsdk.TargetBadge) bool {
 			ok := Target{t.OsCode, t.ArchCode, string(t.SupportMode)}
 			return (os == "" || ok.OS == os) && (arch == "" || ok.Arch == arch) && (!native || ok.native())
 		}) {
@@ -76,7 +76,7 @@ func (m *Model) subject(slug string) {
 	if keep := slices.DeleteFunc(slices.Clone(m.must.Peek()), func(c string) bool { return name(c) == c }); len(keep) != len(m.must.Peek()) {
 		ui.Current().Post(func() { m.must.Set(keep) })
 	}
-	answer := ui.NewAsync(func() detailKey { return detailKey{slug, m.locale.Get(), m.revision.Get()} }, func(ctx context.Context, k detailKey) (*openbinsdk.AlternativesResponse, error) {
+	answer := ui.NewAsync(func() detailKey { return detailKey{slug, m.locale.Get(), m.revision.Get()} }, func(ctx context.Context, k detailKey) (*hellonewappsdk.AlternativesResponse, error) {
 		return m.o.Backend.Alternatives(ctx, k.Slug, k.Locale)
 	})
 	scrollPage(func() {
@@ -125,13 +125,13 @@ func (m *Model) subjectFilters(caps []Capability) {
 	})
 }
 
-func (m *Model) candidates(sub Subject, all []openbinsdk.AlternativeCandidate, caps []Capability, name func(string) string) {
+func (m *Model) candidates(sub Subject, all []hellonewappsdk.AlternativeCandidate, caps []Capability, name func(string) string) {
 	os, arch, native, must := m.altOS.Get(), m.altArch.Get(), m.altNative.Get(), m.must.Get()
 	type out struct {
-		c   openbinsdk.AlternativeCandidate
+		c   hellonewappsdk.AlternativeCandidate
 		why string
 	}
-	var in []openbinsdk.AlternativeCandidate
+	var in []hellonewappsdk.AlternativeCandidate
 	var excluded []out
 	for _, c := range all {
 		if why := m.ruledOut(c, os, arch, native, must, name); why != "" {
@@ -171,7 +171,7 @@ func (m *Model) candidates(sub Subject, all []openbinsdk.AlternativeCandidate, c
 	}
 }
 
-func (m *Model) candidate(sub Subject, c openbinsdk.AlternativeCandidate) {
+func (m *Model) candidate(sub Subject, c hellonewappsdk.AlternativeCandidate) {
 	a := m.o.Backend.appOf(c.App)
 	ui.Column().Style(card, fill, s.Radius(20), s.Padding(22), s.Gap(18)).Children(func() {
 		ui.Row().Style(fill, s.Gap(16), s.Align(s.Start)).Children(func() {
@@ -191,7 +191,7 @@ func (m *Model) candidate(sub Subject, c openbinsdk.AlternativeCandidate) {
 			ui.Column().Style(s.Align(s.End), s.NoShrink(true)).Children(func() {
 				ui.Text(fmt.Sprintf("%d/100", c.FitScore)).Style(tNumber, s.FontSize(24))
 				ui.Text(m.tr("Fit", "匹配度")).Style(tSmall)
-				if slices.ContainsFunc(c.Capabilities, func(k openbinsdk.CapabilityClaim) bool { return k.SupportLevel != "unknown" }) {
+				if slices.ContainsFunc(c.Capabilities, func(k hellonewappsdk.CapabilityClaim) bool { return k.SupportLevel != "unknown" }) {
 					ui.Text(fmt.Sprintf(m.tr("Covers %s of what we verified", "已核验能力覆盖 %s"), percent(c.KnownCoverageRatio))).Style(tSmall)
 				}
 			})
@@ -213,11 +213,11 @@ func (m *Model) candidate(sub Subject, c openbinsdk.AlternativeCandidate) {
 	})
 }
 
-func (m *Model) matrix(all []openbinsdk.AlternativeCandidate, caps []Capability) {
+func (m *Model) matrix(all []hellonewappsdk.AlternativeCandidate, caps []Capability) {
 	ui.Column().Style(fill, s.Gap(14)).Children(func() {
 		sectionHead(m.tr("Capability by capability", "逐项能力对照"), "", nil)
 		ui.Column().Style(card, fill, s.Padding(4, 18)).Children(func() {
-			line := func(first bool, head func(), cell func(openbinsdk.AlternativeCandidate)) {
+			line := func(first bool, head func(), cell func(hellonewappsdk.AlternativeCandidate)) {
 				look := s.Of(fill, s.Padding(10, 0), s.Gap(12), s.Columns(s.Tracks(append([]s.Track{s.Fr(1.4)}, slices.Repeat([]s.Track{s.Fr(1)}, len(all))...)...)))
 				if !first {
 					look = s.Of(look, ruleTop)
@@ -229,9 +229,9 @@ func (m *Model) matrix(all []openbinsdk.AlternativeCandidate, caps []Capability)
 					}
 				})
 			}
-			line(true, func() { ui.Text(m.tr("Capability", "能力")).Style(tSmall) }, func(c openbinsdk.AlternativeCandidate) { ui.Text(c.App.Name).Style(tStrong) })
+			line(true, func() { ui.Text(m.tr("Capability", "能力")).Style(tSmall) }, func(c hellonewappsdk.AlternativeCandidate) { ui.Text(c.App.Name).Style(tStrong) })
 			for _, k := range caps {
-				line(false, func() { ui.Text(m.tr(k.EN, k.ZH)).Style(s.FontSize(13.5), s.TextColor(cInk)) }, func(c openbinsdk.AlternativeCandidate) { m.support(levelOf(c, k.Code)) })
+				line(false, func() { ui.Text(m.tr(k.EN, k.ZH)).Style(s.FontSize(13.5), s.TextColor(cInk)) }, func(c hellonewappsdk.AlternativeCandidate) { m.support(levelOf(c, k.Code)) })
 			}
 		})
 	})

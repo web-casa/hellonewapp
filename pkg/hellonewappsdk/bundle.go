@@ -1,4 +1,4 @@
-package openbinsdk
+package hellonewappsdk
 
 import (
 	"encoding/json"
@@ -24,7 +24,7 @@ type BundleApp struct {
 	Name string `json:"name,omitempty"`
 }
 
-// Bundle matches schema/bundle.schema.json for portable OpenBin stack exports.
+// Bundle matches schema/bundle.schema.json for portable HelloNewAPP stack exports.
 type Bundle struct {
 	SchemaVersion int               `json:"schema_version"`
 	Name          string            `json:"name"`
@@ -34,7 +34,7 @@ type Bundle struct {
 	Apps          []BundleApp       `json:"apps"`
 }
 
-// ParseBundle decodes and validates an openbin-bundle.json document (capped at 512 KiB).
+// ParseBundle decodes and validates a hellonewapp-bundle.json document (capped at 512 KiB).
 func ParseBundle(r io.Reader) (Bundle, error) {
 	data, err := io.ReadAll(io.LimitReader(r, 512<<10+1))
 	if err != nil {

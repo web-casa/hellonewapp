@@ -72,7 +72,7 @@
             "status": "verified",
             "summary": "Zero browser-engine or hybrid-runtime symbols linked (GPUI).",
             "verified_at": "2026-12-26T23:46:02.943157+08:00",
-            "verified_by": "openbin-fixture-audit"
+            "verified_by": "hellonewapp-fixture-audit"
         }
     ],
     "homepage_url": "https://github.com/example/velotype",

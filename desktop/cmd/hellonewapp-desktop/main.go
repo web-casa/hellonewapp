@@ -1,4 +1,4 @@
-// Command openbin-desktop is the OpenBin.Store client. Its interface is MyGo
+// Command hellonewapp-desktop is the HelloNewAPP client. Its interface is MyGo
 // Native, drawn on the GPU: builds use mygo_nowebview, so no WebView is linked.
 package main
 
@@ -21,10 +21,10 @@ import (
 	mygoui "github.com/egoist/mygo/ui"
 	_ "golang.org/x/image/webp" // desktop media variants are WebP or PNG (ADR 0002)
 
-	"github.com/web-casa/openbin/desktop/internal/catalogcache"
-	"github.com/web-casa/openbin/desktop/internal/downloader"
-	"github.com/web-casa/openbin/desktop/internal/installer"
-	"github.com/web-casa/openbin/desktop/internal/ui"
+	"github.com/web-casa/hellonewapp/desktop/internal/catalogcache"
+	"github.com/web-casa/hellonewapp/desktop/internal/downloader"
+	"github.com/web-casa/hellonewapp/desktop/internal/installer"
+	"github.com/web-casa/hellonewapp/desktop/internal/ui"
 )
 
 const version = "0.4.0-phase4"
@@ -80,7 +80,7 @@ func isLoopbackAPI(raw string) bool {
 // A smoke test keeps out of the user's own files.
 func paths(smoke bool) (cache, dlDB, recDB, dlDir, appsDir, prefs string, cleanup func(), err error) {
 	if smoke {
-		dir, err := os.MkdirTemp("", "openbin-smoke-")
+		dir, err := os.MkdirTemp("", "hellonewapp-smoke-")
 		if err != nil {
 			return "", "", "", "", "", "", nil, err
 		}
@@ -102,16 +102,16 @@ func paths(smoke bool) (cache, dlDB, recDB, dlDir, appsDir, prefs string, cleanu
 		return "", "", "", "", "", "", nil, err
 	}
 	homeDir, _ := os.UserHomeDir()
-	downloads := filepath.Join(cacheDir, "openbin", "downloads")
+	downloads := filepath.Join(cacheDir, "hellonewapp", "downloads")
 	if homeDir != "" {
-		downloads = filepath.Join(homeDir, "Downloads", "OpenBin")
+		downloads = filepath.Join(homeDir, "Downloads", "HelloNewAPP")
 	}
-	return filepath.Join(cacheDir, "openbin", "catalog.bbolt"),
-		filepath.Join(cacheDir, "openbin", "downloads.bbolt"),
-		filepath.Join(cacheDir, "openbin", "receipts.bbolt"),
+	return filepath.Join(cacheDir, "hellonewapp", "catalog.bbolt"),
+		filepath.Join(cacheDir, "hellonewapp", "downloads.bbolt"),
+		filepath.Join(cacheDir, "hellonewapp", "receipts.bbolt"),
 		downloads,
-		filepath.Join(configDir, "openbin", "apps"),
-		filepath.Join(configDir, "openbin", "desktop.json"),
+		filepath.Join(configDir, "hellonewapp", "apps"),
+		filepath.Join(configDir, "hellonewapp", "desktop.json"),
 		func() {},
 		nil
 }
@@ -120,12 +120,12 @@ func main() {
 	start := time.Now()
 	smoke := flag.Bool("smoke-test", false, "render the first frames, emit JSON metrics, and quit cleanly")
 	showVersion := flag.Bool("version", false, "print version and exit")
-	api := flag.String("api", envOr("OPENBIN_API_PUBLIC_URL", "http://127.0.0.1:18080"), "OpenBin.Store API base URL")
-	snapPub := flag.String("snapshot-pubkey", envOr("OPENBIN_SNAPSHOT_PUBLIC_KEY", ""), "optional pinned Ed25519 snapshot public key (base64 or hex)")
+	api := flag.String("api", envOr("HELLONEWAPP_API_PUBLIC_URL", "https://hellonewapp.com"), "HelloNewAPP API base URL")
+	snapPub := flag.String("snapshot-pubkey", envOr("HELLONEWAPP_SNAPSHOT_PUBLIC_KEY", ""), "optional pinned Ed25519 snapshot public key (base64 or hex)")
 	flag.Parse()
 
 	if *showVersion {
-		fmt.Printf("openbin-desktop %s (%s/%s)\n", version, runtime.GOOS, runtime.GOARCH)
+		fmt.Printf("hellonewapp-desktop %s (%s/%s)\n", version, runtime.GOOS, runtime.GOARCH)
 		return
 	}
 
@@ -204,7 +204,7 @@ func main() {
 
 	mygo.App.WhenReady(func() {
 		mygo.NewWindow(mygo.WindowOptions{
-			Title: "OpenBin", Width: 1240, Height: 820, MinWidth: 980, MinHeight: 640,
+			Title: "HelloNewAPP", Width: 1240, Height: 820, MinWidth: 980, MinHeight: 640,
 			Content: mygoui.View(view),
 		})
 	})
