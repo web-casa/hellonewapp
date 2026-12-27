@@ -56,6 +56,18 @@ const (
 	CapabilityClaimSupportLevelUnknown CapabilityClaimSupportLevel = "unknown"
 )
 
+// Defines values for ChangelogEntryAppType.
+const (
+	ChangelogEntryAppTypeCli ChangelogEntryAppType = "cli"
+	ChangelogEntryAppTypeGui ChangelogEntryAppType = "gui"
+)
+
+// Defines values for ChangelogEntryKind.
+const (
+	Listing ChangelogEntryKind = "listing"
+	Release ChangelogEntryKind = "release"
+)
+
 // Defines values for FacetPickerAppAppType.
 const (
 	FacetPickerAppAppTypeCli FacetPickerAppAppType = "cli"
@@ -214,6 +226,24 @@ const (
 	GetCatalogSnapshotParamsLocaleZh GetCatalogSnapshotParamsLocale = "zh"
 )
 
+// Defines values for GetChangelogParamsLocale.
+const (
+	GetChangelogParamsLocaleEn GetChangelogParamsLocale = "en"
+	GetChangelogParamsLocaleZh GetChangelogParamsLocale = "zh"
+)
+
+// Defines values for ListCollectionsParamsLocale.
+const (
+	ListCollectionsParamsLocaleEn ListCollectionsParamsLocale = "en"
+	ListCollectionsParamsLocaleZh ListCollectionsParamsLocale = "zh"
+)
+
+// Defines values for GetCollectionParamsLocale.
+const (
+	GetCollectionParamsLocaleEn GetCollectionParamsLocale = "en"
+	GetCollectionParamsLocaleZh GetCollectionParamsLocale = "zh"
+)
+
 // Defines values for CompareAppsParamsLocale.
 const (
 	CompareAppsParamsLocaleEn CompareAppsParamsLocale = "en"
@@ -228,14 +258,14 @@ const (
 
 // Defines values for SearchAppsParamsLocale.
 const (
-	En SearchAppsParamsLocale = "en"
-	Zh SearchAppsParamsLocale = "zh"
+	SearchAppsParamsLocaleEn SearchAppsParamsLocale = "en"
+	SearchAppsParamsLocaleZh SearchAppsParamsLocale = "zh"
 )
 
 // Defines values for SearchAppsParamsAppType.
 const (
-	SearchAppsParamsAppTypeCli SearchAppsParamsAppType = "cli"
-	SearchAppsParamsAppTypeGui SearchAppsParamsAppType = "gui"
+	Cli SearchAppsParamsAppType = "cli"
+	Gui SearchAppsParamsAppType = "gui"
 )
 
 // Defines values for SearchAppsParamsPriceModel.
@@ -274,10 +304,14 @@ type AppDetail struct {
 	DescriptionMd        string               `json:"description_md"`
 	EditorialReviewMd    string               `json:"editorial_review_md"`
 	EvidenceClaims       []EvidenceClaim      `json:"evidence_claims"`
+	FirstListedAt        *time.Time           `json:"first_listed_at"`
 	HomepageUrl          string               `json:"homepage_url"`
+	InstallCommands      *map[string]string   `json:"install_commands,omitempty"`
+	LastAuditedAt        *time.Time           `json:"last_audited_at"`
 	LicenseUrl           *string              `json:"license_url"`
 	Media                []MediaItem          `json:"media"`
 	PriceNote            *string              `json:"price_note"`
+	PublicManifestUrl    *string              `json:"public_manifest_url"`
 	RedistributionPolicy string               `json:"redistribution_policy"`
 	Releases             []ReleaseInfo        `json:"releases"`
 	RepoUrl              *string              `json:"repo_url"`
@@ -310,6 +344,7 @@ type AppSummary struct {
 	Id                  openapi_types.UUID `json:"id"`
 	IdleMemoryBytes     *int64             `json:"idle_memory_bytes"`
 	IndexEligible       bool               `json:"index_eligible"`
+	IndexEligibleZh     *bool              `json:"index_eligible_zh,omitempty"`
 	IsFeatured          bool               `json:"is_featured"`
 	IsFixture           bool               `json:"is_fixture"`
 	IsOpenSource        bool               `json:"is_open_source"`
@@ -402,6 +437,82 @@ type CapabilityClaim struct {
 // CapabilityClaimSupportLevel defines model for CapabilityClaim.SupportLevel.
 type CapabilityClaimSupportLevel string
 
+// ChangelogEntry defines model for ChangelogEntry.
+type ChangelogEntry struct {
+	AppName    string                `json:"app_name"`
+	AppSlug    string                `json:"app_slug"`
+	AppType    ChangelogEntryAppType `json:"app_type"`
+	Kind       ChangelogEntryKind    `json:"kind"`
+	OccurredAt time.Time             `json:"occurred_at"`
+	Summary    string                `json:"summary"`
+	Version    *string               `json:"version"`
+}
+
+// ChangelogEntryAppType defines model for ChangelogEntry.AppType.
+type ChangelogEntryAppType string
+
+// ChangelogEntryKind defines model for ChangelogEntry.Kind.
+type ChangelogEntryKind string
+
+// ChangelogResponse defines model for ChangelogResponse.
+type ChangelogResponse struct {
+	Items []ChangelogEntry `json:"items"`
+}
+
+// ClientReleaseTarget defines model for ClientReleaseTarget.
+type ClientReleaseTarget struct {
+	Arch       string `json:"arch"`
+	BinaryName string `json:"binary_name"`
+	Os         string `json:"os"`
+	Status     string `json:"status"`
+}
+
+// ClientReleasesResponse defines model for ClientReleasesResponse.
+type ClientReleasesResponse struct {
+	BuildFlags      string                `json:"build_flags"`
+	BundleSchemaUrl string                `json:"bundle_schema_url"`
+	CliVersion      string                `json:"cli_version"`
+	DesktopChannel  string                `json:"desktop_channel"`
+	DesktopVersion  string                `json:"desktop_version"`
+	PublicRepoUrl   string                `json:"public_repo_url"`
+	Targets         []ClientReleaseTarget `json:"targets"`
+}
+
+// CollectionAppItem defines model for CollectionAppItem.
+type CollectionAppItem struct {
+	App  AppSummary `json:"app"`
+	Note string     `json:"note"`
+}
+
+// CollectionDetail defines model for CollectionDetail.
+type CollectionDetail struct {
+	Apps            []CollectionAppItem `json:"apps"`
+	IndexEligible   bool                `json:"index_eligible"`
+	IndexEligibleZh bool                `json:"index_eligible_zh"`
+	IntroMd         string              `json:"intro_md"`
+	Slug            string              `json:"slug"`
+	Tagline         string              `json:"tagline"`
+	Title           string              `json:"title"`
+	UpdatedAt       time.Time           `json:"updated_at"`
+}
+
+// CollectionListResponse defines model for CollectionListResponse.
+type CollectionListResponse struct {
+	Items []CollectionSummary `json:"items"`
+}
+
+// CollectionSummary defines model for CollectionSummary.
+type CollectionSummary struct {
+	AppCount        int           `json:"app_count"`
+	IndexEligible   bool          `json:"index_eligible"`
+	IndexEligibleZh bool          `json:"index_eligible_zh"`
+	PreviewApps     *[]AppSummary `json:"preview_apps,omitempty"`
+	Slug            string        `json:"slug"`
+	Tagline         string        `json:"tagline"`
+	Title           string        `json:"title"`
+	UpdatedAt       time.Time     `json:"updated_at"`
+}
+
 // CompareResponse defines model for CompareResponse.
 type CompareResponse struct {
 	Apps         []AppDetail          `json:"apps"`
@@ -481,13 +592,16 @@ type InstallPlanRequest struct {
 
 // InstallPlanResponse defines model for InstallPlanResponse.
 type InstallPlanResponse struct {
-	AppSlug       string                    `json:"app_slug"`
-	Candidates    []AssetInfo               `json:"candidates"`
-	ExpiresAt     time.Time                 `json:"expires_at"`
-	Explanation   string                    `json:"explanation"`
-	RawVersion    *string                   `json:"raw_version,omitempty"`
-	SelectedAsset *AssetInfo                `json:"selected_asset"`
-	Status        InstallPlanResponseStatus `json:"status"`
+	AppSlug         string                    `json:"app_slug"`
+	Candidates      []AssetInfo               `json:"candidates"`
+	CliCommand      *string                   `json:"cli_command,omitempty"`
+	DesktopDeepLink *string                   `json:"desktop_deep_link,omitempty"`
+	ExpiresAt       time.Time                 `json:"expires_at"`
+	Explanation     string                    `json:"explanation"`
+	PackageManagers *map[string]string        `json:"package_managers,omitempty"`
+	RawVersion      *string                   `json:"raw_version,omitempty"`
+	SelectedAsset   *AssetInfo                `json:"selected_asset"`
+	Status          InstallPlanResponseStatus `json:"status"`
 }
 
 // InstallPlanResponseStatus defines model for InstallPlanResponse.Status.
@@ -641,9 +755,11 @@ type SignedCatalogSnapshotAlgorithm string
 
 // SubmissionReceipt defines model for SubmissionReceipt.
 type SubmissionReceipt struct {
-	CreatedAt time.Time               `json:"created_at"`
-	Id        openapi_types.UUID      `json:"id"`
-	Status    SubmissionReceiptStatus `json:"status"`
+	BadgeVerified    *bool                   `json:"badge_verified,omitempty"`
+	BadgeVerifiedUrl *string                 `json:"badge_verified_url,omitempty"`
+	CreatedAt        time.Time               `json:"created_at"`
+	Id               openapi_types.UUID      `json:"id"`
+	Status           SubmissionReceiptStatus `json:"status"`
 }
 
 // SubmissionReceiptStatus defines model for SubmissionReceipt.Status.
@@ -742,6 +858,20 @@ type TaxonomyTargetProfile struct {
 	MinOsVersion   *string            `json:"min_os_version"`
 	OsCode         string             `json:"os_code"`
 	PackageFormats []string           `json:"package_formats"`
+}
+
+// VerifyBadgeRequest defines model for VerifyBadgeRequest.
+type VerifyBadgeRequest struct {
+	// TargetUrl Optional HTTPS repository or homepage URL override; must match submission domain
+	TargetUrl *string `json:"target_url,omitempty"`
+}
+
+// VerifyBadgeResponse defines model for VerifyBadgeResponse.
+type VerifyBadgeResponse struct {
+	BadgeVerified bool               `json:"badge_verified"`
+	CheckedUrl    string             `json:"checked_url"`
+	Detail        string             `json:"detail"`
+	Id            openapi_types.UUID `json:"id"`
 }
 
 // AppType defines model for AppType.
@@ -861,6 +991,31 @@ type GetCatalogSnapshotParams struct {
 // GetCatalogSnapshotParamsLocale defines parameters for GetCatalogSnapshot.
 type GetCatalogSnapshotParamsLocale string
 
+// GetChangelogParams defines parameters for GetChangelog.
+type GetChangelogParams struct {
+	Locale *GetChangelogParamsLocale `form:"locale,omitempty" json:"locale,omitempty"`
+	Limit  *int                      `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// GetChangelogParamsLocale defines parameters for GetChangelog.
+type GetChangelogParamsLocale string
+
+// ListCollectionsParams defines parameters for ListCollections.
+type ListCollectionsParams struct {
+	Locale *ListCollectionsParamsLocale `form:"locale,omitempty" json:"locale,omitempty"`
+}
+
+// ListCollectionsParamsLocale defines parameters for ListCollections.
+type ListCollectionsParamsLocale string
+
+// GetCollectionParams defines parameters for GetCollection.
+type GetCollectionParams struct {
+	Locale *GetCollectionParamsLocale `form:"locale,omitempty" json:"locale,omitempty"`
+}
+
+// GetCollectionParamsLocale defines parameters for GetCollection.
+type GetCollectionParamsLocale string
+
 // CompareAppsParams defines parameters for CompareApps.
 type CompareAppsParams struct {
 	// Slugs Comma-separated app slugs (e.g. velotype,mygo-gpg)
@@ -911,6 +1066,9 @@ type ResolveInstallPlanJSONRequestBody = InstallPlanRequest
 
 // CreateSubmissionJSONRequestBody defines body for CreateSubmission for application/json ContentType.
 type CreateSubmissionJSONRequestBody = SubmissionRequest
+
+// VerifySubmissionBadgeJSONRequestBody defines body for VerifySubmissionBadge for application/json ContentType.
+type VerifySubmissionBadgeJSONRequestBody = VerifyBadgeRequest
 
 // RequestEditorFn  is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
@@ -1003,6 +1161,18 @@ type ClientInterface interface {
 	// GetCatalogSnapshot request
 	GetCatalogSnapshot(ctx context.Context, params *GetCatalogSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetChangelog request
+	GetChangelog(ctx context.Context, params *GetChangelogParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetClientReleases request
+	GetClientReleases(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListCollections request
+	ListCollections(ctx context.Context, params *ListCollectionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCollection request
+	GetCollection(ctx context.Context, slug string, params *GetCollectionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CompareApps request
 	CompareApps(ctx context.Context, params *CompareAppsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -1027,6 +1197,11 @@ type ClientInterface interface {
 	CreateSubmissionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CreateSubmission(ctx context.Context, body CreateSubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// VerifySubmissionBadgeWithBody request with any body
+	VerifySubmissionBadgeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	VerifySubmissionBadge(ctx context.Context, id openapi_types.UUID, body VerifySubmissionBadgeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTaxonomies request
 	GetTaxonomies(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -1094,6 +1269,54 @@ func (c *Client) GetApp(ctx context.Context, slug string, params *GetAppParams, 
 
 func (c *Client) GetCatalogSnapshot(ctx context.Context, params *GetCatalogSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCatalogSnapshotRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetChangelog(ctx context.Context, params *GetChangelogParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetChangelogRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetClientReleases(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetClientReleasesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListCollections(ctx context.Context, params *ListCollectionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListCollectionsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetCollection(ctx context.Context, slug string, params *GetCollectionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCollectionRequest(c.Server, slug, params)
 	if err != nil {
 		return nil, err
 	}
@@ -1202,6 +1425,30 @@ func (c *Client) CreateSubmissionWithBody(ctx context.Context, contentType strin
 
 func (c *Client) CreateSubmission(ctx context.Context, body CreateSubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateSubmissionRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) VerifySubmissionBadgeWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVerifySubmissionBadgeRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) VerifySubmissionBadge(ctx context.Context, id openapi_types.UUID, body VerifySubmissionBadgeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVerifySubmissionBadgeRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1788,6 +2035,203 @@ func NewGetCatalogSnapshotRequest(server string, params *GetCatalogSnapshotParam
 	return req, nil
 }
 
+// NewGetChangelogRequest generates requests for GetChangelog
+func NewGetChangelogRequest(server string, params *GetChangelogParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/changelog")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "locale", runtime.ParamLocationQuery, *params.Locale); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "limit", runtime.ParamLocationQuery, *params.Limit); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetClientReleasesRequest generates requests for GetClientReleases
+func NewGetClientReleasesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/client/releases")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListCollectionsRequest generates requests for ListCollections
+func NewListCollectionsRequest(server string, params *ListCollectionsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/collections")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "locale", runtime.ParamLocationQuery, *params.Locale); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetCollectionRequest generates requests for GetCollection
+func NewGetCollectionRequest(server string, slug string, params *GetCollectionParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "slug", runtime.ParamLocationPath, slug)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/collections/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "locale", runtime.ParamLocationQuery, *params.Locale); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewCompareAppsRequest generates requests for CompareApps
 func NewCompareAppsRequest(server string, params *CompareAppsParams) (*http.Request, error) {
 	var err error
@@ -2264,6 +2708,53 @@ func NewCreateSubmissionRequestWithBody(server string, contentType string, body 
 	return req, nil
 }
 
+// NewVerifySubmissionBadgeRequest calls the generic VerifySubmissionBadge builder with application/json body
+func NewVerifySubmissionBadgeRequest(server string, id openapi_types.UUID, body VerifySubmissionBadgeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewVerifySubmissionBadgeRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewVerifySubmissionBadgeRequestWithBody generates requests for VerifySubmissionBadge with any type of body
+func NewVerifySubmissionBadgeRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/submissions/%s/verify-badge", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetTaxonomiesRequest generates requests for GetTaxonomies
 func NewGetTaxonomiesRequest(server string) (*http.Request, error) {
 	var err error
@@ -2352,6 +2843,18 @@ type ClientWithResponsesInterface interface {
 	// GetCatalogSnapshotWithResponse request
 	GetCatalogSnapshotWithResponse(ctx context.Context, params *GetCatalogSnapshotParams, reqEditors ...RequestEditorFn) (*GetCatalogSnapshotResponse, error)
 
+	// GetChangelogWithResponse request
+	GetChangelogWithResponse(ctx context.Context, params *GetChangelogParams, reqEditors ...RequestEditorFn) (*GetChangelogResponse, error)
+
+	// GetClientReleasesWithResponse request
+	GetClientReleasesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetClientReleasesResponse, error)
+
+	// ListCollectionsWithResponse request
+	ListCollectionsWithResponse(ctx context.Context, params *ListCollectionsParams, reqEditors ...RequestEditorFn) (*ListCollectionsResponse, error)
+
+	// GetCollectionWithResponse request
+	GetCollectionWithResponse(ctx context.Context, slug string, params *GetCollectionParams, reqEditors ...RequestEditorFn) (*GetCollectionResponse, error)
+
 	// CompareAppsWithResponse request
 	CompareAppsWithResponse(ctx context.Context, params *CompareAppsParams, reqEditors ...RequestEditorFn) (*CompareAppsResponse, error)
 
@@ -2376,6 +2879,11 @@ type ClientWithResponsesInterface interface {
 	CreateSubmissionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSubmissionResponse, error)
 
 	CreateSubmissionWithResponse(ctx context.Context, body CreateSubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSubmissionResponse, error)
+
+	// VerifySubmissionBadgeWithBodyWithResponse request with any body
+	VerifySubmissionBadgeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VerifySubmissionBadgeResponse, error)
+
+	VerifySubmissionBadgeWithResponse(ctx context.Context, id openapi_types.UUID, body VerifySubmissionBadgeJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifySubmissionBadgeResponse, error)
 
 	// GetTaxonomiesWithResponse request
 	GetTaxonomiesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTaxonomiesResponse, error)
@@ -2512,6 +3020,95 @@ func (r GetCatalogSnapshotResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r GetCatalogSnapshotResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetChangelogResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ChangelogResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetChangelogResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetChangelogResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetClientReleasesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ClientReleasesResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetClientReleasesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetClientReleasesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListCollectionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *CollectionListResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r ListCollectionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListCollectionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetCollectionResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *CollectionDetail
+	ApplicationproblemJSON404 *ProblemNotFound
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCollectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCollectionResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -2680,6 +3277,31 @@ func (r CreateSubmissionResponse) StatusCode() int {
 	return 0
 }
 
+type VerifySubmissionBadgeResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *VerifyBadgeResponse
+	ApplicationproblemJSON400 *ProblemBadRequest
+	ApplicationproblemJSON404 *ProblemNotFound
+	ApplicationproblemJSON429 *ProblemTooManyRequests
+}
+
+// Status returns HTTPResponse.Status
+func (r VerifySubmissionBadgeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r VerifySubmissionBadgeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type GetTaxonomiesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -2754,6 +3376,42 @@ func (c *ClientWithResponses) GetCatalogSnapshotWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseGetCatalogSnapshotResponse(rsp)
+}
+
+// GetChangelogWithResponse request returning *GetChangelogResponse
+func (c *ClientWithResponses) GetChangelogWithResponse(ctx context.Context, params *GetChangelogParams, reqEditors ...RequestEditorFn) (*GetChangelogResponse, error) {
+	rsp, err := c.GetChangelog(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetChangelogResponse(rsp)
+}
+
+// GetClientReleasesWithResponse request returning *GetClientReleasesResponse
+func (c *ClientWithResponses) GetClientReleasesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetClientReleasesResponse, error) {
+	rsp, err := c.GetClientReleases(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetClientReleasesResponse(rsp)
+}
+
+// ListCollectionsWithResponse request returning *ListCollectionsResponse
+func (c *ClientWithResponses) ListCollectionsWithResponse(ctx context.Context, params *ListCollectionsParams, reqEditors ...RequestEditorFn) (*ListCollectionsResponse, error) {
+	rsp, err := c.ListCollections(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListCollectionsResponse(rsp)
+}
+
+// GetCollectionWithResponse request returning *GetCollectionResponse
+func (c *ClientWithResponses) GetCollectionWithResponse(ctx context.Context, slug string, params *GetCollectionParams, reqEditors ...RequestEditorFn) (*GetCollectionResponse, error) {
+	rsp, err := c.GetCollection(ctx, slug, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCollectionResponse(rsp)
 }
 
 // CompareAppsWithResponse request returning *CompareAppsResponse
@@ -2833,6 +3491,23 @@ func (c *ClientWithResponses) CreateSubmissionWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseCreateSubmissionResponse(rsp)
+}
+
+// VerifySubmissionBadgeWithBodyWithResponse request with arbitrary body returning *VerifySubmissionBadgeResponse
+func (c *ClientWithResponses) VerifySubmissionBadgeWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*VerifySubmissionBadgeResponse, error) {
+	rsp, err := c.VerifySubmissionBadgeWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVerifySubmissionBadgeResponse(rsp)
+}
+
+func (c *ClientWithResponses) VerifySubmissionBadgeWithResponse(ctx context.Context, id openapi_types.UUID, body VerifySubmissionBadgeJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifySubmissionBadgeResponse, error) {
+	rsp, err := c.VerifySubmissionBadge(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVerifySubmissionBadgeResponse(rsp)
 }
 
 // GetTaxonomiesWithResponse request returning *GetTaxonomiesResponse
@@ -3029,6 +3704,117 @@ func ParseGetCatalogSnapshotResponse(rsp *http.Response) (*GetCatalogSnapshotRes
 			return nil, err
 		}
 		response.ApplicationproblemJSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetChangelogResponse parses an HTTP response from a GetChangelogWithResponse call
+func ParseGetChangelogResponse(rsp *http.Response) (*GetChangelogResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetChangelogResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ChangelogResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetClientReleasesResponse parses an HTTP response from a GetClientReleasesWithResponse call
+func ParseGetClientReleasesResponse(rsp *http.Response) (*GetClientReleasesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetClientReleasesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClientReleasesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListCollectionsResponse parses an HTTP response from a ListCollectionsWithResponse call
+func ParseListCollectionsResponse(rsp *http.Response) (*ListCollectionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListCollectionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionListResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCollectionResponse parses an HTTP response from a GetCollectionWithResponse call
+func ParseGetCollectionResponse(rsp *http.Response) (*GetCollectionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCollectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CollectionDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemNotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	}
 
@@ -3260,6 +4046,53 @@ func ParseCreateSubmissionResponse(rsp *http.Response) (*CreateSubmissionRespons
 			return nil, err
 		}
 		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ProblemTooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseVerifySubmissionBadgeResponse parses an HTTP response from a VerifySubmissionBadgeWithResponse call
+func ParseVerifySubmissionBadgeResponse(rsp *http.Response) (*VerifySubmissionBadgeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &VerifySubmissionBadgeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VerifyBadgeResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemBadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ProblemNotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
 		var dest ProblemTooManyRequests

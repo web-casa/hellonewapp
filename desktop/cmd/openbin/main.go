@@ -26,7 +26,7 @@ import (
 	"github.com/web-casa/openbin/pkg/openbinsdk"
 )
 
-const version = "0.4.0-phase4"
+const version = "0.5.0-w5"
 
 type cliConfig struct {
 	apiURL       string
@@ -48,7 +48,7 @@ func run(argv []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("openbin", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	cfg := cliConfig{stdout: stdout, stderr: stderr}
-	fs.StringVar(&cfg.apiURL, "api", envOr("OPENBIN_API_PUBLIC_URL", "http://127.0.0.1:18080"), "OpenBin.Store API base URL")
+	fs.StringVar(&cfg.apiURL, "api", envOr("OPENBIN_API_PUBLIC_URL", "https://hellonewapp.com"), "HelloNewAPP / OpenBin API base URL")
 	fs.StringVar(&cfg.cacheDir, "cache-dir", envOr("OPENBIN_CACHE_DIR", defCache), "catalog cache directory")
 	fs.StringVar(&cfg.downloadsDir, "downloads-dir", envOr("OPENBIN_DOWNLOADS_DIR", defDL), "default download directory")
 	fs.StringVar(&cfg.appsDir, "apps-dir", envOr("OPENBIN_APPS_DIR", defApps), "portable apps extraction directory")
@@ -83,12 +83,14 @@ func run(argv []string, stdout, stderr io.Writer) int {
 		return cmdPlan(ctx, cfg, args[1:])
 	case "download":
 		return cmdDownload(ctx, cfg, args[1:])
+	case "bundle":
+		return cmdBundle(ctx, cfg, args[1:])
 	case "receipts":
 		return cmdReceipts(cfg, args[1:])
 	case "cache":
 		return cmdCache(ctx, cfg, args[1:])
 	default:
-		fmt.Fprintf(stderr, "unknown command %q (available: version, health, search, info, alternatives, plan, download, receipts, cache)\n", args[0])
+		fmt.Fprintf(stderr, "unknown command %q (available: version, health, search, info, alternatives, plan, download, bundle, receipts, cache)\n", args[0])
 		return 2
 	}
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openbin.store/schema/app-manifest.schema.json",
-  "title": "OpenBin.Store Public App Manifest",
+  "$id": "https://hellonewapp.com/schema/app-manifest.schema.json",
+  "title": "HelloNewAPP Public App Manifest",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -1,10 +1,10 @@
-# OpenBin.Store
+# OpenBin CLI & Desktop Client (for HelloNewAPP)
 
 **Discover, compare, and install fast, native desktop apps — with zero WebView, real screenshots, multi-architecture evidence, and transparent security checks.**
 
 发现、对比并安装极速原生桌面软件 —— **严格零 WebView / Electron**、真实界面截图、多 CPU 架构证据、透明多引擎安全核验。
 
-This public repository contains the open-source **desktop client**, **CLI (`openbin`)**, **Go SDK (`pkg/openbinsdk`)**, **OpenAPI contract (`api/openapi.yaml`)**, **JSON Schema (`schema/`)**, and **open app registry (`registry/`)** for [openbin.store](https://openbin.store).
+This public repository contains the open-source **desktop client**, **CLI (`openbin` v0.5.0-w5)**, **Go SDK (`pkg/openbinsdk`)**, **OpenAPI contract (`api/openapi.yaml`)**, **JSON Schemas (`schema/`)**, and **open app registry (`registry/`)** for [**HelloNewAPP (`hellonewapp.com`)**](https://hellonewapp.com).
 
 > The website frontend, catalog API server, security-scan workers, and review dashboard are maintained separately in a private platform repository.
 
@@ -62,13 +62,17 @@ openbin info ripgrep
 openbin alternatives vscode
 openbin plan ripgrep --os linux --arch aarch64
 openbin download ripgrep --os linux --arch aarch64 --extract
+openbin bundle plan openbin-bundle.json
+openbin bundle download openbin-bundle.json --extract
 openbin receipts list
 ```
+
+By default `openbin` connects to `https://hellonewapp.com` (override with `--api` or `OPENBIN_API_PUBLIC_URL`).
 
 ## SDK Usage (`pkg/openbinsdk`)
 
 ```go
-client, err := openbinsdk.NewClientWithResponses("https://openbin.store")
+client, err := openbinsdk.NewClientWithResponses("https://hellonewapp.com")
 resp, err := client.SearchAppsWithResponse(ctx, &openbinsdk.SearchAppsParams{Q: &q})
 ```
 

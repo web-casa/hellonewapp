@@ -337,6 +337,111 @@ paths:
         "429":
           $ref: "#/components/responses/ProblemTooManyRequests"
 
+  /v1/submissions/{id}/verify-badge:
+    post:
+      operationId: verifySubmissionBadge
+      tags: [submissions]
+      summary: Verify an optional OpenBin README/website badge backlink via SSRF-safe fetch
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyBadgeRequest"
+      responses:
+        "200":
+          description: Verification result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyBadgeResponse"
+        "400":
+          $ref: "#/components/responses/ProblemBadRequest"
+        "404":
+          $ref: "#/components/responses/ProblemNotFound"
+        "429":
+          $ref: "#/components/responses/ProblemTooManyRequests"
+
+  /v1/client/releases:
+    get:
+      operationId: getClientReleases
+      tags: [system]
+      summary: Current CLI and desktop client release metadata (desktop GUI frozen as Early Preview)
+      responses:
+        "200":
+          description: Client release metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientReleasesResponse"
+
+  /v1/collections:
+    get:
+      operationId: listCollections
+      tags: [catalog]
+      summary: List curated native software collections
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Curated collections
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CollectionListResponse"
+
+  /v1/collections/{slug}:
+    get:
+      operationId: getCollection
+      tags: [catalog]
+      summary: Fetch one curated native software collection with published apps
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Collection detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CollectionDetail"
+        "404":
+          $ref: "#/components/responses/ProblemNotFound"
+
+  /v1/changelog:
+    get:
+      operationId: getChangelog
+      tags: [catalog]
+      summary: Recent verified releases and newly listed published apps
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 40
+      responses:
+        "200":
+          description: Changelog entries
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChangelogResponse"
+
 components:
   parameters:
     Locale:
@@ -678,6 +783,7 @@ components:
         accent_color: { type: string }
         webview_policy_status: { type: string }
         index_eligible: { type: boolean }
+        index_eligible_zh: { type: boolean }
         is_featured: { type: boolean }
         is_fixture: { type: boolean }
         latest_version: { type: string, nullable: true }
@@ -896,6 +1002,21 @@ components:
         security_scans:
           type: array
           items: { $ref: "#/components/schemas/SecurityScanRecord" }
+        install_commands:
+          type: object
+          additionalProperties:
+            type: string
+        first_listed_at:
+          type: string
+          format: date-time
+          nullable: true
+        last_audited_at:
+          type: string
+          format: date-time
+          nullable: true
+        public_manifest_url:
+          type: string
+          nullable: true
 
     ReplacementAlternativePreview:
       type: object
@@ -1085,6 +1206,117 @@ components:
           type: string
           enum: [pending, accepted, rejected]
         created_at: { type: string, format: date-time }
+        badge_verified: { type: boolean }
+        badge_verified_url: { type: string }
+
+    VerifyBadgeRequest:
+      type: object
+      properties:
+        target_url:
+          type: string
+          maxLength: 500
+          description: Optional HTTPS repository or homepage URL override; must match submission domain
+
+    VerifyBadgeResponse:
+      type: object
+      required: [id, badge_verified, checked_url, detail]
+      properties:
+        id: { type: string, format: uuid }
+        badge_verified: { type: boolean }
+        checked_url: { type: string }
+        detail: { type: string }
+
+    ClientReleaseTarget:
+      type: object
+      required: [os, arch, binary_name, status]
+      properties:
+        os: { type: string }
+        arch: { type: string }
+        binary_name: { type: string }
+        status: { type: string }
+
+    ClientReleasesResponse:
+      type: object
+      required: [cli_version, desktop_version, desktop_channel, public_repo_url, build_flags, bundle_schema_url, targets]
+      properties:
+        cli_version: { type: string }
+        desktop_version: { type: string }
+        desktop_channel: { type: string }
+        public_repo_url: { type: string }
+        build_flags: { type: string }
+        bundle_schema_url: { type: string }
+        targets:
+          type: array
+          items: { $ref: "#/components/schemas/ClientReleaseTarget" }
+
+    CollectionSummary:
+      type: object
+      required: [slug, title, tagline, app_count, index_eligible, index_eligible_zh, updated_at]
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        tagline: { type: string }
+        app_count: { type: integer }
+        index_eligible: { type: boolean }
+        index_eligible_zh: { type: boolean }
+        updated_at: { type: string, format: date-time }
+        preview_apps:
+          type: array
+          items: { $ref: "#/components/schemas/AppSummary" }
+
+    CollectionListResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/CollectionSummary" }
+
+    CollectionAppItem:
+      type: object
+      required: [app, note]
+      properties:
+        app: { $ref: "#/components/schemas/AppSummary" }
+        note: { type: string }
+
+    CollectionDetail:
+      type: object
+      required: [slug, title, tagline, intro_md, index_eligible, index_eligible_zh, updated_at, apps]
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        tagline: { type: string }
+        intro_md: { type: string }
+        index_eligible: { type: boolean }
+        index_eligible_zh: { type: boolean }
+        updated_at: { type: string, format: date-time }
+        apps:
+          type: array
+          items: { $ref: "#/components/schemas/CollectionAppItem" }
+
+    ChangelogEntry:
+      type: object
+      required: [kind, app_slug, app_name, app_type, occurred_at, summary]
+      properties:
+        kind:
+          type: string
+          enum: [release, listing]
+        app_slug: { type: string }
+        app_name: { type: string }
+        app_type:
+          type: string
+          enum: [gui, cli]
+        version: { type: string, nullable: true }
+        summary: { type: string }
+        occurred_at: { type: string, format: date-time }
+
+    ChangelogResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/ChangelogEntry" }
 
     CatalogSnapshotPayload:
       type: object
@@ -1141,3 +1373,9 @@ components:
           items: { $ref: "#/components/schemas/AssetInfo" }
         explanation: { type: string }
         expires_at: { type: string, format: date-time }
+        cli_command: { type: string }
+        desktop_deep_link: { type: string }
+        package_managers:
+          type: object
+          additionalProperties:
+            type: string

@@ -1,0 +1,34 @@
+package openbinsdk
+
+import "testing"
+
+func TestParseDeepLink(t *testing.T) {
+	dl, err := ParseDeepLink("hellonewapp://install/ripgrep?os=linux&arch=aarch64&asset_id=123")
+	if err != nil {
+		t.Fatalf("unexpected err: %v", err)
+	}
+	if dl.Scheme != "hellonewapp" || dl.Action != "install" || dl.Slug != "ripgrep" || dl.OS != "linux" || dl.Arch != "aarch64" || dl.AssetID != "123" {
+		t.Fatalf("unexpected parsed link: %+v", dl)
+	}
+
+	legacy, err := ParseDeepLink("openbin://app/zed")
+	if err != nil || legacy.Scheme != "openbin" || legacy.Action != "app" || legacy.Slug != "zed" {
+		t.Fatalf("legacy openbin:// failed: dl=%+v err=%v", legacy, err)
+	}
+
+	b, err := ParseDeepLink("hellonewapp://bundle?url=https%3A%2F%2Fhellonewapp.com%2Fstack")
+	if err != nil || b.Action != "bundle" || b.URL != "https://hellonewapp.com/stack" {
+		t.Fatalf("bundle link failed: dl=%+v err=%v", b, err)
+	}
+
+	for _, bad := range []string{
+		"javascript://alert(1)",
+		"hellonewapp://install/INVALID",
+		"openbin://bundle?url=http://127.0.0.1/x.json",
+		"hellonewapp://unknown/zed",
+	} {
+		if _, err := ParseDeepLink(bad); err == nil {
+			t.Fatalf("expected error for %q", bad)
+		}
+	}
+}

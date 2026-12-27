@@ -190,3 +190,87 @@ func TestCLISnapshotOfflinePlanDownloadAndReceipts(t *testing.T) {
 		t.Fatalf("receipts list failed: code=%d out=%s err=%s", code, out, errOut)
 	}
 }
+
+func TestCLIBundlePlanDownloadAndQuarantine(t *testing.T) {
+	tmp := t.TempDir()
+	cacheDir := filepath.Join(tmp, "cache")
+	dlDir := filepath.Join(tmp, "downloads")
+	appsDir := filepath.Join(tmp, "apps")
+
+	zipPath := filepath.Join(tmp, "rg.zip")
+	zf, _ := os.Create(zipPath)
+	zw := zip.NewWriter(zf)
+	h := &zip.FileHeader{Name: "rg", Method: zip.Deflate}
+	h.SetMode(0o755)
+	w, _ := zw.CreateHeader(h)
+	_, _ = w.Write([]byte("rg-bundle-bytes"))
+	_ = zw.Close()
+	_ = zf.Close()
+	zipBytes, _ := os.ReadFile(zipPath)
+	zsum := sha256.Sum256(zipBytes)
+	zipSHA := hex.EncodeToString(zsum[:])
+
+	var ts *httptest.Server
+	ts = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/v1/install-plans":
+			var req openbinsdk.InstallPlanRequest
+			_ = json.NewDecoder(r.Body).Decode(&req)
+			if req.AppSlug == "quarantined-app" {
+				w.Header().Set("Content-Type", "application/problem+json")
+				w.WriteHeader(http.StatusConflict)
+				_, _ = w.Write([]byte(`{"type":"https://openbin.store/problems/asset_quarantined","title":"Blocked","status":409,"detail":"quarantined","code":"asset_quarantined"}`))
+				return
+			}
+			ver := "16.0.0"
+			sha := zipSHA
+			plan := openbinsdk.InstallPlanResponse{
+				Status:      openbinsdk.ExactMatch,
+				AppSlug:     req.AppSlug,
+				RawVersion:  &ver,
+				Explanation: "Exact match",
+				ExpiresAt:   time.Now().Add(10 * time.Minute),
+				SelectedAsset: &openbinsdk.AssetInfo{
+					Id:                  uuid.New(),
+					Filename:            "rg.zip",
+					PackageFormat:       "portable_zip",
+					SizeBytes:           int64(len(zipBytes)),
+					Sha256:              &sha,
+					OfficialDownloadUrl: ts.URL + "/dl/rg.zip",
+					SignatureStatus:     "unsigned",
+					SecurityStatus:      openbinsdk.AssetInfoSecurityStatusVerifiedClean,
+					LifecycleStatus:     "active",
+				},
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_ = json.NewEncoder(w).Encode(plan)
+		case "/dl/rg.zip":
+			_, _ = w.Write(zipBytes)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer ts.Close()
+
+	goodBundle := filepath.Join(tmp, "good.json")
+	_ = os.WriteFile(goodBundle, []byte(`{"schema_version":1,"name":"My Stack","created_at":"2026-12-27T00:00:00Z","target_hint":{"os":"linux","arch":"aarch64"},"apps":[{"slug":"ripgrep","name":"ripgrep"}]}`), 0o644)
+	badBundle := filepath.Join(tmp, "bad.json")
+	_ = os.WriteFile(badBundle, []byte(`{"schema_version":1,"name":"Mixed","created_at":"2026-12-27T00:00:00Z","apps":[{"slug":"ripgrep"},{"slug":"quarantined-app"}]}`), 0o644)
+
+	execCLI := func(extra ...string) (int, string, string) {
+		var out, errBuf bytes.Buffer
+		args := append([]string{"--api", ts.URL, "--cache-dir", cacheDir, "--downloads-dir", dlDir, "--apps-dir", appsDir, "--json"}, extra...)
+		code := run(args, &out, &errBuf)
+		return code, out.String(), errBuf.String()
+	}
+
+	if code, out, errOut := execCLI("bundle", "plan", goodBundle); code != 0 || !strings.Contains(out, `"planned"`) {
+		t.Fatalf("bundle plan failed: code=%d out=%s err=%s", code, out, errOut)
+	}
+	if code, out, errOut := execCLI("bundle", "download", goodBundle, "--extract"); code != 0 || !strings.Contains(out, `"extracted_portable"`) {
+		t.Fatalf("bundle download failed: code=%d out=%s err=%s", code, out, errOut)
+	}
+	if code, out, errOut := execCLI("bundle", "plan", badBundle, "--os", "linux", "--arch", "aarch64"); code == 0 || !strings.Contains(out, "asset_quarantined") {
+		t.Fatalf("bundle with quarantined app must fail closed: code=%d out=%s err=%s", code, out, errOut)
+	}
+}
