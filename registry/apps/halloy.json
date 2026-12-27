@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "halloy",
+  "name": "Halloy",
+  "app_type": "gui",
+  "homepage_url": "https://halloy.chat/",
+  "repo_url": "https://github.com/squidowl/halloy",
+  "primary_language": "Rust",
+  "gui_framework": "iced / wgpu",
+  "is_open_source": true,
+  "spdx_license": "GPL-3.0-only",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Root Cargo.toml uses iced + wgpu native UI with zero Electron/Tauri/WebView dependencies.",
+    "source_ref": "https://github.com/squidowl/halloy"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/squidowl/halloy"
+    }
+  ],
+  "categories": [
+    "system"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Fast, lightweight native IRC client built with Rust and iced",
+      "description": "Halloy is a clean, cross-platform IRC client implemented in Rust using the iced native GPU GUI toolkit. It supports IRCv3, SASL, multiple servers, custom themes, and desktop notifications without Electron."
+    },
+    "zh": {
+      "tagline": "基于 Rust 与 iced 原生 GPU 框架的轻量 IRC 客户端",
+      "description": "Halloy 使用 Rust 与 iced 构建，提供无 Electron 的跨平台 IRCv3 聊天体验，支持 SASL 认证、多服务器管理与主题定制。"
+    }
+  }
+}

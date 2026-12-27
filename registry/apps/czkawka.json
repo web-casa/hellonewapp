@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "czkawka",
+  "name": "Czkawka",
+  "app_type": "gui",
+  "homepage_url": "https://github.com/qarmin/czkawka",
+  "repo_url": "https://github.com/qarmin/czkawka",
+  "primary_language": "Rust",
+  "gui_framework": "GTK4 / Slint",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "czkawka_gui/Cargo.toml uses gtk4 and krokiet/Cargo.toml uses slint; zero Electron/Tauri/WebView dependencies.",
+    "source_ref": "https://github.com/qarmin/czkawka"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/qarmin/czkawka"
+    }
+  ],
+  "categories": [
+    "files-sync"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Fast multi-threaded duplicate, similar image, and junk file finder",
+      "description": "Czkawka is written in memory-safe Rust with native GTK4 and Slint GUIs plus a headless CLI. It scans drives quickly for duplicate files, empty folders, similar images, videos, and broken files."
+    },
+    "zh": {
+      "tagline": "基于 Rust 与 GTK4 / Slint 的高速重复文件与垃圾清理工具",
+      "description": "Czkawka 使用 Rust 编写，提供 GTK4 与 Slint 原生图形界面及独立 CLI，高速查重文件、相似图片、空目录与损坏文件。"
+    }
+  }
+}

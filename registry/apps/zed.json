@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "slug": "zed",
+  "name": "Zed",
+  "app_type": "gui",
+  "homepage_url": "https://zed.dev",
+  "repo_url": "https://github.com/zed-industries/zed",
+  "primary_language": "Rust",
+  "gui_framework": "GPUI",
+  "is_open_source": true,
+  "spdx_license": "GPL-3.0-or-later",
+  "price_model": "freemium",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Root Cargo.toml and workspace crates use GPUI directly with zero Electron, Tauri, wry, CEF, WebView2, or WebKit dependencies.",
+    "source_ref": "https://github.com/zed-industries/zed"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/zed-industries/zed"
+    }
+  ],
+  "categories": [
+    "editors"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "High-performance multiplayer GPU code editor written in Rust",
+      "description": "Zed is a next-generation code editor built from scratch in Rust with the custom GPUI framework, delivering native GPU rendering, built-in LSP support, Git workflows, and optional collaboration with zero Electron overhead."
+    },
+    "zh": {
+      "tagline": "基于 Rust 与自研 GPUI 的高性能多人协作 GPU 代码编辑器",
+      "description": "Zed 使用 Rust 与自研 GPUI 框架从零构建，以原生 GPU 渲染替代 Electron，内置 LSP 语言服务、Git 工作流与可选实时协作能力。"
+    }
+  },
+  "replaces": [
+    "vscode"
+  ]
+}

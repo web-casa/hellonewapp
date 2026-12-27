@@ -1,0 +1,359 @@
+{
+    "candidates": [
+        {
+            "app": {
+                "accent_color": "#0F766E",
+                "app_type": "gui",
+                "categories": [
+                    "ssh-terminal"
+                ],
+                "cold_start_median_ms": 142,
+                "gui_framework": "MyGo Native",
+                "hero_screenshot": {
+                    "alt": "PulseSSH (Sample) dark screenshot",
+                    "desktop_variants": [
+                        {
+                            "format": "png",
+                            "height": 600,
+                            "purpose": "web_primary",
+                            "url": "http://127.0.0.1:18080/dev-media/shot/pulsessh/dark.png",
+                            "width": 960
+                        }
+                    ],
+                    "id": "01a2b307-ce48-723c-9b12-c84c96069396",
+                    "license_note": "Fixture generated screenshot",
+                    "media_kind": "screenshot",
+                    "source_kind": "pve_lab",
+                    "theme": "dark",
+                    "web_variants": [
+                        {
+                            "format": "png",
+                            "height": 600,
+                            "purpose": "web_primary",
+                            "url": "http://127.0.0.1:18080/dev-media/shot/pulsessh/dark.png",
+                            "width": 960
+                        }
+                    ]
+                },
+                "icon": {
+                    "alt": "PulseSSH (Sample) app icon",
+                    "desktop_variants": [
+                        {
+                            "format": "png",
+                            "height": 128,
+                            "purpose": "web_primary",
+                            "url": "http://127.0.0.1:18080/dev-media/icon/pulsessh.png",
+                            "width": 128
+                        },
+                        {
+                            "format": "webp",
+                            "height": 128,
+                            "purpose": "desktop_compatible",
+                            "url": "http://127.0.0.1:18080/dev-media/icon/pulsessh.png",
+                            "width": 128
+                        }
+                    ],
+                    "id": "01a2b307-ce47-7e1b-9d87-b761d4058a1b",
+                    "license_note": "Fixture generated dev icon",
+                    "media_kind": "icon",
+                    "source_kind": "official",
+                    "theme": "any",
+                    "web_variants": [
+                        {
+                            "format": "png",
+                            "height": 128,
+                            "purpose": "web_primary",
+                            "url": "http://127.0.0.1:18080/dev-media/icon/pulsessh.png",
+                            "width": 128
+                        },
+                        {
+                            "format": "webp",
+                            "height": 128,
+                            "purpose": "desktop_compatible",
+                            "url": "http://127.0.0.1:18080/dev-media/icon/pulsessh.png",
+                            "width": 128
+                        }
+                    ]
+                },
+                "id": "01a2b307-ce42-7d7a-a94d-ee1f27f0ba9a",
+                "idle_memory_bytes": 30408704,
+                "index_eligible": true,
+                "is_featured": true,
+                "is_fixture": true,
+                "is_open_source": true,
+                "latest_version": "1.2.0",
+                "locale": "en",
+                "min_installer_bytes": 8900000,
+                "name": "PulseSSH (Sample)",
+                "price_model": "free",
+                "primary_language": "Go",
+                "publisher_name": "PulseSSH Project",
+                "replaces_slugs": [
+                    "termius"
+                ],
+                "security_summary": {
+                    "engines_total": 72,
+                    "malicious_count": 0,
+                    "note": "0/72 detections; signed binary verified.",
+                    "signature_status": "authenticode_signed",
+                    "status": "verified_clean",
+                    "suspicious_count": 0
+                },
+                "slug": "pulsessh",
+                "spdx_license": "Apache-2.0",
+                "supported_targets": [
+                    {
+                        "arch_code": "aarch64",
+                        "os_code": "linux",
+                        "support_mode": "native",
+                        "target_code": "linux-aarch64-glibc"
+                    },
+                    {
+                        "arch_code": "loongarch64",
+                        "os_code": "linux",
+                        "support_mode": "native",
+                        "target_code": "linux-loongarch64-glibc"
+                    },
+                    {
+                        "arch_code": "x86_64",
+                        "os_code": "linux",
+                        "support_mode": "native",
+                        "target_code": "linux-x86_64-glibc"
+                    },
+                    {
+                        "arch_code": "aarch64",
+                        "os_code": "macos",
+                        "support_mode": "native",
+                        "target_code": "macos-aarch64-macho"
+                    },
+                    {
+                        "arch_code": "aarch64",
+                        "os_code": "windows",
+                        "support_mode": "native",
+                        "target_code": "windows-aarch64-msvc"
+                    },
+                    {
+                        "arch_code": "x86_64",
+                        "os_code": "windows",
+                        "support_mode": "native",
+                        "target_code": "windows-x86_64-msvc"
+                    }
+                ],
+                "tagline": "Lightweight zero-WebView SSH, SFTP & bastion client",
+                "webview_policy_status": "verified_native"
+            },
+            "capabilities": [
+                {
+                    "capability_code": "ssh_sftp",
+                    "evidence_url": "https://github.com/example/pulsessh",
+                    "name": "Built-in SFTP Browser",
+                    "note": "Verified on fixture release",
+                    "support_level": "present"
+                },
+                {
+                    "capability_code": "ssh_jump_host",
+                    "evidence_url": "https://github.com/example/pulsessh",
+                    "name": "Jump Host / ProxyJump",
+                    "note": "Verified on fixture release",
+                    "support_level": "present"
+                },
+                {
+                    "capability_code": "ssh_port_forward",
+                    "evidence_url": "https://github.com/example/pulsessh",
+                    "name": "Port Forwarding",
+                    "note": "Verified on fixture release",
+                    "support_level": "present"
+                },
+                {
+                    "capability_code": "ssh_key_agent",
+                    "evidence_url": "https://github.com/example/pulsessh",
+                    "name": "SSH Agent & FIDO2 Keys",
+                    "note": "Verified on fixture release",
+                    "support_level": "present"
+                },
+                {
+                    "capability_code": "ssh_groups",
+                    "evidence_url": "https://github.com/example/pulsessh",
+                    "name": "Host Groups & Snippets",
+                    "note": "Verified on fixture release",
+                    "support_level": "present"
+                },
+                {
+                    "capability_code": "ssh_gpu_render",
+                    "evidence_url": "https://github.com/example/pulsessh",
+                    "name": "GPU Text Rendering",
+                    "note": "Verified on fixture release",
+                    "support_level": "present"
+                }
+            ],
+            "fit_score": 91,
+            "fit_summary": "Covers host groups, SFTP, jump hosts, and FIDO2 keys in <10 MB native binary.",
+            "known_coverage_ratio": 1,
+            "tradeoff": "Cloud team sync planned for a later phase."
+        },
+        {
+            "app": {
+                "accent_color": "#7C3AED",
+                "app_type": "gui",
+                "categories": [
+                    "ssh-terminal"
+                ],
+                "cold_start_median_ms": 112,
+                "gui_framework": "SwiftUI / GTK4",
+                "hero_screenshot": {
+                    "alt": "Ghostty dark screenshot",
+                    "desktop_variants": [
+                        {
+                            "format": "png",
+                            "height": 600,
+                            "purpose": "web_primary",
+                            "url": "http://127.0.0.1:18080/dev-media/shot/ghostty/dark.png",
+                            "width": 960
+                        }
+                    ],
+                    "id": "01a2b307-ce5d-7864-863e-23320e785f06",
+                    "license_note": "Fixture generated screenshot",
+                    "media_kind": "screenshot",
+                    "source_kind": "pve_lab",
+                    "theme": "dark",
+                    "web_variants": [
+                        {
+                            "format": "png",
+                            "height": 600,
+                            "purpose": "web_primary",
+                            "url": "http://127.0.0.1:18080/dev-media/shot/ghostty/dark.png",
+                            "width": 960
+                        }
+                    ]
+                },
+                "icon": {
+                    "alt": "Ghostty app icon",
+                    "desktop_variants": [
+                        {
+                            "format": "png",
+                            "height": 128,
+                            "purpose": "web_primary",
+                            "url": "http://127.0.0.1:18080/dev-media/icon/ghostty.png",
+                            "width": 128
+                        },
+                        {
+                            "format": "webp",
+                            "height": 128,
+                            "purpose": "desktop_compatible",
+                            "url": "http://127.0.0.1:18080/dev-media/icon/ghostty.png",
+                            "width": 128
+                        }
+                    ],
+                    "id": "01a2b307-ce5d-7246-bd5d-60b3aaf86c91",
+                    "license_note": "Fixture generated dev icon",
+                    "media_kind": "icon",
+                    "source_kind": "official",
+                    "theme": "any",
+                    "web_variants": [
+                        {
+                            "format": "png",
+                            "height": 128,
+                            "purpose": "web_primary",
+                            "url": "http://127.0.0.1:18080/dev-media/icon/ghostty.png",
+                            "width": 128
+                        },
+                        {
+                            "format": "webp",
+                            "height": 128,
+                            "purpose": "desktop_compatible",
+                            "url": "http://127.0.0.1:18080/dev-media/icon/ghostty.png",
+                            "width": 128
+                        }
+                    ]
+                },
+                "id": "01a2b307-ce58-7a56-ac13-bd7ca817a933",
+                "idle_memory_bytes": 25165824,
+                "index_eligible": true,
+                "is_featured": false,
+                "is_fixture": true,
+                "is_open_source": true,
+                "latest_version": "1.1.3",
+                "locale": "en",
+                "min_installer_bytes": 14100000,
+                "name": "Ghostty",
+                "price_model": "free",
+                "primary_language": "Zig",
+                "publisher_name": "Ghostty Project",
+                "replaces_slugs": [
+                    "termius"
+                ],
+                "security_summary": {
+                    "engines_total": 72,
+                    "malicious_count": 0,
+                    "note": "0/72 detections.",
+                    "signature_status": "apple_notarized",
+                    "status": "verified_clean",
+                    "suspicious_count": 0
+                },
+                "slug": "ghostty",
+                "spdx_license": "MIT",
+                "supported_targets": [
+                    {
+                        "arch_code": "aarch64",
+                        "os_code": "linux",
+                        "support_mode": "native",
+                        "target_code": "linux-aarch64-glibc"
+                    },
+                    {
+                        "arch_code": "x86_64",
+                        "os_code": "linux",
+                        "support_mode": "native",
+                        "target_code": "linux-x86_64-glibc"
+                    },
+                    {
+                        "arch_code": "aarch64",
+                        "os_code": "macos",
+                        "support_mode": "universal",
+                        "target_code": "macos-aarch64-macho"
+                    }
+                ],
+                "tagline": "Fast, feature-rich, cross-platform native terminal emulator",
+                "webview_policy_status": "verified_native"
+            },
+            "capabilities": [
+                {
+                    "capability_code": "ssh_sftp",
+                    "evidence_url": "https://github.com/ghostty-org/ghostty",
+                    "name": "Built-in SFTP Browser",
+                    "note": "Verified on fixture release",
+                    "support_level": "absent"
+                },
+                {
+                    "capability_code": "ssh_jump_host",
+                    "evidence_url": "https://github.com/ghostty-org/ghostty",
+                    "name": "Jump Host / ProxyJump",
+                    "note": "Verified on fixture release",
+                    "support_level": "unknown"
+                },
+                {
+                    "capability_code": "ssh_gpu_render",
+                    "evidence_url": "https://github.com/ghostty-org/ghostty",
+                    "name": "GPU Text Rendering",
+                    "note": "Verified on fixture release",
+                    "support_level": "present"
+                }
+            ],
+            "fit_score": 62,
+            "fit_summary": "Ideal if you mainly want a blazing GPU terminal paired with OpenSSH.",
+            "known_coverage_ratio": 0.5,
+            "tradeoff": "No built-in SFTP GUI or connection manager."
+        }
+    ],
+    "required_capabilities": [],
+    "subject": {
+        "alternative_count": 2,
+        "category_slug": "ssh-terminal",
+        "display_name": "Termius",
+        "id": "01a2b307-ce34-7eb4-919f-fe9e05b66b8b",
+        "slug": "termius",
+        "summary": "Cross-platform SSH client using Electron with cloud sync subscription.",
+        "typical_idle_memory_bytes": 356515840,
+        "typical_installer_bytes": 152043520,
+        "typical_stack": "Electron"
+    }
+}

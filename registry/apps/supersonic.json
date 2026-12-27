@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "supersonic",
+  "name": "Supersonic",
+  "app_type": "gui",
+  "homepage_url": "https://github.com/supersonic-app/supersonic",
+  "repo_url": "https://github.com/supersonic-app/supersonic",
+  "primary_language": "Go",
+  "gui_framework": "Fyne / go-mpv",
+  "is_open_source": true,
+  "spdx_license": "GPL-3.0-only",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "go.mod uses Fyne v2 and go-mpv with zero Wails/Electron/WebView dependencies.",
+    "source_ref": "https://github.com/supersonic-app/supersonic"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/supersonic-app/supersonic"
+    }
+  ],
+  "categories": [
+    "media"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Lightweight Go & Fyne desktop client for Subsonic music servers",
+      "description": "Supersonic is a cross-platform native desktop music client for Subsonic, Navidrome, and Jellyfin built in Go with Fyne and libmpv, featuring gapless playback and low memory usage."
+    },
+    "zh": {
+      "tagline": "基于 Go 与 Fyne 的轻量 Subsonic / Navidrome / Jellyfin 桌面音乐客户端",
+      "description": "Supersonic 使用 Go、Fyne 与 libmpv 构建，原生支持无缝播放、专辑墙与低内存占用，覆盖三平台桌面端。"
+    }
+  }
+}

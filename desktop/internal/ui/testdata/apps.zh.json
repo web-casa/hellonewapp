@@ -1,0 +1,906 @@
+{
+    "cache_status": "miss",
+    "items": [
+        {
+            "accent_color": "#4F46E5",
+            "app_type": "gui",
+            "categories": [
+                "security"
+            ],
+            "cold_start_median_ms": 168,
+            "gui_framework": "MyGo Native",
+            "hero_screenshot": {
+                "alt": "mygo-gpg dark 界面截图",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/mygo-gpg/dark.png",
+                        "width": 960
+                    }
+                ],
+                "id": "01a2b307-ce50-77f9-8a0d-c362caf65ed8",
+                "license_note": "Fixture generated screenshot",
+                "media_kind": "screenshot",
+                "source_kind": "pve_lab",
+                "theme": "dark",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/mygo-gpg/dark.png",
+                        "width": 960
+                    }
+                ]
+            },
+            "icon": {
+                "alt": "mygo-gpg 应用图标",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/mygo-gpg.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/mygo-gpg.png",
+                        "width": 128
+                    }
+                ],
+                "id": "01a2b307-ce50-71a8-a94b-f2227ae7d004",
+                "license_note": "Fixture generated dev icon",
+                "media_kind": "icon",
+                "source_kind": "official",
+                "theme": "any",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/mygo-gpg.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/mygo-gpg.png",
+                        "width": 128
+                    }
+                ]
+            },
+            "id": "01a2b307-ce49-7a3b-b398-9930bc25f018",
+            "idle_memory_bytes": 37748736,
+            "index_eligible": true,
+            "is_featured": true,
+            "is_fixture": true,
+            "is_open_source": true,
+            "latest_version": "0.2.1",
+            "locale": "zh",
+            "min_installer_bytes": 11300000,
+            "name": "mygo-gpg",
+            "price_model": "free",
+            "primary_language": "Go",
+            "publisher_name": "Web Casa",
+            "security_summary": {
+                "engines_total": 72,
+                "malicious_count": 2,
+                "note": "2/72 heuristic flags reviewed against source & SLSA provenance.",
+                "signature_status": "slsa_attested",
+                "status": "heuristic_reviewed",
+                "suspicious_count": 0
+            },
+            "slug": "mygo-gpg",
+            "spdx_license": "MIT",
+            "supported_targets": [
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-aarch64-glibc"
+                },
+                {
+                    "arch_code": "x86_64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-x86_64-glibc"
+                },
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "macos",
+                    "support_mode": "universal",
+                    "target_code": "macos-aarch64-macho"
+                },
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "windows",
+                    "support_mode": "native",
+                    "target_code": "windows-aarch64-msvc"
+                },
+                {
+                    "arch_code": "x86_64",
+                    "os_code": "windows",
+                    "support_mode": "native",
+                    "target_code": "windows-x86_64-msvc"
+                }
+            ],
+            "tagline": "后量子 OpenPGP 保险库、RPM/APT 签名器与原生 GPU 桌面端",
+            "webview_policy_status": "verified_native"
+        },
+        {
+            "accent_color": "#0F766E",
+            "app_type": "gui",
+            "categories": [
+                "ssh-terminal"
+            ],
+            "cold_start_median_ms": 142,
+            "gui_framework": "MyGo Native",
+            "hero_screenshot": {
+                "alt": "PulseSSH（示例） dark 界面截图",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/pulsessh/dark.png",
+                        "width": 960
+                    }
+                ],
+                "id": "01a2b307-ce48-723c-9b12-c84c96069396",
+                "license_note": "Fixture generated screenshot",
+                "media_kind": "screenshot",
+                "source_kind": "pve_lab",
+                "theme": "dark",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/pulsessh/dark.png",
+                        "width": 960
+                    }
+                ]
+            },
+            "icon": {
+                "alt": "PulseSSH（示例） 应用图标",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/pulsessh.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/pulsessh.png",
+                        "width": 128
+                    }
+                ],
+                "id": "01a2b307-ce47-7e1b-9d87-b761d4058a1b",
+                "license_note": "Fixture generated dev icon",
+                "media_kind": "icon",
+                "source_kind": "official",
+                "theme": "any",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/pulsessh.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/pulsessh.png",
+                        "width": 128
+                    }
+                ]
+            },
+            "id": "01a2b307-ce42-7d7a-a94d-ee1f27f0ba9a",
+            "idle_memory_bytes": 30408704,
+            "index_eligible": true,
+            "is_featured": true,
+            "is_fixture": true,
+            "is_open_source": true,
+            "latest_version": "1.2.0",
+            "locale": "zh",
+            "min_installer_bytes": 8900000,
+            "name": "PulseSSH（示例）",
+            "price_model": "free",
+            "primary_language": "Go",
+            "publisher_name": "PulseSSH Project",
+            "replaces_slugs": [
+                "termius"
+            ],
+            "security_summary": {
+                "engines_total": 72,
+                "malicious_count": 0,
+                "note": "0/72 detections; signed binary verified.",
+                "signature_status": "authenticode_signed",
+                "status": "verified_clean",
+                "suspicious_count": 0
+            },
+            "slug": "pulsessh",
+            "spdx_license": "Apache-2.0",
+            "supported_targets": [
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-aarch64-glibc"
+                },
+                {
+                    "arch_code": "loongarch64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-loongarch64-glibc"
+                },
+                {
+                    "arch_code": "x86_64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-x86_64-glibc"
+                },
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "macos",
+                    "support_mode": "native",
+                    "target_code": "macos-aarch64-macho"
+                },
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "windows",
+                    "support_mode": "native",
+                    "target_code": "windows-aarch64-msvc"
+                },
+                {
+                    "arch_code": "x86_64",
+                    "os_code": "windows",
+                    "support_mode": "native",
+                    "target_code": "windows-x86_64-msvc"
+                }
+            ],
+            "tagline": "极致轻量的零 WebView SSH、SFTP 与跳板机客户端",
+            "webview_policy_status": "verified_native"
+        },
+        {
+            "accent_color": "#2563EB",
+            "app_type": "gui",
+            "categories": [
+                "markdown"
+            ],
+            "cold_start_median_ms": 185,
+            "gui_framework": "GPUI",
+            "hero_screenshot": {
+                "alt": "Velotype light 界面截图",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/velotype/light.png",
+                        "width": 960
+                    }
+                ],
+                "id": "01a2b307-ce40-7d7c-b0f2-436cebc09595",
+                "license_note": "Fixture generated screenshot",
+                "media_kind": "screenshot",
+                "source_kind": "pve_lab",
+                "theme": "light",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/velotype/light.png",
+                        "width": 960
+                    }
+                ]
+            },
+            "icon": {
+                "alt": "Velotype 应用图标",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                        "width": 128
+                    }
+                ],
+                "id": "01a2b307-ce40-7312-bdc1-b23c9c6e001d",
+                "license_note": "Fixture generated dev icon",
+                "media_kind": "icon",
+                "source_kind": "official",
+                "theme": "any",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                        "width": 128
+                    }
+                ]
+            },
+            "id": "01a2b307-ce36-73ba-af97-24469120756c",
+            "idle_memory_bytes": 44040192,
+            "index_eligible": true,
+            "is_featured": true,
+            "is_fixture": true,
+            "is_open_source": true,
+            "latest_version": "0.9.4",
+            "locale": "zh",
+            "min_installer_bytes": 10400000,
+            "name": "Velotype",
+            "price_model": "free",
+            "primary_language": "Rust",
+            "publisher_name": "Velotype Contributors",
+            "replaces_slugs": [
+                "typora"
+            ],
+            "security_summary": {
+                "engines_total": 72,
+                "malicious_count": 0,
+                "note": "0/72 detections; SLSA provenance verified.",
+                "signature_status": "slsa_attested",
+                "status": "verified_clean",
+                "suspicious_count": 0
+            },
+            "slug": "velotype",
+            "spdx_license": "MIT",
+            "supported_targets": [
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-aarch64-glibc"
+                },
+                {
+                    "arch_code": "x86_64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-x86_64-glibc"
+                },
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "macos",
+                    "support_mode": "native",
+                    "target_code": "macos-aarch64-macho"
+                },
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "windows",
+                    "support_mode": "native",
+                    "target_code": "windows-aarch64-msvc"
+                },
+                {
+                    "arch_code": "x86_64",
+                    "os_code": "windows",
+                    "support_mode": "native",
+                    "target_code": "windows-x86_64-msvc"
+                }
+            ],
+            "tagline": "基于 Rust 与 GPUI 的零 Electron 所见即所得 Markdown 编辑器",
+            "webview_policy_status": "verified_native"
+        },
+        {
+            "accent_color": "#0284C7",
+            "app_type": "gui",
+            "categories": [
+                "editors"
+            ],
+            "cold_start_median_ms": 240,
+            "gui_framework": "GPUI",
+            "hero_screenshot": {
+                "alt": "Zed dark 界面截图",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/zed/dark.png",
+                        "width": 960
+                    }
+                ],
+                "id": "01a2b307-ce57-74cb-b047-c582831bcf50",
+                "license_note": "Fixture generated screenshot",
+                "media_kind": "screenshot",
+                "source_kind": "pve_lab",
+                "theme": "dark",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/zed/dark.png",
+                        "width": 960
+                    }
+                ]
+            },
+            "icon": {
+                "alt": "Zed 应用图标",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                        "width": 128
+                    }
+                ],
+                "id": "01a2b307-ce56-7f20-942a-aa62774463ec",
+                "license_note": "Fixture generated dev icon",
+                "media_kind": "icon",
+                "source_kind": "official",
+                "theme": "any",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                        "width": 128
+                    }
+                ]
+            },
+            "id": "01a2b307-ce51-7697-98dd-ef7878a3e8e7",
+            "idle_memory_bytes": 81788928,
+            "index_eligible": true,
+            "is_featured": false,
+            "is_fixture": true,
+            "is_open_source": true,
+            "latest_version": "0.175.0",
+            "locale": "zh",
+            "min_installer_bytes": 44000000,
+            "name": "Zed",
+            "price_model": "freemium",
+            "primary_language": "Rust",
+            "publisher_name": "Zed Industries",
+            "replaces_slugs": [
+                "vscode"
+            ],
+            "security_summary": {
+                "engines_total": 72,
+                "malicious_count": 0,
+                "note": "0/72 detections; Apple notarized.",
+                "signature_status": "apple_notarized",
+                "status": "verified_clean",
+                "suspicious_count": 0
+            },
+            "slug": "zed",
+            "spdx_license": "GPL-3.0-only",
+            "supported_targets": [
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-aarch64-glibc"
+                },
+                {
+                    "arch_code": "x86_64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-x86_64-glibc"
+                },
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "macos",
+                    "support_mode": "native",
+                    "target_code": "macos-aarch64-macho"
+                },
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "windows",
+                    "support_mode": "emulated",
+                    "target_code": "windows-aarch64-msvc"
+                }
+            ],
+            "tagline": "使用 Rust 编写的高性能多人协作 GPU 代码编辑器",
+            "webview_policy_status": "verified_native"
+        },
+        {
+            "accent_color": "#7C3AED",
+            "app_type": "gui",
+            "categories": [
+                "ssh-terminal"
+            ],
+            "cold_start_median_ms": 112,
+            "gui_framework": "SwiftUI / GTK4",
+            "hero_screenshot": {
+                "alt": "Ghostty dark 界面截图",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/ghostty/dark.png",
+                        "width": 960
+                    }
+                ],
+                "id": "01a2b307-ce5d-7864-863e-23320e785f06",
+                "license_note": "Fixture generated screenshot",
+                "media_kind": "screenshot",
+                "source_kind": "pve_lab",
+                "theme": "dark",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/ghostty/dark.png",
+                        "width": 960
+                    }
+                ]
+            },
+            "icon": {
+                "alt": "Ghostty 应用图标",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/ghostty.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/ghostty.png",
+                        "width": 128
+                    }
+                ],
+                "id": "01a2b307-ce5d-7246-bd5d-60b3aaf86c91",
+                "license_note": "Fixture generated dev icon",
+                "media_kind": "icon",
+                "source_kind": "official",
+                "theme": "any",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/ghostty.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/ghostty.png",
+                        "width": 128
+                    }
+                ]
+            },
+            "id": "01a2b307-ce58-7a56-ac13-bd7ca817a933",
+            "idle_memory_bytes": 25165824,
+            "index_eligible": true,
+            "is_featured": false,
+            "is_fixture": true,
+            "is_open_source": true,
+            "latest_version": "1.1.3",
+            "locale": "zh",
+            "min_installer_bytes": 14100000,
+            "name": "Ghostty",
+            "price_model": "free",
+            "primary_language": "Zig",
+            "publisher_name": "Ghostty Project",
+            "replaces_slugs": [
+                "termius"
+            ],
+            "security_summary": {
+                "engines_total": 72,
+                "malicious_count": 0,
+                "note": "0/72 detections.",
+                "signature_status": "apple_notarized",
+                "status": "verified_clean",
+                "suspicious_count": 0
+            },
+            "slug": "ghostty",
+            "spdx_license": "MIT",
+            "supported_targets": [
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-aarch64-glibc"
+                },
+                {
+                    "arch_code": "x86_64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-x86_64-glibc"
+                },
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "macos",
+                    "support_mode": "universal",
+                    "target_code": "macos-aarch64-macho"
+                }
+            ],
+            "tagline": "快速、原生 UI 的跨平台 GPU 终端模拟器",
+            "webview_policy_status": "verified_native"
+        },
+        {
+            "accent_color": "#D97706",
+            "app_type": "cli",
+            "categories": [
+                "cli"
+            ],
+            "cold_start_median_ms": 9,
+            "gui_framework": "CLI",
+            "hero_screenshot": {
+                "alt": "ripgrep dark 界面截图",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/ripgrep/dark.png",
+                        "width": 960
+                    }
+                ],
+                "id": "01a2b307-ce66-72e7-bcb6-34a8b39b2c7d",
+                "license_note": "Fixture generated screenshot",
+                "media_kind": "cli_capture",
+                "source_kind": "pve_lab",
+                "theme": "dark",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/ripgrep/dark.png",
+                        "width": 960
+                    }
+                ]
+            },
+            "icon": {
+                "alt": "ripgrep 应用图标",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/ripgrep.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/ripgrep.png",
+                        "width": 128
+                    }
+                ],
+                "id": "01a2b307-ce65-7c1e-81ff-9ff373b53228",
+                "license_note": "Fixture generated dev icon",
+                "media_kind": "icon",
+                "source_kind": "official",
+                "theme": "any",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/ripgrep.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/ripgrep.png",
+                        "width": 128
+                    }
+                ]
+            },
+            "id": "01a2b307-ce5e-7e42-bc52-c1eb9cff2785",
+            "idle_memory_bytes": 4194304,
+            "index_eligible": false,
+            "is_featured": false,
+            "is_fixture": true,
+            "is_open_source": true,
+            "latest_version": "14.1.1",
+            "locale": "zh",
+            "min_installer_bytes": 2800000,
+            "name": "ripgrep",
+            "price_model": "free",
+            "primary_language": "Rust",
+            "publisher_name": "BurntSushi",
+            "security_summary": {
+                "engines_total": 72,
+                "malicious_count": 0,
+                "note": "0/72 detections.",
+                "signature_status": "gpg_verified",
+                "status": "verified_clean",
+                "suspicious_count": 0
+            },
+            "slug": "ripgrep",
+            "spdx_license": "MIT",
+            "supported_targets": [
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-aarch64-musl"
+                },
+                {
+                    "arch_code": "loongarch64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-loongarch64-glibc"
+                },
+                {
+                    "arch_code": "riscv64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-riscv64-glibc"
+                },
+                {
+                    "arch_code": "x86_64",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-x86_64-musl"
+                },
+                {
+                    "arch_code": "aarch64",
+                    "os_code": "windows",
+                    "support_mode": "native",
+                    "target_code": "windows-aarch64-msvc"
+                },
+                {
+                    "arch_code": "x86_64",
+                    "os_code": "windows",
+                    "support_mode": "native",
+                    "target_code": "windows-x86_64-msvc"
+                }
+            ],
+            "tagline": "Rust 编写的极速递归正则命令行搜索工具",
+            "webview_policy_status": "verified_native"
+        },
+        {
+            "accent_color": "#DC2626",
+            "app_type": "gui",
+            "categories": [
+                "system"
+            ],
+            "cold_start_median_ms": null,
+            "gui_framework": "Qt Widgets",
+            "hero_screenshot": {
+                "alt": "隔离熔断测试样本 dark 界面截图",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/quarantine-demo/dark.png",
+                        "width": 960
+                    }
+                ],
+                "id": "01a2b307-ce69-7b0f-8efd-dec6dc88e506",
+                "license_note": "Fixture generated screenshot",
+                "media_kind": "screenshot",
+                "source_kind": "pve_lab",
+                "theme": "dark",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 600,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/shot/quarantine-demo/dark.png",
+                        "width": 960
+                    }
+                ]
+            },
+            "icon": {
+                "alt": "隔离熔断测试样本 应用图标",
+                "desktop_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                        "width": 128
+                    }
+                ],
+                "id": "01a2b307-ce69-753a-be62-db0d156b72fe",
+                "license_note": "Fixture generated dev icon",
+                "media_kind": "icon",
+                "source_kind": "official",
+                "theme": "any",
+                "web_variants": [
+                    {
+                        "format": "png",
+                        "height": 128,
+                        "purpose": "web_primary",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                        "width": 128
+                    },
+                    {
+                        "format": "webp",
+                        "height": 128,
+                        "purpose": "desktop_compatible",
+                        "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                        "width": 128
+                    }
+                ]
+            },
+            "id": "01a2b307-ce66-7c6b-8d13-5373704c6247",
+            "idle_memory_bytes": null,
+            "index_eligible": false,
+            "is_featured": false,
+            "is_fixture": true,
+            "is_open_source": false,
+            "latest_version": "0.0.1",
+            "locale": "zh",
+            "min_installer_bytes": null,
+            "name": "隔离熔断测试样本",
+            "price_model": "paid_once",
+            "primary_language": "C++",
+            "publisher_name": "Security Fixture",
+            "security_summary": {
+                "engines_total": 72,
+                "malicious_count": 12,
+                "note": "Quarantined fixture: simulated ClamAV + 12/72 AV hits.",
+                "signature_status": "unsigned",
+                "status": "quarantined",
+                "suspicious_count": 0
+            },
+            "slug": "quarantine-demo",
+            "spdx_license": "LicenseRef-Proprietary",
+            "supported_targets": [],
+            "tagline": "用于验证恶意命中自动隔离与 409 安装计划熔断的测试样本",
+            "webview_policy_status": "verified_native"
+        }
+    ],
+    "next_cursor": null,
+    "total_estimate": 7
+}

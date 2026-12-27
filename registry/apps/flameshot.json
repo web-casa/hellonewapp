@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "flameshot",
+  "name": "Flameshot",
+  "app_type": "gui",
+  "homepage_url": "https://flameshot.org",
+  "repo_url": "https://github.com/flameshot-org/flameshot",
+  "primary_language": "C++",
+  "gui_framework": "Qt6 Widgets",
+  "is_open_source": true,
+  "spdx_license": "GPL-3.0-only",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "CMakeLists.txt and src/CMakeLists.txt use Qt6 Widgets only with zero QtWebEngine/WebView dependencies.",
+    "source_ref": "https://github.com/flameshot-org/flameshot"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/flameshot-org/flameshot"
+    }
+  ],
+  "categories": [
+    "media"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Powerful yet simple native Qt6 screenshot and annotation tool",
+      "description": "Flameshot offers instant region capture with in-place arrows, blur, pixelate, text, and numbered annotations in a lightweight C++/Qt6 binary available for Windows, macOS, and Linux."
+    },
+    "zh": {
+      "tagline": "基于 C++ 与 Qt6 的轻量跨平台截图与标注工具",
+      "description": "Flameshot 以原生 Qt6 打造，支持即时选区截图、箭头、马赛克、文字与序号标注，覆盖 Windows、macOS 与 Linux。"
+    }
+  }
+}

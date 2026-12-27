@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "lazygit",
+  "name": "lazygit",
+  "app_type": "cli",
+  "homepage_url": "https://github.com/jesseduffield/lazygit",
+  "repo_url": "https://github.com/jesseduffield/lazygit",
+  "primary_language": "Go",
+  "gui_framework": "TUI",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Pure Go TUI module; zero GUI or WebView dependencies in go.mod.",
+    "source_ref": "https://github.com/jesseduffield/lazygit"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/jesseduffield/lazygit"
+    }
+  ],
+  "categories": [
+    "cli"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Simple terminal UI for everyday Git commands",
+      "description": "lazygit brings interactive staging, rebasing, cherry-picking, stash management, and diff browsing into a fast single-binary Go TUI with zero browser runtime."
+    },
+    "zh": {
+      "tagline": "面向日常 Git 操作的高速 Go 终端 TUI 客户端",
+      "description": "lazygit 以单二进制 Go TUI 提供交互式暂存、变基、挑拣与差异浏览，零浏览器运行时开销。"
+    }
+  }
+}

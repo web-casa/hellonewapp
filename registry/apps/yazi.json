@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "yazi",
+  "name": "Yazi",
+  "app_type": "cli",
+  "homepage_url": "https://yazi-rs.github.io",
+  "repo_url": "https://github.com/sxyazi/yazi",
+  "primary_language": "Rust",
+  "gui_framework": "TUI",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Cargo.toml, yazi-fm, and yazi-tui are pure TUI crates with zero Electron/Tauri/WebView dependencies.",
+    "source_ref": "https://github.com/sxyazi/yazi"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/sxyazi/yazi"
+    }
+  ],
+  "categories": [
+    "cli"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Blazing-fast terminal file manager written in async Rust",
+      "description": "Yazi is an asynchronous terminal file manager with non-blocking I/O, image previews, plugin extensibility in Lua, and cross-platform builds including musl and RISC-V64."
+    },
+    "zh": {
+      "tagline": "基于异步 Rust 的极速终端文件管理器",
+      "description": "Yazi 采用非阻塞异步 I/O 架构，支持终端图片预览、Lua 插件扩展及 musl 与 RISC-V64 在内的多架构发行包。"
+    }
+  }
+}

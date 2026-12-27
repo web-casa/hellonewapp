@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "oculante",
+  "name": "Oculante",
+  "app_type": "gui",
+  "homepage_url": "https://github.com/woelper/oculante",
+  "repo_url": "https://github.com/woelper/oculante",
+  "primary_language": "Rust",
+  "gui_framework": "notan / egui",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Cargo.toml uses notan and egui directly with zero Electron/Tauri/wry/WebView dependencies.",
+    "source_ref": "https://github.com/woelper/oculante"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/woelper/oculante"
+    }
+  ],
+  "categories": [
+    "media"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Fast, minimalist cross-platform Rust image viewer and editor",
+      "description": "Oculante is a lightweight native image viewer and basic editor built with Rust, notan, and egui. It opens large image formats rapidly and offers cropping, color inspection, and lossless edits without web bloat."
+    },
+    "zh": {
+      "tagline": "基于 Rust、notan 与 egui 的极速跨平台原生图片浏览器",
+      "description": "Oculante 采用 Rust 与 egui 构建，启动迅捷，支持多种常见与专业图像格式浏览、色彩分析与基础裁剪编辑。"
+    }
+  }
+}

@@ -56,6 +56,12 @@ const (
 	CapabilityClaimSupportLevelUnknown CapabilityClaimSupportLevel = "unknown"
 )
 
+// Defines values for FacetPickerAppAppType.
+const (
+	FacetPickerAppAppTypeCli FacetPickerAppAppType = "cli"
+	FacetPickerAppAppTypeGui FacetPickerAppAppType = "gui"
+)
+
 // Defines values for HealthResponseStatus.
 const (
 	Degraded HealthResponseStatus = "degraded"
@@ -77,9 +83,9 @@ const (
 
 // Defines values for MediaItemSourceKind.
 const (
-	Community MediaItemSourceKind = "community"
-	Official  MediaItemSourceKind = "official"
-	PveLab    MediaItemSourceKind = "pve_lab"
+	MediaItemSourceKindCommunity MediaItemSourceKind = "community"
+	MediaItemSourceKindOfficial  MediaItemSourceKind = "official"
+	MediaItemSourceKindPveLab    MediaItemSourceKind = "pve_lab"
 )
 
 // Defines values for MediaItemTheme.
@@ -109,6 +115,30 @@ const (
 	SecuritySummaryStatusQuarantined       SecuritySummaryStatus = "quarantined"
 	SecuritySummaryStatusUnscanned         SecuritySummaryStatus = "unscanned"
 	SecuritySummaryStatusVerifiedClean     SecuritySummaryStatus = "verified_clean"
+)
+
+// Defines values for SignedCatalogSnapshotAlgorithm.
+const (
+	Ed25519 SignedCatalogSnapshotAlgorithm = "ed25519"
+)
+
+// Defines values for SubmissionReceiptStatus.
+const (
+	Accepted SubmissionReceiptStatus = "accepted"
+	Pending  SubmissionReceiptStatus = "pending"
+	Rejected SubmissionReceiptStatus = "rejected"
+)
+
+// Defines values for SubmissionRequestAppType.
+const (
+	SubmissionRequestAppTypeCli SubmissionRequestAppType = "cli"
+	SubmissionRequestAppTypeGui SubmissionRequestAppType = "gui"
+)
+
+// Defines values for SubmissionRequestSubmitterRole.
+const (
+	SubmissionRequestSubmitterRoleCommunity SubmissionRequestSubmitterRole = "community"
+	SubmissionRequestSubmitterRoleDeveloper SubmissionRequestSubmitterRole = "developer"
 )
 
 // Defines values for TargetBadgeSupportMode.
@@ -178,10 +208,22 @@ const (
 	GetAppParamsLocaleZh GetAppParamsLocale = "zh"
 )
 
+// Defines values for GetCatalogSnapshotParamsLocale.
+const (
+	GetCatalogSnapshotParamsLocaleEn GetCatalogSnapshotParamsLocale = "en"
+	GetCatalogSnapshotParamsLocaleZh GetCatalogSnapshotParamsLocale = "zh"
+)
+
 // Defines values for CompareAppsParamsLocale.
 const (
 	CompareAppsParamsLocaleEn CompareAppsParamsLocale = "en"
 	CompareAppsParamsLocaleZh CompareAppsParamsLocale = "zh"
+)
+
+// Defines values for GetFacetsParamsLocale.
+const (
+	GetFacetsParamsLocaleEn GetFacetsParamsLocale = "en"
+	GetFacetsParamsLocaleZh GetFacetsParamsLocale = "zh"
 )
 
 // Defines values for SearchAppsParamsLocale.
@@ -277,6 +319,7 @@ type AppSummary struct {
 	Name                string             `json:"name"`
 	PriceModel          string             `json:"price_model"`
 	PrimaryLanguage     string             `json:"primary_language"`
+	PublishedAt         *time.Time         `json:"published_at"`
 	PublisherName       *string            `json:"publisher_name,omitempty"`
 	ReplacesSlugs       *[]string          `json:"replaces_slugs,omitempty"`
 	SecuritySummary     SecuritySummary    `json:"security_summary"`
@@ -375,6 +418,41 @@ type EvidenceClaim struct {
 	VerifiedBy string     `json:"verified_by"`
 }
 
+// FacetCategoryCount defines model for FacetCategoryCount.
+type FacetCategoryCount struct {
+	Count int    `json:"count"`
+	Slug  string `json:"slug"`
+}
+
+// FacetOSArchCount defines model for FacetOSArchCount.
+type FacetOSArchCount struct {
+	ArchCode    string `json:"arch_code"`
+	NativeCount int    `json:"native_count"`
+	OsCode      string `json:"os_code"`
+}
+
+// FacetPickerApp defines model for FacetPickerApp.
+type FacetPickerApp struct {
+	AccentColor string                `json:"accent_color"`
+	AppType     FacetPickerAppAppType `json:"app_type"`
+	Icon        *MediaItem            `json:"icon"`
+	Name        string                `json:"name"`
+	Slug        string                `json:"slug"`
+}
+
+// FacetPickerAppAppType defines model for FacetPickerApp.AppType.
+type FacetPickerAppAppType string
+
+// FacetsResponse defines model for FacetsResponse.
+type FacetsResponse struct {
+	CategoryCounts []FacetCategoryCount `json:"category_counts"`
+	CliCount       int                  `json:"cli_count"`
+	GuiCount       int                  `json:"gui_count"`
+	OsArchCounts   []FacetOSArchCount   `json:"os_arch_counts"`
+	PickerApps     []FacetPickerApp     `json:"picker_apps"`
+	TotalApps      int                  `json:"total_apps"`
+}
+
 // HealthResponse defines model for HealthResponse.
 type HealthResponse struct {
 	CacheDegraded *bool                `json:"cache_degraded,omitempty"`
@@ -390,12 +468,15 @@ type HealthResponseStatus string
 
 // InstallPlanRequest defines model for InstallPlanRequest.
 type InstallPlanRequest struct {
-	Abi             *string `json:"abi,omitempty"`
-	AllowEmulated   *bool   `json:"allow_emulated,omitempty"`
-	AppSlug         string  `json:"app_slug"`
-	Arch            string  `json:"arch"`
-	Os              string  `json:"os"`
-	PreferredFormat *string `json:"preferred_format,omitempty"`
+	Abi           *string `json:"abi,omitempty"`
+	AllowEmulated *bool   `json:"allow_emulated,omitempty"`
+	AppSlug       string  `json:"app_slug"`
+	Arch          string  `json:"arch"`
+
+	// AssetId Optional exact asset UUID to select when multiple safe assets match the target
+	AssetId         *openapi_types.UUID `json:"asset_id,omitempty"`
+	Os              string              `json:"os"`
+	PreferredFormat *string             `json:"preferred_format,omitempty"`
 }
 
 // InstallPlanResponse defines model for InstallPlanResponse.
@@ -479,17 +560,31 @@ type ReleaseListResponse struct {
 	Items []ReleaseInfo `json:"items"`
 }
 
+// ReplacementAlternativePreview defines model for ReplacementAlternativePreview.
+type ReplacementAlternativePreview struct {
+	AccentColor       string        `json:"accent_color"`
+	FitScore          int           `json:"fit_score"`
+	Icon              *MediaItem    `json:"icon"`
+	IdleMemoryBytes   *int64        `json:"idle_memory_bytes"`
+	MinInstallerBytes *int64        `json:"min_installer_bytes"`
+	Name              string        `json:"name"`
+	Slug              string        `json:"slug"`
+	SupportedTargets  []TargetBadge `json:"supported_targets"`
+}
+
 // ReplacementSubject defines model for ReplacementSubject.
 type ReplacementSubject struct {
-	AlternativeCount       int                `json:"alternative_count"`
-	CategorySlug           string             `json:"category_slug"`
-	DisplayName            string             `json:"display_name"`
-	Id                     openapi_types.UUID `json:"id"`
-	Slug                   string             `json:"slug"`
-	Summary                string             `json:"summary"`
-	TypicalIdleMemoryBytes *int64             `json:"typical_idle_memory_bytes"`
-	TypicalInstallerBytes  *int64             `json:"typical_installer_bytes"`
-	TypicalStack           string             `json:"typical_stack"`
+	AlternativeCount       int                              `json:"alternative_count"`
+	CategorySlug           string                           `json:"category_slug"`
+	DisplayName            string                           `json:"display_name"`
+	Id                     openapi_types.UUID               `json:"id"`
+	LastVerifiedAt         *time.Time                       `json:"last_verified_at"`
+	Slug                   string                           `json:"slug"`
+	Summary                string                           `json:"summary"`
+	TopAlternatives        *[]ReplacementAlternativePreview `json:"top_alternatives,omitempty"`
+	TypicalIdleMemoryBytes *int64                           `json:"typical_idle_memory_bytes"`
+	TypicalInstallerBytes  *int64                           `json:"typical_installer_bytes"`
+	TypicalStack           string                           `json:"typical_stack"`
 }
 
 // ReplacementSubjectListResponse defines model for ReplacementSubjectListResponse.
@@ -523,6 +618,63 @@ type SecuritySummary struct {
 
 // SecuritySummaryStatus defines model for SecuritySummary.Status.
 type SecuritySummaryStatus string
+
+// SignedCatalogSnapshot defines model for SignedCatalogSnapshot.
+type SignedCatalogSnapshot struct {
+	Algorithm SignedCatalogSnapshotAlgorithm `json:"algorithm"`
+	Etag      string                         `json:"etag"`
+	KeyId     string                         `json:"key_id"`
+
+	// PayloadJson Exact canonical JSON string covered by the Ed25519 signature
+	PayloadJson string `json:"payload_json"`
+
+	// PublicKey Base64-encoded raw 32-byte Ed25519 public key
+	PublicKey     string `json:"public_key"`
+	SchemaVersion int    `json:"schema_version"`
+
+	// Signature Base64-encoded 64-byte Ed25519 signature over UTF-8 bytes of payload_json
+	Signature string `json:"signature"`
+}
+
+// SignedCatalogSnapshotAlgorithm defines model for SignedCatalogSnapshot.Algorithm.
+type SignedCatalogSnapshotAlgorithm string
+
+// SubmissionReceipt defines model for SubmissionReceipt.
+type SubmissionReceipt struct {
+	CreatedAt time.Time               `json:"created_at"`
+	Id        openapi_types.UUID      `json:"id"`
+	Status    SubmissionReceiptStatus `json:"status"`
+}
+
+// SubmissionReceiptStatus defines model for SubmissionReceipt.Status.
+type SubmissionReceiptStatus string
+
+// SubmissionRequest defines model for SubmissionRequest.
+type SubmissionRequest struct {
+	AppType           SubmissionRequestAppType        `json:"app_type"`
+	Categories        *[]string                       `json:"categories,omitempty"`
+	EvidenceSummary   string                          `json:"evidence_summary"`
+	GuiFramework      string                          `json:"gui_framework"`
+	HomepageUrl       string                          `json:"homepage_url"`
+	Name              string                          `json:"name"`
+	NoEmbeddedWebview bool                            `json:"no_embedded_webview"`
+	Notes             *string                         `json:"notes,omitempty"`
+	PrimaryLanguage   string                          `json:"primary_language"`
+	Replaces          *[]string                       `json:"replaces,omitempty"`
+	RepoUrl           *string                         `json:"repo_url,omitempty"`
+	SpdxLicense       string                          `json:"spdx_license"`
+	SubmitterRole     *SubmissionRequestSubmitterRole `json:"submitter_role,omitempty"`
+	Targets           *[]string                       `json:"targets,omitempty"`
+
+	// Website Optional anti-spam honeypot field; must remain empty
+	Website *string `json:"website,omitempty"`
+}
+
+// SubmissionRequestAppType defines model for SubmissionRequest.AppType.
+type SubmissionRequestAppType string
+
+// SubmissionRequestSubmitterRole defines model for SubmissionRequest.SubmitterRole.
+type SubmissionRequestSubmitterRole string
 
 // TargetBadge defines model for TargetBadge.
 type TargetBadge struct {
@@ -637,6 +789,9 @@ type ProblemBadRequest = ProblemDetails
 // ProblemNotFound defines model for ProblemNotFound.
 type ProblemNotFound = ProblemDetails
 
+// ProblemTooManyRequests defines model for ProblemTooManyRequests.
+type ProblemTooManyRequests = ProblemDetails
+
 // ListReplacementSubjectsParams defines parameters for ListReplacementSubjects.
 type ListReplacementSubjectsParams struct {
 	Locale *ListReplacementSubjectsParamsLocale `form:"locale,omitempty" json:"locale,omitempty"`
@@ -697,6 +852,15 @@ type GetAppParams struct {
 // GetAppParamsLocale defines parameters for GetApp.
 type GetAppParamsLocale string
 
+// GetCatalogSnapshotParams defines parameters for GetCatalogSnapshot.
+type GetCatalogSnapshotParams struct {
+	Locale      *GetCatalogSnapshotParamsLocale `form:"locale,omitempty" json:"locale,omitempty"`
+	IfNoneMatch *string                         `json:"If-None-Match,omitempty"`
+}
+
+// GetCatalogSnapshotParamsLocale defines parameters for GetCatalogSnapshot.
+type GetCatalogSnapshotParamsLocale string
+
 // CompareAppsParams defines parameters for CompareApps.
 type CompareAppsParams struct {
 	// Slugs Comma-separated app slugs (e.g. velotype,mygo-gpg)
@@ -706,6 +870,14 @@ type CompareAppsParams struct {
 
 // CompareAppsParamsLocale defines parameters for CompareApps.
 type CompareAppsParamsLocale string
+
+// GetFacetsParams defines parameters for GetFacets.
+type GetFacetsParams struct {
+	Locale *GetFacetsParamsLocale `form:"locale,omitempty" json:"locale,omitempty"`
+}
+
+// GetFacetsParamsLocale defines parameters for GetFacets.
+type GetFacetsParamsLocale string
 
 // SearchAppsParams defines parameters for SearchApps.
 type SearchAppsParams struct {
@@ -736,6 +908,9 @@ type SearchAppsParamsPriceModel string
 
 // ResolveInstallPlanJSONRequestBody defines body for ResolveInstallPlan for application/json ContentType.
 type ResolveInstallPlanJSONRequestBody = InstallPlanRequest
+
+// CreateSubmissionJSONRequestBody defines body for CreateSubmission for application/json ContentType.
+type CreateSubmissionJSONRequestBody = SubmissionRequest
 
 // RequestEditorFn  is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
@@ -825,8 +1000,14 @@ type ClientInterface interface {
 	// GetApp request
 	GetApp(ctx context.Context, slug string, params *GetAppParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetCatalogSnapshot request
+	GetCatalogSnapshot(ctx context.Context, params *GetCatalogSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CompareApps request
 	CompareApps(ctx context.Context, params *CompareAppsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetFacets request
+	GetFacets(ctx context.Context, params *GetFacetsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetHealth request
 	GetHealth(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -841,6 +1022,11 @@ type ClientInterface interface {
 
 	// SearchApps request
 	SearchApps(ctx context.Context, params *SearchAppsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateSubmissionWithBody request with any body
+	CreateSubmissionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateSubmission(ctx context.Context, body CreateSubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTaxonomies request
 	GetTaxonomies(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -906,8 +1092,32 @@ func (c *Client) GetApp(ctx context.Context, slug string, params *GetAppParams, 
 	return c.Client.Do(req)
 }
 
+func (c *Client) GetCatalogSnapshot(ctx context.Context, params *GetCatalogSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCatalogSnapshotRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) CompareApps(ctx context.Context, params *CompareAppsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCompareAppsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetFacets(ctx context.Context, params *GetFacetsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetFacetsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -968,6 +1178,30 @@ func (c *Client) ListReleaseAssets(ctx context.Context, id openapi_types.UUID, r
 
 func (c *Client) SearchApps(ctx context.Context, params *SearchAppsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSearchAppsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateSubmissionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSubmissionRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateSubmission(ctx context.Context, body CreateSubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSubmissionRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1490,6 +1724,70 @@ func NewGetAppRequest(server string, slug string, params *GetAppParams) (*http.R
 	return req, nil
 }
 
+// NewGetCatalogSnapshotRequest generates requests for GetCatalogSnapshot
+func NewGetCatalogSnapshotRequest(server string, params *GetCatalogSnapshotParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/catalog/snapshot")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "locale", runtime.ParamLocationQuery, *params.Locale); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IfNoneMatch != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithLocation("simple", false, "If-None-Match", runtime.ParamLocationHeader, *params.IfNoneMatch)
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("If-None-Match", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewCompareAppsRequest generates requests for CompareApps
 func NewCompareAppsRequest(server string, params *CompareAppsParams) (*http.Request, error) {
 	var err error
@@ -1523,6 +1821,55 @@ func NewCompareAppsRequest(server string, params *CompareAppsParams) (*http.Requ
 				}
 			}
 		}
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "locale", runtime.ParamLocationQuery, *params.Locale); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetFacetsRequest generates requests for GetFacets
+func NewGetFacetsRequest(server string, params *GetFacetsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/facets")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
 
 		if params.Locale != nil {
 
@@ -1877,6 +2224,46 @@ func NewSearchAppsRequest(server string, params *SearchAppsParams) (*http.Reques
 	return req, nil
 }
 
+// NewCreateSubmissionRequest calls the generic CreateSubmission builder with application/json body
+func NewCreateSubmissionRequest(server string, body CreateSubmissionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateSubmissionRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateSubmissionRequestWithBody generates requests for CreateSubmission with any type of body
+func NewCreateSubmissionRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/submissions")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetTaxonomiesRequest generates requests for GetTaxonomies
 func NewGetTaxonomiesRequest(server string) (*http.Request, error) {
 	var err error
@@ -1962,8 +2349,14 @@ type ClientWithResponsesInterface interface {
 	// GetAppWithResponse request
 	GetAppWithResponse(ctx context.Context, slug string, params *GetAppParams, reqEditors ...RequestEditorFn) (*GetAppResponse, error)
 
+	// GetCatalogSnapshotWithResponse request
+	GetCatalogSnapshotWithResponse(ctx context.Context, params *GetCatalogSnapshotParams, reqEditors ...RequestEditorFn) (*GetCatalogSnapshotResponse, error)
+
 	// CompareAppsWithResponse request
 	CompareAppsWithResponse(ctx context.Context, params *CompareAppsParams, reqEditors ...RequestEditorFn) (*CompareAppsResponse, error)
+
+	// GetFacetsWithResponse request
+	GetFacetsWithResponse(ctx context.Context, params *GetFacetsParams, reqEditors ...RequestEditorFn) (*GetFacetsResponse, error)
 
 	// GetHealthWithResponse request
 	GetHealthWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetHealthResponse, error)
@@ -1978,6 +2371,11 @@ type ClientWithResponsesInterface interface {
 
 	// SearchAppsWithResponse request
 	SearchAppsWithResponse(ctx context.Context, params *SearchAppsParams, reqEditors ...RequestEditorFn) (*SearchAppsResponse, error)
+
+	// CreateSubmissionWithBodyWithResponse request with any body
+	CreateSubmissionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSubmissionResponse, error)
+
+	CreateSubmissionWithResponse(ctx context.Context, body CreateSubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSubmissionResponse, error)
 
 	// GetTaxonomiesWithResponse request
 	GetTaxonomiesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTaxonomiesResponse, error)
@@ -2097,6 +2495,29 @@ func (r GetAppResponse) StatusCode() int {
 	return 0
 }
 
+type GetCatalogSnapshotResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *SignedCatalogSnapshot
+	ApplicationproblemJSON503 *ProblemDetails
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCatalogSnapshotResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCatalogSnapshotResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type CompareAppsResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
@@ -2114,6 +2535,28 @@ func (r CompareAppsResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r CompareAppsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetFacetsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *FacetsResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r GetFacetsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetFacetsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -2213,6 +2656,30 @@ func (r SearchAppsResponse) StatusCode() int {
 	return 0
 }
 
+type CreateSubmissionResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON201                   *SubmissionReceipt
+	ApplicationproblemJSON400 *ProblemBadRequest
+	ApplicationproblemJSON429 *ProblemTooManyRequests
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateSubmissionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateSubmissionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type GetTaxonomiesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -2280,6 +2747,15 @@ func (c *ClientWithResponses) GetAppWithResponse(ctx context.Context, slug strin
 	return ParseGetAppResponse(rsp)
 }
 
+// GetCatalogSnapshotWithResponse request returning *GetCatalogSnapshotResponse
+func (c *ClientWithResponses) GetCatalogSnapshotWithResponse(ctx context.Context, params *GetCatalogSnapshotParams, reqEditors ...RequestEditorFn) (*GetCatalogSnapshotResponse, error) {
+	rsp, err := c.GetCatalogSnapshot(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCatalogSnapshotResponse(rsp)
+}
+
 // CompareAppsWithResponse request returning *CompareAppsResponse
 func (c *ClientWithResponses) CompareAppsWithResponse(ctx context.Context, params *CompareAppsParams, reqEditors ...RequestEditorFn) (*CompareAppsResponse, error) {
 	rsp, err := c.CompareApps(ctx, params, reqEditors...)
@@ -2287,6 +2763,15 @@ func (c *ClientWithResponses) CompareAppsWithResponse(ctx context.Context, param
 		return nil, err
 	}
 	return ParseCompareAppsResponse(rsp)
+}
+
+// GetFacetsWithResponse request returning *GetFacetsResponse
+func (c *ClientWithResponses) GetFacetsWithResponse(ctx context.Context, params *GetFacetsParams, reqEditors ...RequestEditorFn) (*GetFacetsResponse, error) {
+	rsp, err := c.GetFacets(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetFacetsResponse(rsp)
 }
 
 // GetHealthWithResponse request returning *GetHealthResponse
@@ -2331,6 +2816,23 @@ func (c *ClientWithResponses) SearchAppsWithResponse(ctx context.Context, params
 		return nil, err
 	}
 	return ParseSearchAppsResponse(rsp)
+}
+
+// CreateSubmissionWithBodyWithResponse request with arbitrary body returning *CreateSubmissionResponse
+func (c *ClientWithResponses) CreateSubmissionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSubmissionResponse, error) {
+	rsp, err := c.CreateSubmissionWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSubmissionResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateSubmissionWithResponse(ctx context.Context, body CreateSubmissionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSubmissionResponse, error) {
+	rsp, err := c.CreateSubmission(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSubmissionResponse(rsp)
 }
 
 // GetTaxonomiesWithResponse request returning *GetTaxonomiesResponse
@@ -2500,6 +3002,39 @@ func ParseGetAppResponse(rsp *http.Response) (*GetAppResponse, error) {
 	return response, nil
 }
 
+// ParseGetCatalogSnapshotResponse parses an HTTP response from a GetCatalogSnapshotWithResponse call
+func ParseGetCatalogSnapshotResponse(rsp *http.Response) (*GetCatalogSnapshotResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCatalogSnapshotResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SignedCatalogSnapshot
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ProblemDetails
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCompareAppsResponse parses an HTTP response from a CompareAppsWithResponse call
 func ParseCompareAppsResponse(rsp *http.Response) (*CompareAppsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -2527,6 +3062,32 @@ func ParseCompareAppsResponse(rsp *http.Response) (*CompareAppsResponse, error) 
 			return nil, err
 		}
 		response.ApplicationproblemJSON400 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetFacetsResponse parses an HTTP response from a GetFacetsWithResponse call
+func ParseGetFacetsResponse(rsp *http.Response) (*GetFacetsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetFacetsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FacetsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	}
 
@@ -2666,6 +3227,46 @@ func ParseSearchAppsResponse(rsp *http.Response) (*SearchAppsResponse, error) {
 			return nil, err
 		}
 		response.ApplicationproblemJSON400 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateSubmissionResponse parses an HTTP response from a CreateSubmissionWithResponse call
+func ParseCreateSubmissionResponse(rsp *http.Response) (*CreateSubmissionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateSubmissionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SubmissionReceipt
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ProblemBadRequest
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ProblemTooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
 
 	}
 

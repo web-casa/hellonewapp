@@ -1,0 +1,48 @@
+{
+    "items": [
+        {
+            "alternative_count": 0,
+            "category_slug": "database-api",
+            "display_name": "Postman",
+            "id": "01a2b307-ce35-746a-a99f-1028e914ac85",
+            "slug": "postman",
+            "summary": "功能全面的 Electron API 调试平台。",
+            "typical_idle_memory_bytes": 503316480,
+            "typical_installer_bytes": 173015040,
+            "typical_stack": "Electron"
+        },
+        {
+            "alternative_count": 2,
+            "category_slug": "ssh-terminal",
+            "display_name": "Termius",
+            "id": "01a2b307-ce34-7eb4-919f-fe9e05b66b8b",
+            "slug": "termius",
+            "summary": "基于 Electron 的跨平台 SSH 客户端，主打云同步订阅。",
+            "typical_idle_memory_bytes": 356515840,
+            "typical_installer_bytes": 152043520,
+            "typical_stack": "Electron"
+        },
+        {
+            "alternative_count": 1,
+            "category_slug": "markdown",
+            "display_name": "Typora",
+            "id": "01a2b307-ce34-7598-92e5-b17bd22e21cf",
+            "slug": "typora",
+            "summary": "广受欢迎的 Electron 所见即所得 Markdown 编辑器（安装包约 90 MB，空闲内存约 280 MB）。",
+            "typical_idle_memory_bytes": 293601280,
+            "typical_installer_bytes": 98566144,
+            "typical_stack": "Electron"
+        },
+        {
+            "alternative_count": 1,
+            "category_slug": "editors",
+            "display_name": "VS Code",
+            "id": "01a2b307-ce35-71be-a40d-502e0af908ef",
+            "slug": "vscode",
+            "summary": "基于 Chromium/Electron 的通用代码编辑器。",
+            "typical_idle_memory_bytes": 440401920,
+            "typical_installer_bytes": 115343360,
+            "typical_stack": "Electron"
+        }
+    ]
+}

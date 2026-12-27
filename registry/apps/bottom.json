@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "bottom",
+  "name": "bottom",
+  "app_type": "cli",
+  "homepage_url": "https://bottom.pages.dev",
+  "repo_url": "https://github.com/ClementTsang/bottom",
+  "primary_language": "Rust",
+  "gui_framework": "TUI",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Pure Rust TUI crate; zero GUI or WebView dependencies in Cargo.toml.",
+    "source_ref": "https://github.com/ClementTsang/bottom"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/ClementTsang/bottom"
+    }
+  ],
+  "categories": [
+    "cli"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Customizable cross-platform graphical process and system monitor TUI",
+      "description": "bottom (btm) is a cross-platform Rust terminal system monitor with CPU, memory, disk, network, and temperature charts, shipping prebuilt binaries for x64, ARM64, LoongArch64, RISC-V64, and musl."
+    },
+    "zh": {
+      "tagline": "可定制的跨平台 Rust 终端系统与进程监控 TUI 工具",
+      "description": "bottom（btm）在终端提供 CPU、内存、磁盘、网络与温度监控图表，官方发行覆盖 x64、ARM64、LoongArch64、RISC-V64 与 musl。"
+    }
+  }
+}

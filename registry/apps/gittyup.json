@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "gittyup",
+  "name": "Gittyup",
+  "app_type": "gui",
+  "homepage_url": "https://murmele.github.io/Gittyup",
+  "repo_url": "https://github.com/Murmele/Gittyup",
+  "primary_language": "C++",
+  "gui_framework": "Qt6 Widgets",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "CMakeLists.txt links Qt6 Gui, Network, Widgets, Concurrent, Core5Compat, and DBus only; zero QtWebEngine/WebView dependencies.",
+    "source_ref": "https://github.com/Murmele/Gittyup"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/Murmele/Gittyup"
+    }
+  ],
+  "categories": [
+    "editors"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Fast graphical Git client written in C++ and Qt6",
+      "description": "Gittyup is a fork of GitAhead providing a native Qt6 Widgets interface for inspecting commit graphs, staging hunks, resolving merge conflicts, and managing repositories quickly without web runtimes."
+    },
+    "zh": {
+      "tagline": "基于 C++ 与 Qt6 Widgets 的轻量图形化 Git 客户端",
+      "description": "Gittyup 采用原生 Qt6 Widgets 界面提供提交图谱浏览、代码片段暂存、冲突解决与仓库管理能力，无浏览器运行时开销。"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "slug": "kitty",
+  "name": "kitty",
+  "app_type": "gui",
+  "homepage_url": "https://sw.kovidgoyal.net/kitty/",
+  "repo_url": "https://github.com/kovidgoyal/kitty",
+  "primary_language": "C / Go",
+  "gui_framework": "GLFW / OpenGL",
+  "is_open_source": true,
+  "spdx_license": "GPL-3.0-only",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Uses GLFW/OpenGL and Go kittens (go.mod only depends on go-cmp and uuid); zero WebView or QtWebEngine links.",
+    "source_ref": "https://github.com/kovidgoyal/kitty"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/kovidgoyal/kitty"
+    }
+  ],
+  "categories": [
+    "ssh-terminal"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Cross-platform GPU-based terminal emulator with SSH kitten",
+      "description": "kitty offloads rendering to the GPU via GLFW and OpenGL and ships fast Go-based kittens including ssh kitten for automatic terminfo copying and shell integration on Linux and macOS."
+    },
+    "zh": {
+      "tagline": "基于 GLFW 与 OpenGL 的跨平台 GPU 终端模拟器，内置 SSH kitten",
+      "description": "kitty 通过 GLFW/OpenGL 进行 GPU 加速渲染，并附带 Go 编写的高速 kitten 工具（含自动同步 terminfo 的 SSH 工具），支持 Linux 与 macOS。"
+    }
+  },
+  "replaces": [
+    "termius"
+  ]
+}

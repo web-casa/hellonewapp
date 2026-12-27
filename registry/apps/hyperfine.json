@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "hyperfine",
+  "name": "hyperfine",
+  "app_type": "cli",
+  "homepage_url": "https://github.com/sharkdp/hyperfine",
+  "repo_url": "https://github.com/sharkdp/hyperfine",
+  "primary_language": "Rust",
+  "gui_framework": "CLI",
+  "is_open_source": true,
+  "spdx_license": "Apache-2.0 OR MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Pure Rust CLI crate; zero GUI or WebView dependencies in Cargo.toml.",
+    "source_ref": "https://github.com/sharkdp/hyperfine"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/sharkdp/hyperfine"
+    }
+  ],
+  "categories": [
+    "cli"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Statistical command-line benchmarking tool written in Rust",
+      "description": "hyperfine runs repeated command benchmarks with warmup runs, outlier detection, parameterized inputs, and CSV/JSON/Markdown exports across Windows, macOS, and Linux."
+    },
+    "zh": {
+      "tagline": "支持预热与统计分析的 Rust 命令行基准测试工具",
+      "description": "hyperfine 自动执行预热运行、异常值检测与参数化命令对比，支持导出 CSV、JSON 与 Markdown 报告。"
+    }
+  }
+}

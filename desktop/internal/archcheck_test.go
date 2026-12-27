@@ -29,6 +29,9 @@ func TestNoServerDepsInPublicRepo(t *testing.T) {
 		{"list", "-json", "github.com/web-casa/openbin/pkg/openbinsdk/..."},
 		{"list", "-json", "github.com/web-casa/openbin/desktop/cmd/openbin"},
 		{"list", "-json", "github.com/web-casa/openbin/desktop/internal/catalogcache/..."},
+		{"list", "-json", "github.com/web-casa/openbin/desktop/internal/downloader/..."},
+		{"list", "-json", "github.com/web-casa/openbin/desktop/internal/installer/..."},
+		{"list", "-tags=mygo_nowebview,mygo_noinspector", "-json", "github.com/web-casa/openbin/desktop/internal/ui/..."},
 		{"list", "-tags=mygo_nowebview,mygo_noinspector", "-json", "github.com/web-casa/openbin/desktop/cmd/openbin-desktop"},
 	}
 	for _, args := range targets {

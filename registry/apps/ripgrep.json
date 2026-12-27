@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "ripgrep",
+  "name": "ripgrep",
+  "app_type": "cli",
+  "homepage_url": "https://github.com/BurntSushi/ripgrep",
+  "repo_url": "https://github.com/BurntSushi/ripgrep",
+  "primary_language": "Rust",
+  "gui_framework": "CLI",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Pure Rust CLI workspace; zero GUI or WebView crates in Cargo.toml.",
+    "source_ref": "https://github.com/BurntSushi/ripgrep"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/BurntSushi/ripgrep"
+    }
+  ],
+  "categories": [
+    "cli"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Line-oriented recursive regex search CLI written in Rust",
+      "description": "ripgrep (rg) recursively searches directories for regex patterns while respecting gitignore rules. It ships fast static musl, Windows x64/ARM64, macOS, and RISC-V64 binaries with zero GUI overhead."
+    },
+    "zh": {
+      "tagline": "Rust 编写的极速递归正则命令行搜索工具",
+      "description": "ripgrep（rg）默认遵循 gitignore 规则高速递归检索文本，提供 musl 静态包、Windows x64/ARM64、macOS 与 RISC-V64 二进制。"
+    }
+  }
+}

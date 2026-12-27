@@ -1,0 +1,444 @@
+{
+    "capabilities": [
+        {
+            "category_slug": "database-api",
+            "code": "api_graphql",
+            "name_en": "GraphQL / gRPC Support",
+            "name_zh": "GraphQL / gRPC 支持"
+        },
+        {
+            "category_slug": "database-api",
+            "code": "api_local_files",
+            "name_en": "Local-First Collection",
+            "name_zh": "本地文件集合管理"
+        },
+        {
+            "category_slug": "editors",
+            "code": "ed_lsp",
+            "name_en": "LSP Language Server",
+            "name_zh": "LSP 语言服务"
+        },
+        {
+            "category_slug": "editors",
+            "code": "ed_git",
+            "name_en": "Git Integration",
+            "name_zh": "内置 Git 集成"
+        },
+        {
+            "category_slug": "editors",
+            "code": "ed_collab",
+            "name_en": "Real-time Collaboration",
+            "name_zh": "实时多人协作"
+        },
+        {
+            "category_slug": "markdown",
+            "code": "md_wysiwyg",
+            "name_en": "Live WYSIWYG Editing",
+            "name_zh": "实时所见即所得编辑"
+        },
+        {
+            "category_slug": "markdown",
+            "code": "md_gfm",
+            "name_en": "GFM Tables & Tasks",
+            "name_zh": "GFM 表格与任务列表"
+        },
+        {
+            "category_slug": "markdown",
+            "code": "md_mermaid",
+            "name_en": "Mermaid Diagrams",
+            "name_zh": "Mermaid 图表渲染"
+        },
+        {
+            "category_slug": "markdown",
+            "code": "md_latex",
+            "name_en": "LaTeX Math",
+            "name_zh": "LaTeX 数学公式"
+        },
+        {
+            "category_slug": "markdown",
+            "code": "md_cjk_ime",
+            "name_en": "CJK / IME Polish",
+            "name_zh": "中文输入法与排版"
+        },
+        {
+            "category_slug": "markdown",
+            "code": "md_export_pdf",
+            "name_en": "PDF / HTML Export",
+            "name_zh": "PDF / HTML 导出"
+        },
+        {
+            "category_slug": "ssh-terminal",
+            "code": "ssh_sftp",
+            "name_en": "Built-in SFTP Browser",
+            "name_zh": "内置 SFTP 文件浏览"
+        },
+        {
+            "category_slug": "ssh-terminal",
+            "code": "ssh_jump_host",
+            "name_en": "Jump Host / ProxyJump",
+            "name_zh": "跳板机与多级代理"
+        },
+        {
+            "category_slug": "ssh-terminal",
+            "code": "ssh_port_forward",
+            "name_en": "Port Forwarding",
+            "name_zh": "端口转发隧道"
+        },
+        {
+            "category_slug": "ssh-terminal",
+            "code": "ssh_key_agent",
+            "name_en": "SSH Agent & FIDO2 Keys",
+            "name_zh": "SSH Agent 与硬件密钥"
+        },
+        {
+            "category_slug": "ssh-terminal",
+            "code": "ssh_groups",
+            "name_en": "Host Groups & Snippets",
+            "name_zh": "主机分组与命令片段"
+        },
+        {
+            "category_slug": "ssh-terminal",
+            "code": "ssh_gpu_render",
+            "name_en": "GPU Text Rendering",
+            "name_zh": "GPU 文本渲染加速"
+        }
+    ],
+    "categories": [
+        {
+            "app_scope": "gui",
+            "description_en": "Fast WYSIWYG and plain-text writing tools without Electron",
+            "description_zh": "无 Electron 的高速写作与笔记工具",
+            "name_en": "Markdown & Notes",
+            "name_zh": "Markdown 与笔记",
+            "slug": "markdown"
+        },
+        {
+            "app_scope": "gui",
+            "description_en": "Lightweight native SSH clients and GPU terminals",
+            "description_zh": "轻量原生 SSH 客户端与 GPU 终端",
+            "name_en": "SSH & Terminal",
+            "name_zh": "SSH 与终端",
+            "slug": "ssh-terminal"
+        },
+        {
+            "app_scope": "gui",
+            "description_en": "Native code editors, Git GUIs, and dev workbenches",
+            "description_zh": "原生代码编辑器、Git 客户端与开发工具",
+            "name_en": "Editors & Git",
+            "name_zh": "编辑器与 Git",
+            "slug": "editors"
+        },
+        {
+            "app_scope": "gui",
+            "description_en": "Native database browsers and API clients",
+            "description_zh": "原生数据库管理与 API 调试客户端",
+            "name_en": "Database & API",
+            "name_zh": "数据库与 API",
+            "slug": "database-api"
+        },
+        {
+            "app_scope": "gui",
+            "description_en": "OpenPGP vaults, signers, and local-first security apps",
+            "description_zh": "OpenPGP 保险库、签名与本地安全工具",
+            "name_en": "Security & Crypto",
+            "name_zh": "安全与加密",
+            "slug": "security"
+        },
+        {
+            "app_scope": "gui",
+            "description_en": "Fast native file managers, archivers, and sync tools",
+            "description_zh": "高速原生文件管理、压缩与同步工具",
+            "name_en": "Files & Archives",
+            "name_zh": "文件与归档",
+            "slug": "files-sync"
+        },
+        {
+            "app_scope": "gui",
+            "description_en": "Native screenshot, image, and media utilities",
+            "description_zh": "原生截图、图片与音视频工具",
+            "name_en": "Image & Media",
+            "name_zh": "图像与音视频",
+            "slug": "media"
+        },
+        {
+            "app_scope": "gui",
+            "description_en": "System monitors, launchers, and clipboard managers",
+            "description_zh": "系统监控、启动器与剪贴板效率工具",
+            "name_en": "System & Utilities",
+            "name_zh": "系统与效率",
+            "slug": "system"
+        },
+        {
+            "app_scope": "cli",
+            "description_en": "Fast single-binary command-line utilities",
+            "description_zh": "极致轻量的单二进制命令行工具",
+            "name_en": "CLI Tools",
+            "name_zh": "CLI 命令行专区",
+            "slug": "cli"
+        }
+    ],
+    "cpu_architectures": [
+        {
+            "aliases": [
+                "x64",
+                "amd64",
+                "x86-64"
+            ],
+            "bitness": 64,
+            "code": "x86_64",
+            "endianness": "little",
+            "is_active": true,
+            "tier": "launch"
+        },
+        {
+            "aliases": [
+                "arm64",
+                "arm64e"
+            ],
+            "bitness": 64,
+            "code": "aarch64",
+            "endianness": "little",
+            "is_active": true,
+            "tier": "launch"
+        },
+        {
+            "aliases": [
+                "i386",
+                "i686",
+                "win32"
+            ],
+            "bitness": 32,
+            "code": "x86",
+            "endianness": "little",
+            "is_active": true,
+            "tier": "secondary"
+        },
+        {
+            "aliases": [
+                "armhf",
+                "armv7l"
+            ],
+            "bitness": 32,
+            "code": "armv7",
+            "endianness": "little",
+            "is_active": true,
+            "tier": "reserved"
+        },
+        {
+            "aliases": [
+                "loong64"
+            ],
+            "bitness": 64,
+            "code": "loongarch64",
+            "endianness": "little",
+            "is_active": true,
+            "tier": "secondary"
+        },
+        {
+            "aliases": [
+                "rv64gc",
+                "riscv64gc"
+            ],
+            "bitness": 64,
+            "code": "riscv64",
+            "endianness": "little",
+            "is_active": true,
+            "tier": "secondary"
+        },
+        {
+            "aliases": [
+                "ppc64el"
+            ],
+            "bitness": 64,
+            "code": "ppc64le",
+            "endianness": "little",
+            "is_active": true,
+            "tier": "reserved"
+        },
+        {
+            "aliases": [
+                "s390"
+            ],
+            "bitness": 64,
+            "code": "s390x",
+            "endianness": "big",
+            "is_active": true,
+            "tier": "reserved"
+        }
+    ],
+    "operating_systems": [
+        {
+            "code": "windows",
+            "display_name": "Windows",
+            "family": "windows",
+            "is_active": true
+        },
+        {
+            "code": "macos",
+            "display_name": "macOS",
+            "family": "darwin",
+            "is_active": true
+        },
+        {
+            "code": "linux",
+            "display_name": "Linux",
+            "family": "unix",
+            "is_active": true
+        },
+        {
+            "code": "freebsd",
+            "display_name": "FreeBSD",
+            "family": "bsd",
+            "is_active": true
+        }
+    ],
+    "target_profiles": [
+        {
+            "abi": "gnu",
+            "arch_code": "aarch64",
+            "code": "linux-aarch64-glibc",
+            "id": "01a2b307-cd11-78e1-b2ee-7b73a8235d27",
+            "libc": "glibc",
+            "min_os_version": "glibc-2.35",
+            "os_code": "linux",
+            "package_formats": [
+                "deb",
+                "rpm",
+                "appimage",
+                "flatpak",
+                "tar_gz",
+                "binary"
+            ]
+        },
+        {
+            "abi": "musl",
+            "arch_code": "aarch64",
+            "code": "linux-aarch64-musl",
+            "id": "01a2b307-cd11-7914-aa6c-9a6a47477a9b",
+            "libc": "musl",
+            "min_os_version": null,
+            "os_code": "linux",
+            "package_formats": [
+                "tar_gz",
+                "binary"
+            ]
+        },
+        {
+            "abi": "gnu",
+            "arch_code": "loongarch64",
+            "code": "linux-loongarch64-glibc",
+            "id": "01a2b307-cd11-78ed-8524-9d15d5b57d07",
+            "libc": "glibc",
+            "min_os_version": "glibc-2.36",
+            "os_code": "linux",
+            "package_formats": [
+                "deb",
+                "rpm",
+                "tar_gz",
+                "binary"
+            ]
+        },
+        {
+            "abi": "gnu",
+            "arch_code": "riscv64",
+            "code": "linux-riscv64-glibc",
+            "id": "01a2b307-cd11-78f9-a844-c6feeff9cc08",
+            "libc": "glibc",
+            "min_os_version": "glibc-2.35",
+            "os_code": "linux",
+            "package_formats": [
+                "deb",
+                "tar_gz",
+                "binary"
+            ]
+        },
+        {
+            "abi": "gnu",
+            "arch_code": "x86_64",
+            "code": "linux-x86_64-glibc",
+            "id": "01a2b307-cd11-78d3-b624-550887ee8e0f",
+            "libc": "glibc",
+            "min_os_version": "glibc-2.35",
+            "os_code": "linux",
+            "package_formats": [
+                "deb",
+                "rpm",
+                "appimage",
+                "flatpak",
+                "tar_gz",
+                "binary"
+            ]
+        },
+        {
+            "abi": "musl",
+            "arch_code": "x86_64",
+            "code": "linux-x86_64-musl",
+            "id": "01a2b307-cd11-7907-8687-7a891f62027f",
+            "libc": "musl",
+            "min_os_version": null,
+            "os_code": "linux",
+            "package_formats": [
+                "tar_gz",
+                "binary"
+            ]
+        },
+        {
+            "abi": "macho",
+            "arch_code": "aarch64",
+            "code": "macos-aarch64-macho",
+            "id": "01a2b307-cd11-78c7-909b-5865885bde3f",
+            "libc": "libSystem",
+            "min_os_version": "13.0",
+            "os_code": "macos",
+            "package_formats": [
+                "dmg",
+                "pkg",
+                "app_tar"
+            ]
+        },
+        {
+            "abi": "macho",
+            "arch_code": "x86_64",
+            "code": "macos-x86_64-macho",
+            "id": "01a2b307-cd11-78b4-9ea5-2f56b7abcfc3",
+            "libc": "libSystem",
+            "min_os_version": "13.0",
+            "os_code": "macos",
+            "package_formats": [
+                "dmg",
+                "pkg",
+                "app_tar"
+            ]
+        },
+        {
+            "abi": "msvc",
+            "arch_code": "aarch64",
+            "code": "windows-aarch64-msvc",
+            "id": "01a2b307-cd11-7890-8a62-992d6853549d",
+            "libc": "ucrt",
+            "min_os_version": "11.0",
+            "os_code": "windows",
+            "package_formats": [
+                "msi",
+                "msix",
+                "exe",
+                "portable_zip"
+            ]
+        },
+        {
+            "abi": "msvc",
+            "arch_code": "x86_64",
+            "code": "windows-x86_64-msvc",
+            "id": "01a2b307-cd11-7667-a32d-34029062691d",
+            "libc": "ucrt",
+            "min_os_version": "10.0",
+            "os_code": "windows",
+            "package_formats": [
+                "msi",
+                "msix",
+                "exe",
+                "portable_zip"
+            ]
+        }
+    ]
+}

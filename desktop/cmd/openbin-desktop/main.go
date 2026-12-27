@@ -1,3 +1,5 @@
+// Command openbin-desktop is the OpenBin.Store client. Its interface is MyGo
+// Native, drawn on the GPU: builds use mygo_nowebview, so no WebView is linked.
 package main
 
 import (
@@ -6,41 +8,33 @@ import (
 	"fmt"
 	_ "image/png"
 	"log"
+	"net"
+	"net/url"
 	"os"
+	"path/filepath"
 	"runtime"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/egoist/mygo"
-	s "github.com/egoist/mygo/style"
-	"github.com/egoist/mygo/ui"
-	_ "github.com/egoist/mygo/ui/netimage" // verify netimage compiles & links cleanly under mygo_nowebview
-	_ "golang.org/x/image/webp"           // enable pure-Go WebP decoding for desktop media variants (ADR 0002)
+	mygoui "github.com/egoist/mygo/ui"
+	_ "golang.org/x/image/webp" // desktop media variants are WebP or PNG (ADR 0002)
+
+	"github.com/web-casa/openbin/desktop/internal/catalogcache"
+	"github.com/web-casa/openbin/desktop/internal/downloader"
+	"github.com/web-casa/openbin/desktop/internal/installer"
+	"github.com/web-casa/openbin/desktop/internal/ui"
 )
 
-const version = "0.1.0-phase0"
-
-type fixtureApp struct {
-	ID        int
-	Slug      string
-	NameEN    string
-	NameZH    string
-	TaglineEN string
-	TaglineZH string
-	Category  string
-	Stack     string
-	ArchLabel string
-	SizeLabel string
-	Security  string
-	IsFixture bool
-}
+const version = "0.4.0-phase4"
 
 type smokeReport struct {
 	Version          string  `json:"version"`
 	OS               string  `json:"os"`
 	Arch             string  `json:"arch"`
 	WebViewAvailable bool    `json:"webview_available"`
+	CatalogSource    string  `json:"catalog_source"`
 	ItemCount        int     `json:"item_count"`
 	FirstFrameMS     float64 `json:"first_frame_ms"`
 	VmRSSKiB         int64   `json:"vm_rss_kib"`
@@ -53,47 +47,81 @@ func readVmRSSKiB() int64 {
 	if err != nil {
 		return 0
 	}
-	for _, line := range strings.Split(string(b), "\n") {
-		if strings.HasPrefix(line, "VmRSS:") {
-			fields := strings.Fields(line)
-			if len(fields) >= 2 {
-				v, err := strconv.ParseInt(fields[1], 10, 64)
-				if err == nil {
-					return v
-				}
-			}
+	for line := range strings.Lines(string(b)) {
+		if f := strings.Fields(line); len(f) >= 2 && f[0] == "VmRSS:" {
+			v, _ := strconv.ParseInt(f[1], 10, 64)
+			return v
 		}
 	}
 	return 0
 }
 
-func buildFixtures(count int) []fixtureApp {
-	seeds := []fixtureApp{
-		{Slug: "velotype", NameEN: "Velotype", NameZH: "Velotype", TaglineEN: "WYSIWYG Markdown editor without Electron", TaglineZH: "无 Electron 的原生所见即所得 Markdown 编辑器", Category: "Markdown", Stack: "Rust / GPUI", ArchLabel: "Win/Mac/Linux · x64+ARM64", SizeLabel: "11.4 MB", Security: "0/72 Clean", IsFixture: true},
-		{Slug: "termius-alt-ssh", NameEN: "PulseSSH", NameZH: "PulseSSH", TaglineEN: "Lightweight native SSH & SFTP client", TaglineZH: "轻量原生 SSH 与 SFTP 客户端", Category: "SSH", Stack: "Go / MyGo Native", ArchLabel: "Win/Mac/Linux · x64+ARM64", SizeLabel: "9.8 MB", Security: "0/72 Clean", IsFixture: true},
-		{Slug: "mygo-gpg", NameEN: "mygo-gpg", NameZH: "mygo-gpg", TaglineEN: "Post-quantum OpenPGP vault & signer", TaglineZH: "后量子 OpenPGP 保险库与签名工具", Category: "Security", Stack: "Go / MyGo Native", ArchLabel: "Win/Mac/Linux · x64+ARM64", SizeLabel: "12.1 MB", Security: "2/72 Heuristic Reviewed", IsFixture: true},
-		{Slug: "zed-native", NameEN: "Zed", NameZH: "Zed", TaglineEN: "GPU-accelerated native code editor", TaglineZH: "GPU 加速原生代码编辑器", Category: "Editor", Stack: "Rust / GPUI", ArchLabel: "Mac/Linux · x64+ARM64", SizeLabel: "44.0 MB", Security: "0/72 Clean", IsFixture: true},
-		{Slug: "ghostty-term", NameEN: "Ghostty", NameZH: "Ghostty", TaglineEN: "Fast native terminal emulator", TaglineZH: "高速原生终端模拟器", Category: "Terminal", Stack: "Zig / SwiftUI / GTK4", ArchLabel: "Mac/Linux · x64+ARM64", SizeLabel: "18.2 MB", Security: "0/72 Clean", IsFixture: true},
-		{Slug: "ripgrep-cli", NameEN: "ripgrep (CLI)", NameZH: "ripgrep (CLI)", TaglineEN: "Line-oriented regex search tool", TaglineZH: "极速正则文本搜索工具", Category: "CLI", Stack: "Rust / CLI", ArchLabel: "Win/Mac/Linux/LoongArch", SizeLabel: "3.2 MB", Security: "0/72 Clean", IsFixture: true},
+func envOr(k, fallback string) string {
+	if v := os.Getenv(k); v != "" {
+		return v
 	}
-	out := make([]fixtureApp, 0, count)
-	for i := range count {
-		base := seeds[i%len(seeds)]
-		base.ID = i + 1
-		if i >= len(seeds) {
-			base.Slug = fmt.Sprintf("%s-fixture-%03d", base.Slug, i+1)
-			base.NameEN = fmt.Sprintf("%s [Fixture #%03d]", base.NameEN, i+1)
-			base.NameZH = fmt.Sprintf("%s [测试样本 #%03d]", base.NameZH, i+1)
+	return fallback
+}
+
+func isLoopbackAPI(raw string) bool {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return false
+	}
+	h := u.Hostname()
+	if strings.EqualFold(h, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(h)
+	return ip != nil && ip.IsLoopback()
+}
+
+// paths are where the snapshot, downloads, extracted apps and preferences live.
+// A smoke test keeps out of the user's own files.
+func paths(smoke bool) (cache, dlDB, recDB, dlDir, appsDir, prefs string, cleanup func(), err error) {
+	if smoke {
+		dir, err := os.MkdirTemp("", "openbin-smoke-")
+		if err != nil {
+			return "", "", "", "", "", "", nil, err
 		}
-		out = append(out, base)
+		return filepath.Join(dir, "catalog.bbolt"),
+			filepath.Join(dir, "downloads.bbolt"),
+			filepath.Join(dir, "receipts.bbolt"),
+			filepath.Join(dir, "downloads"),
+			filepath.Join(dir, "apps"),
+			"",
+			func() { _ = os.RemoveAll(dir) },
+			nil
 	}
-	return out
+	cacheDir, err := os.UserCacheDir()
+	if err != nil {
+		return "", "", "", "", "", "", nil, err
+	}
+	configDir, err := os.UserConfigDir()
+	if err != nil {
+		return "", "", "", "", "", "", nil, err
+	}
+	homeDir, _ := os.UserHomeDir()
+	downloads := filepath.Join(cacheDir, "openbin", "downloads")
+	if homeDir != "" {
+		downloads = filepath.Join(homeDir, "Downloads", "OpenBin")
+	}
+	return filepath.Join(cacheDir, "openbin", "catalog.bbolt"),
+		filepath.Join(cacheDir, "openbin", "downloads.bbolt"),
+		filepath.Join(cacheDir, "openbin", "receipts.bbolt"),
+		downloads,
+		filepath.Join(configDir, "openbin", "apps"),
+		filepath.Join(configDir, "openbin", "desktop.json"),
+		func() {},
+		nil
 }
 
 func main() {
 	start := time.Now()
-	smoke := flag.Bool("smoke-test", false, "render initial frame, emit JSON metrics, and quit cleanly")
+	smoke := flag.Bool("smoke-test", false, "render the first frames, emit JSON metrics, and quit cleanly")
 	showVersion := flag.Bool("version", false, "print version and exit")
+	api := flag.String("api", envOr("OPENBIN_API_PUBLIC_URL", "http://127.0.0.1:18080"), "OpenBin.Store API base URL")
+	snapPub := flag.String("snapshot-pubkey", envOr("OPENBIN_SNAPSHOT_PUBLIC_KEY", ""), "optional pinned Ed25519 snapshot public key (base64 or hex)")
 	flag.Parse()
 
 	if *showVersion {
@@ -101,131 +129,97 @@ func main() {
 		return
 	}
 
-	fixtures := buildFixtures(320)
+	cachePath, dlDBPath, recDBPath, dlDir, appsDir, prefsPath, cleanup, err := paths(*smoke)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer cleanup()
+	cache, err := catalogcache.Open(cachePath)
+	if err != nil {
+		// Another instance may hold it. Browsing works without a snapshot.
+		log.Printf("catalog snapshot unavailable: %v", err)
+	}
+	defer cache.Close()
 
-	rootStyle := s.Of(s.Width(s.Fill), s.Height(s.Fill), s.Padding(16), s.Gap(12))
-	headerStyle := s.Of(s.Width(s.Fill), s.Align(s.Center), s.Justify(s.SpaceBetween), s.Gap(12))
-	titleStyle := s.Of(s.FontSize(20), s.FontWeight(s.Bold))
-	badgeStyle := s.Of(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
-	cardStyle := s.Of(s.Width(s.Fill), s.Padding(12), s.Gap(4), s.Radius(10))
-	cardTitleStyle := s.Of(s.FontSize(15), s.FontWeight(s.Semibold))
-	mutedStyle := s.Of(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
-	listWrapStyle := s.Of(s.Width(s.Fill), s.Grow(1))
+	dlMgr, err := downloader.NewManager(downloader.Options{
+		DBPath:            dlDBPath,
+		AllowLoopbackHTTP: isLoopbackAPI(*api),
+	})
+	if err != nil {
+		log.Printf("downloader history unavailable: %v", err)
+	} else {
+		defer dlMgr.Close()
+	}
 
-	view := func() {
-		query := ui.NewSignal("")
-		locale := ui.NewSignal("en")
-		dark := ui.NewSignal(false)
-		selected := ui.NewSignal(0)
+	instStore, err := installer.OpenStore(recDBPath)
+	if err != nil {
+		log.Printf("install receipts store unavailable: %v", err)
+	} else {
+		defer instStore.Close()
+	}
 
-		filtered := func() []fixtureApp {
-			q := strings.TrimSpace(strings.ToLower(query.Get()))
-			if q == "" {
-				return fixtures
-			}
-			var next []fixtureApp
-			for _, a := range fixtures {
-				hay := strings.ToLower(a.NameEN + " " + a.NameZH + " " + a.TaglineEN + " " + a.TaglineZH + " " + a.Category + " " + a.Stack + " " + a.ArchLabel)
-				if strings.Contains(hay, q) {
-					next = append(next, a)
+	backend, err := ui.NewBackend(*api, cache)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if pub, err := ui.ParseSnapshotPublicKey(*snapPub); err != nil {
+		log.Fatal(err)
+	} else if len(pub) > 0 {
+		backend.SetTrustedSnapshotKey(pub)
+	}
+	model := ui.NewModel(ui.Options{
+		Backend: backend, PrefsPath: prefsPath,
+		Downloader: dlMgr, Installer: instStore, DownloadsDir: dlDir, AppsDir: appsDir,
+		GOOS: runtime.GOOS, GOARCH: runtime.GOARCH, Version: version,
+		OnAppearance: func(a int) {
+			mygo.Theme.SetSource([...]mygo.ThemeSource{mygo.ThemeSystem, mygo.ThemeLight, mygo.ThemeDark}[a])
+		},
+	})
+
+	view := model.Root
+	if *smoke {
+		var seen bool // AfterFrame runs after every frame
+		view = func() {
+			model.Root()
+			mygoui.AfterFrame(func() {
+				if seen {
+					return
 				}
-			}
-			return next
-		}
-
-		ui.Column().Style(rootStyle).Children(func() {
-			ui.Row().Style(headerStyle).Children(func() {
-				ui.Column().Style(s.Gap(2)).Children(func() {
-					ui.Text("OpenBin.Store — Phase 0 Native PoC (FIXTURE DATA)").Style(titleStyle)
-					ui.Textf("WebViewAvailable=%v · %s/%s · Zero WebView build", mygo.WebViewAvailable(), runtime.GOOS, runtime.GOARCH).Style(badgeStyle)
-				})
-				ui.Row().Style(s.Gap(8)).Children(func() {
-					ui.Button("EN / 中文").OnClick(func() {
-						if locale.Get() == "en" {
-							locale.Set("zh")
-						} else {
-							locale.Set("en")
-						}
-					})
-					ui.Button("Light / Dark").OnClick(func() {
-						next := !dark.Get()
-						dark.Set(next)
-						if next {
-							mygo.Theme.SetSource(mygo.ThemeDark)
-						} else {
-							mygo.Theme.SetSource(mygo.ThemeLight)
-						}
-					})
-				})
-			})
-
-			ui.SearchField(query).
-				Label("Search native apps").
-				Placeholder("Search Typora / Velotype / SSH / ARM64 (fixture)...")
-
-			ui.Row().Style(s.Of(s.Width(s.Fill), s.Align(s.Center), s.Justify(s.SpaceBetween))).Children(func() {
-				ui.Textf("%d items loaded (virtualized list, mock fixtures)", len(fixtures)).Style(mutedStyle)
-				ui.Textf("Locale: %s", locale.Get()).Style(mutedStyle)
-			})
-
-			ui.Column().Style(listWrapStyle).Children(func() {
-				ui.List(filtered, func(a fixtureApp) int { return a.ID }, func(a fixtureApp, r ui.ListRow) {
-					ui.Row().Style(cardStyle).Children(func() {
-						ui.Column().Style(s.Of(s.Grow(1), s.Gap(2))).Children(func() {
-							ui.Text(func() string {
-								if locale.Get() == "zh" {
-									return a.NameZH
-								}
-								return a.NameEN
-							}()).Style(cardTitleStyle)
-							ui.Text(func() string {
-								if locale.Get() == "zh" {
-									return a.TaglineZH
-								}
-								return a.TaglineEN
-							}()).Style(mutedStyle)
-						})
-						ui.Column().Style(s.Of(s.Align(s.End), s.Gap(2))).Children(func() {
-							ui.Text(a.Stack).Style(badgeStyle)
-							ui.Text(a.ArchLabel + " · " + a.SizeLabel + " · " + a.Security).Style(badgeStyle)
-						})
-					})
-				}).Select(selected).RowLabel(func(a fixtureApp) string { return a.NameEN })
-			})
-		})
-
-		if *smoke {
-			ui.AfterFrame(func() {
-				elapsed := float64(time.Since(start).Microseconds()) / 1000.0
-				rss := readVmRSSKiB()
-				rep := smokeReport{
-					Version:          version,
-					OS:               runtime.GOOS,
-					Arch:             runtime.GOARCH,
-					WebViewAvailable: mygo.WebViewAvailable(),
-					ItemCount:        len(fixtures),
-					FirstFrameMS:     elapsed,
-					VmRSSKiB:         rss,
-					VmRSSMiB:         float64(rss) / 1024.0,
-					Status:           "ok",
-				}
-				enc, _ := json.MarshalIndent(rep, "", "  ")
-				fmt.Println(string(enc))
-				mygo.App.Quit()
+				seen = true
+				firstFrame := float64(time.Since(start).Microseconds()) / 1000
+				go func() {
+					var source string
+					var items int
+					select {
+					case <-model.Loaded():
+						source, items = model.LoadedInfo()
+					case <-time.After(15 * time.Second):
+						source, items = "timeout", 0
+					}
+					report(firstFrame, source, items)
+				}()
 			})
 		}
 	}
 
 	mygo.App.WhenReady(func() {
 		mygo.NewWindow(mygo.WindowOptions{
-			Title:   "OpenBin.Store (Phase 0 PoC)",
-			Width:   1040,
-			Height:  720,
-			Content: ui.View(view),
+			Title: "OpenBin", Width: 1240, Height: 820, MinWidth: 980, MinHeight: 640,
+			Content: mygoui.View(view),
 		})
 	})
-
 	if err := mygo.App.Run(); err != nil {
 		log.Fatal(err)
 	}
+}
+
+func report(firstFrame float64, source string, items int) {
+	rss := readVmRSSKiB()
+	enc, _ := json.MarshalIndent(smokeReport{
+		Version: version, OS: runtime.GOOS, Arch: runtime.GOARCH, WebViewAvailable: mygo.WebViewAvailable(),
+		CatalogSource: source, ItemCount: items, FirstFrameMS: firstFrame,
+		VmRSSKiB: rss, VmRSSMiB: float64(rss) / 1024, Status: "ok",
+	}, "", "  ")
+	fmt.Println(string(enc))
+	mygo.RunOnMain(func() { mygo.App.Quit() })
 }

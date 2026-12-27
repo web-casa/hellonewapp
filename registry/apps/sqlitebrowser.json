@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "sqlitebrowser",
+  "name": "DB Browser for SQLite",
+  "app_type": "gui",
+  "homepage_url": "https://sqlitebrowser.org",
+  "repo_url": "https://github.com/sqlitebrowser/sqlitebrowser",
+  "primary_language": "C++",
+  "gui_framework": "Qt6 Widgets",
+  "is_open_source": true,
+  "spdx_license": "GPL-3.0-or-later",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "CMakeLists.txt uses Qt5/Qt6 Widgets and Core5Compat only; zero QtWebEngine or WebView dependencies.",
+    "source_ref": "https://github.com/sqlitebrowser/sqlitebrowser"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/sqlitebrowser/sqlitebrowser"
+    }
+  ],
+  "categories": [
+    "database-api"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Visual native Qt tool to inspect, design, and edit SQLite databases",
+      "description": "DB Browser for SQLite provides a fast native Qt Widgets spreadsheet-style database inspector, SQL editor, schema builder, and CSV/JSON import-export with Windows ARM64, x64, macOS, and Linux packages."
+    },
+    "zh": {
+      "tagline": "基于原生 Qt 的轻量 SQLite 数据库可视化管理与查询工具",
+      "description": "DB Browser for SQLite 采用 Qt Widgets 原生界面，支持表结构设计、数据浏览、SQL 调试与导入导出，提供 Windows ARM64/x64、macOS 与 Linux 安装包。"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "zoxide",
+  "name": "zoxide",
+  "app_type": "cli",
+  "homepage_url": "https://crates.io/crates/zoxide",
+  "repo_url": "https://github.com/ajeetdsouza/zoxide",
+  "primary_language": "Rust",
+  "gui_framework": "CLI",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Pure Rust CLI crate; zero GUI or WebView dependencies in Cargo.toml.",
+    "source_ref": "https://github.com/ajeetdsouza/zoxide"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/ajeetdsouza/zoxide"
+    }
+  ],
+  "categories": [
+    "cli"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Smarter cd command that learns your most-used directories",
+      "description": "zoxide remembers frequently visited directories using a frecency algorithm so you can jump anywhere in the filesystem with a few keystrokes. Ships static musl and RISC-V64 builds."
+    },
+    "zh": {
+      "tagline": "自动学习常用目录的极速智能 cd 命令行工具",
+      "description": "zoxide 使用频率与近时算法记录常用目录，支持少数按键快速跳转，并提供静态 musl 与 RISC-V64 构建。"
+    }
+  }
+}

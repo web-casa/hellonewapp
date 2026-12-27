@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "keepassxc",
+  "name": "KeePassXC",
+  "app_type": "gui",
+  "homepage_url": "https://keepassxc.org/",
+  "repo_url": "https://github.com/keepassxreboot/keepassxc",
+  "primary_language": "C++",
+  "gui_framework": "Qt6 Widgets",
+  "is_open_source": true,
+  "spdx_license": "GPL-3.0-only",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "CMakeLists.txt and src/CMakeLists.txt link Qt6 Widgets without QtWebEngine or any embedded WebView.",
+    "source_ref": "https://github.com/keepassxreboot/keepassxc"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/keepassxreboot/keepassxc"
+    }
+  ],
+  "categories": [
+    "security"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Cross-platform offline password manager written in C++ and Qt6",
+      "description": "KeePassXC stores passwords locally in AES-256/ChaCha20 encrypted KeePass databases using a native Qt6 desktop UI. It supports hardware YubiKey challenge-response, TOTP, SSH Agent integration, and native cross-platform packages."
+    },
+    "zh": {
+      "tagline": "基于 C++ 与 Qt6 的跨平台本地加密密码管理器",
+      "description": "KeePassXC 使用原生 Qt6 界面本地管理 AES-256/ChaCha20 加密密码库，支持 YubiKey 硬件密钥、TOTP 与 SSH Agent 集成。"
+    }
+  }
+}

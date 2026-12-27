@@ -1,0 +1,517 @@
+{
+    "available_locales": [
+        "en",
+        "zh"
+    ],
+    "benchmarks": [
+        {
+            "cold_start_median_ms": 185,
+            "cold_start_p95_ms": 207.2,
+            "environment_kind": "native_hw",
+            "hardware_profile": "Apple M4 Max / Debian 13 (fixture)",
+            "idle_cpu_pct": 0.2,
+            "idle_memory_bytes": 44040192,
+            "is_rank_eligible": true,
+            "measured_at": "2026-12-26T23:46:02.943706+08:00",
+            "memory_metric_kind": "linux_pss",
+            "sample_count": 5,
+            "target_code": "windows-x86_64-msvc"
+        }
+    ],
+    "canonical_slug": "velotype",
+    "capabilities": [
+        {
+            "capability_code": "md_wysiwyg",
+            "evidence_url": "https://github.com/example/velotype",
+            "name": "Live WYSIWYG Editing",
+            "note": "Verified on fixture release",
+            "support_level": "present"
+        },
+        {
+            "capability_code": "md_gfm",
+            "evidence_url": "https://github.com/example/velotype",
+            "name": "GFM Tables & Tasks",
+            "note": "Verified on fixture release",
+            "support_level": "present"
+        },
+        {
+            "capability_code": "md_mermaid",
+            "evidence_url": "https://github.com/example/velotype",
+            "name": "Mermaid Diagrams",
+            "note": "Verified on fixture release",
+            "support_level": "partial"
+        },
+        {
+            "capability_code": "md_latex",
+            "evidence_url": "https://github.com/example/velotype",
+            "name": "LaTeX Math",
+            "note": "Verified on fixture release",
+            "support_level": "present"
+        },
+        {
+            "capability_code": "md_cjk_ime",
+            "evidence_url": "https://github.com/example/velotype",
+            "name": "CJK / IME Polish",
+            "note": "Verified on fixture release",
+            "support_level": "present"
+        },
+        {
+            "capability_code": "md_export_pdf",
+            "evidence_url": "https://github.com/example/velotype",
+            "name": "PDF / HTML Export",
+            "note": "Verified on fixture release",
+            "support_level": "absent"
+        }
+    ],
+    "description_md": "Velotype replaces bulky Electron writing apps with a crisp, GPU-rendered block Markdown editor. Built as a single portable executable for Windows, macOS, and Linux, it launches in under a second and keeps memory usage dramatically lower while maintaining full GFM and raw-source switching.",
+    "editorial_review_md": "Verified zero embedded WebView across source tree and clean VM runtime trace. Strong Typora replacement for users prioritizing instant launch and low RAM on ARM64 laptops.",
+    "evidence_claims": [
+        {
+            "claim_type": "no_webview_binary",
+            "source_ref": "https://github.com/example/velotype",
+            "status": "verified",
+            "summary": "No WebView2/WebKitGTK/WKWebView/CEF symbols linked (GPUI).",
+            "verified_at": "2026-12-26T23:46:02.943157+08:00",
+            "verified_by": "openbin-fixture-audit"
+        }
+    ],
+    "homepage_url": "https://github.com/example/velotype",
+    "license_url": null,
+    "media": [
+        {
+            "alt": "Velotype app icon",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                    "width": 128
+                }
+            ],
+            "id": "01a2b307-ce40-7312-bdc1-b23c9c6e001d",
+            "license_note": "Fixture generated dev icon",
+            "media_kind": "icon",
+            "source_kind": "official",
+            "theme": "any",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                    "width": 128
+                }
+            ]
+        },
+        {
+            "alt": "Velotype light screenshot",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/velotype/light.png",
+                    "width": 960
+                }
+            ],
+            "id": "01a2b307-ce40-7d7c-b0f2-436cebc09595",
+            "license_note": "Fixture generated screenshot",
+            "media_kind": "screenshot",
+            "source_kind": "pve_lab",
+            "theme": "light",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/velotype/light.png",
+                    "width": 960
+                }
+            ]
+        },
+        {
+            "alt": "Velotype dark screenshot",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/velotype/dark.png",
+                    "width": 960
+                }
+            ],
+            "id": "01a2b307-ce41-7349-ae20-ee9a0de034c6",
+            "license_note": "Fixture generated screenshot",
+            "media_kind": "screenshot",
+            "source_kind": "pve_lab",
+            "theme": "dark",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/velotype/dark.png",
+                    "width": 960
+                }
+            ]
+        }
+    ],
+    "price_note": null,
+    "redistribution_policy": "allowed",
+    "releases": [
+        {
+            "assets": [
+                {
+                    "digest_source": "upstream_api",
+                    "filename": "Velotype-0.9.4-arm64.dmg",
+                    "id": "01a2b307-ce3c-7eb6-821d-1375c45d3ebf",
+                    "lifecycle_status": "active",
+                    "official_download_url": "https://github.com/example/velotype/releases/download/v0.9.4/Velotype-0.9.4-arm64.dmg",
+                    "package_format": "dmg",
+                    "release_id": "01a2b307-ce39-7768-8e70-08ff041760c9",
+                    "revision": 1,
+                    "security_note": "0/72 detections; SLSA provenance verified.",
+                    "security_status": "verified_clean",
+                    "sha256": "1d7d23d06b88bc8678fd42e13a76e0fc63c1b96d570cf7811cbead2f5e9f437f",
+                    "signature_status": "slsa_attested",
+                    "size_bytes": 12900000,
+                    "targets": [
+                        {
+                            "abi": "macho",
+                            "arch_code": "aarch64",
+                            "confidence": 95,
+                            "detection_method": "binary_header",
+                            "libc": "libSystem",
+                            "os_code": "macos",
+                            "support_mode": "native",
+                            "target_code": "macos-aarch64-macho"
+                        }
+                    ]
+                },
+                {
+                    "digest_source": "upstream_api",
+                    "filename": "Velotype-0.9.4-arm64.msi",
+                    "id": "01a2b307-ce3c-74e1-a327-d27b1593aafd",
+                    "lifecycle_status": "active",
+                    "official_download_url": "https://github.com/example/velotype/releases/download/v0.9.4/Velotype-0.9.4-arm64.msi",
+                    "package_format": "msi",
+                    "release_id": "01a2b307-ce39-7768-8e70-08ff041760c9",
+                    "revision": 1,
+                    "security_note": "0/72 detections; SLSA provenance verified.",
+                    "security_status": "verified_clean",
+                    "sha256": "5986cee59a936a69b262fb031ac0565f5ec4bedf70f247bfc2e899349773ab4f",
+                    "signature_status": "slsa_attested",
+                    "size_bytes": 11400000,
+                    "targets": [
+                        {
+                            "abi": "msvc",
+                            "arch_code": "aarch64",
+                            "confidence": 95,
+                            "detection_method": "binary_header",
+                            "libc": "ucrt",
+                            "os_code": "windows",
+                            "support_mode": "native",
+                            "target_code": "windows-aarch64-msvc"
+                        }
+                    ]
+                },
+                {
+                    "digest_source": "upstream_api",
+                    "filename": "Velotype-0.9.4-x64-portable.zip",
+                    "id": "01a2b307-ce3b-79ca-a9e3-ebd46ef4ff2d",
+                    "lifecycle_status": "active",
+                    "official_download_url": "https://github.com/example/velotype/releases/download/v0.9.4/Velotype-0.9.4-x64-portable.zip",
+                    "package_format": "portable_zip",
+                    "release_id": "01a2b307-ce39-7768-8e70-08ff041760c9",
+                    "revision": 1,
+                    "security_note": "0/72 detections; SLSA provenance verified.",
+                    "security_status": "verified_clean",
+                    "sha256": "6786b9d5c5cc3e4d4bfe02e430321cd21c8b4e2bfda2368d2edc6e732cbd7d96",
+                    "signature_status": "slsa_attested",
+                    "size_bytes": 10400000,
+                    "targets": [
+                        {
+                            "abi": "msvc",
+                            "arch_code": "x86_64",
+                            "confidence": 95,
+                            "detection_method": "binary_header",
+                            "libc": "ucrt",
+                            "os_code": "windows",
+                            "support_mode": "native",
+                            "target_code": "windows-x86_64-msvc"
+                        }
+                    ]
+                },
+                {
+                    "digest_source": "upstream_api",
+                    "filename": "Velotype-0.9.4-x64.msi",
+                    "id": "01a2b307-ce3a-71f7-a54f-b30b54198727",
+                    "lifecycle_status": "active",
+                    "official_download_url": "https://github.com/example/velotype/releases/download/v0.9.4/Velotype-0.9.4-x64.msi",
+                    "package_format": "msi",
+                    "release_id": "01a2b307-ce39-7768-8e70-08ff041760c9",
+                    "revision": 1,
+                    "security_note": "0/72 detections; SLSA provenance verified.",
+                    "security_scans": [
+                        {
+                            "engines_total": 72,
+                            "harmless_count": 72,
+                            "id": "01a2b307-ce3e-7c05-a208-588c8384dec1",
+                            "malicious_count": 0,
+                            "provider": "virustotal",
+                            "report_url": null,
+                            "scan_mode": "hash_lookup",
+                            "scanned_at": "2026-12-26T23:46:02.942732+08:00",
+                            "suspicious_count": 0,
+                            "verdict": "clean"
+                        }
+                    ],
+                    "security_status": "verified_clean",
+                    "sha256": "a78cf879b779d51f49ab81ea7e7c35c631b0dee86a5ea8cb6ba66ac9a5d216a6",
+                    "signature_status": "slsa_attested",
+                    "size_bytes": 11800000,
+                    "targets": [
+                        {
+                            "abi": "msvc",
+                            "arch_code": "x86_64",
+                            "confidence": 95,
+                            "detection_method": "binary_header",
+                            "libc": "ucrt",
+                            "os_code": "windows",
+                            "support_mode": "native",
+                            "target_code": "windows-x86_64-msvc"
+                        }
+                    ]
+                },
+                {
+                    "digest_source": "upstream_api",
+                    "filename": "Velotype-0.9.4-x86_64.AppImage",
+                    "id": "01a2b307-ce3d-7706-9d84-cbd566fe9835",
+                    "lifecycle_status": "active",
+                    "official_download_url": "https://github.com/example/velotype/releases/download/v0.9.4/Velotype-0.9.4-x86_64.AppImage",
+                    "package_format": "appimage",
+                    "release_id": "01a2b307-ce39-7768-8e70-08ff041760c9",
+                    "revision": 1,
+                    "security_note": "0/72 detections; SLSA provenance verified.",
+                    "security_status": "verified_clean",
+                    "sha256": "24aab11b17ea9f1e7486331248b2c20b231b997bdf4e7f50b6e9e71ef02de47e",
+                    "signature_status": "slsa_attested",
+                    "size_bytes": 13200000,
+                    "targets": [
+                        {
+                            "abi": "gnu",
+                            "arch_code": "x86_64",
+                            "confidence": 95,
+                            "detection_method": "binary_header",
+                            "libc": "glibc",
+                            "os_code": "linux",
+                            "support_mode": "native",
+                            "target_code": "linux-x86_64-glibc"
+                        }
+                    ]
+                },
+                {
+                    "digest_source": "upstream_api",
+                    "filename": "velotype_0.9.4_arm64.deb",
+                    "id": "01a2b307-ce3e-7004-a570-4b0c5d546b48",
+                    "lifecycle_status": "active",
+                    "official_download_url": "https://github.com/example/velotype/releases/download/v0.9.4/velotype_0.9.4_arm64.deb",
+                    "package_format": "deb",
+                    "release_id": "01a2b307-ce39-7768-8e70-08ff041760c9",
+                    "revision": 1,
+                    "security_note": "0/72 detections; SLSA provenance verified.",
+                    "security_status": "verified_clean",
+                    "sha256": "295dfb64908fb1d092ffe8c6e36a8ec9fd43627f05b9b935247e24519e097a09",
+                    "signature_status": "slsa_attested",
+                    "size_bytes": 10900000,
+                    "targets": [
+                        {
+                            "abi": "gnu",
+                            "arch_code": "aarch64",
+                            "confidence": 95,
+                            "detection_method": "binary_header",
+                            "libc": "glibc",
+                            "os_code": "linux",
+                            "support_mode": "native",
+                            "target_code": "linux-aarch64-glibc"
+                        }
+                    ]
+                }
+            ],
+            "channel": "stable",
+            "id": "01a2b307-ce39-7768-8e70-08ff041760c9",
+            "lifecycle_status": "active",
+            "raw_version": "0.9.4",
+            "release_notes_md": "Fixture release notes for Velotype 0.9.4",
+            "released_at": "2026-12-24T23:46:02.933402+08:00",
+            "version_scheme": "semver"
+        }
+    ],
+    "repo_url": "https://github.com/example/velotype",
+    "resolved_from_alias": null,
+    "security_scans": [
+        {
+            "engines_total": 72,
+            "harmless_count": 72,
+            "id": "01a2b307-ce3e-7c05-a208-588c8384dec1",
+            "malicious_count": 0,
+            "provider": "virustotal",
+            "report_url": null,
+            "scan_mode": "hash_lookup",
+            "scanned_at": "2026-12-26T23:46:02.942732+08:00",
+            "suspicious_count": 0,
+            "verdict": "clean"
+        }
+    ],
+    "summary": {
+        "accent_color": "#2563EB",
+        "app_type": "gui",
+        "categories": [
+            "markdown"
+        ],
+        "cold_start_median_ms": 185,
+        "gui_framework": "GPUI",
+        "hero_screenshot": {
+            "alt": "Velotype light screenshot",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/velotype/light.png",
+                    "width": 960
+                }
+            ],
+            "id": "01a2b307-ce40-7d7c-b0f2-436cebc09595",
+            "license_note": "Fixture generated screenshot",
+            "media_kind": "screenshot",
+            "source_kind": "pve_lab",
+            "theme": "light",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/velotype/light.png",
+                    "width": 960
+                }
+            ]
+        },
+        "icon": {
+            "alt": "Velotype app icon",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                    "width": 128
+                }
+            ],
+            "id": "01a2b307-ce40-7312-bdc1-b23c9c6e001d",
+            "license_note": "Fixture generated dev icon",
+            "media_kind": "icon",
+            "source_kind": "official",
+            "theme": "any",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/velotype.png",
+                    "width": 128
+                }
+            ]
+        },
+        "id": "01a2b307-ce36-73ba-af97-24469120756c",
+        "idle_memory_bytes": 44040192,
+        "index_eligible": true,
+        "is_featured": true,
+        "is_fixture": true,
+        "is_open_source": true,
+        "latest_version": "0.9.4",
+        "locale": "en",
+        "min_installer_bytes": 10400000,
+        "name": "Velotype",
+        "price_model": "free",
+        "primary_language": "Rust",
+        "publisher_name": "Velotype Contributors",
+        "replaces_slugs": [
+            "typora"
+        ],
+        "security_summary": {
+            "engines_total": 72,
+            "malicious_count": 0,
+            "note": "0/72 detections; SLSA provenance verified.",
+            "signature_status": "slsa_attested",
+            "status": "verified_clean",
+            "suspicious_count": 0
+        },
+        "slug": "velotype",
+        "spdx_license": "MIT",
+        "supported_targets": [
+            {
+                "arch_code": "aarch64",
+                "os_code": "linux",
+                "support_mode": "native",
+                "target_code": "linux-aarch64-glibc"
+            },
+            {
+                "arch_code": "x86_64",
+                "os_code": "linux",
+                "support_mode": "native",
+                "target_code": "linux-x86_64-glibc"
+            },
+            {
+                "arch_code": "aarch64",
+                "os_code": "macos",
+                "support_mode": "native",
+                "target_code": "macos-aarch64-macho"
+            },
+            {
+                "arch_code": "aarch64",
+                "os_code": "windows",
+                "support_mode": "native",
+                "target_code": "windows-aarch64-msvc"
+            },
+            {
+                "arch_code": "x86_64",
+                "os_code": "windows",
+                "support_mode": "native",
+                "target_code": "windows-x86_64-msvc"
+            }
+        ],
+        "tagline": "Zero-Electron WYSIWYG Markdown editor built with Rust & GPUI",
+        "webview_policy_status": "verified_native"
+    },
+    "word_count": 69
+}

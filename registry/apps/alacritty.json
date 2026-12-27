@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "alacritty",
+  "name": "Alacritty",
+  "app_type": "gui",
+  "homepage_url": "https://alacritty.org",
+  "repo_url": "https://github.com/alacritty/alacritty",
+  "primary_language": "Rust",
+  "gui_framework": "winit / glutin",
+  "is_open_source": true,
+  "spdx_license": "Apache-2.0 OR MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Cargo.toml and alacritty/Cargo.toml use winit and glutin OpenGL with zero Electron/Tauri/WebView dependencies.",
+    "source_ref": "https://github.com/alacritty/alacritty"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/alacritty/alacritty"
+    }
+  ],
+  "categories": [
+    "ssh-terminal"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Minimalist cross-platform OpenGL terminal emulator in Rust",
+      "description": "Alacritty focuses on simplicity and raw rendering speed using OpenGL, winit, and glutin. It avoids browser engines and unnecessary chrome while supporting vi mode, scrollback search, and TOML configuration."
+    },
+    "zh": {
+      "tagline": "极简高速的跨平台 Rust OpenGL 终端模拟器",
+      "description": "Alacritty 专注纯粹的终端性能，基于 OpenGL、winit 与 glutin 构建，零浏览器引擎开销，支持 Vi 模式、滚动搜索与 TOML 配置。"
+    }
+  }
+}

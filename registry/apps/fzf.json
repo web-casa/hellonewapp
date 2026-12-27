@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "fzf",
+  "name": "fzf",
+  "app_type": "cli",
+  "homepage_url": "https://junegunn.github.io/fzf/",
+  "repo_url": "https://github.com/junegunn/fzf",
+  "primary_language": "Go",
+  "gui_framework": "CLI / TUI",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Pure Go CLI/TUI module; zero GUI or WebView dependencies in go.mod.",
+    "source_ref": "https://github.com/junegunn/fzf"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/junegunn/fzf"
+    }
+  ],
+  "categories": [
+    "cli"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "General-purpose command-line fuzzy finder written in Go",
+      "description": "fzf is an interactive Unix filter and fuzzy finder built in Go with broad multi-architecture releases covering x64, ARM64, LoongArch64, and RISC-V64 across Linux, macOS, and Windows."
+    },
+    "zh": {
+      "tagline": "Go 编写的通用交互式命令行模糊查找器",
+      "description": "fzf 是极轻量的命令行模糊搜索过滤器，官方发行包覆盖 Windows、macOS、Linux x64/ARM64 以及龙芯 LoongArch64 和 RISC-V64。"
+    }
+  }
+}

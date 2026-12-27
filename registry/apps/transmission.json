@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "transmission",
+  "name": "Transmission",
+  "app_type": "gui",
+  "homepage_url": "https://transmissionbt.com",
+  "repo_url": "https://github.com/transmission/transmission",
+  "primary_language": "C++",
+  "gui_framework": "Qt / GTK / AppKit",
+  "is_open_source": true,
+  "spdx_license": "GPL-2.0-or-later",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "CMakeLists.txt, qt/CMakeLists.txt, and gtk/CMakeLists.txt link native toolkits only with zero embedded WebView.",
+    "source_ref": "https://github.com/transmission/transmission"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/transmission/transmission"
+    }
+  ],
+  "categories": [
+    "files-sync"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Fast, easy, and native BitTorrent client across desktop platforms",
+      "description": "Transmission keeps resource usage low with true native frontends on macOS (AppKit), Linux (GTK), and Windows/Linux (Qt), avoiding embedded browser engines in its desktop apps."
+    },
+    "zh": {
+      "tagline": "跨平台原生轻量 BitTorrent 客户端（Qt / GTK / AppKit）",
+      "description": "Transmission 在 macOS（AppKit）、Linux（GTK）与 Windows/Linux（Qt）分别提供原生客户端，内存占用低且不含内嵌浏览器引擎。"
+    }
+  }
+}

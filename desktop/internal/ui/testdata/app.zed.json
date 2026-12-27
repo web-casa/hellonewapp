@@ -1,0 +1,436 @@
+{
+    "available_locales": [
+        "en",
+        "zh"
+    ],
+    "benchmarks": [
+        {
+            "cold_start_median_ms": 240,
+            "cold_start_p95_ms": 268.8,
+            "environment_kind": "native_hw",
+            "hardware_profile": "Apple M4 Max / Debian 13 (fixture)",
+            "idle_cpu_pct": 0.2,
+            "idle_memory_bytes": 81788928,
+            "is_rank_eligible": true,
+            "measured_at": "2026-12-26T23:46:02.96664+08:00",
+            "memory_metric_kind": "macos_physical_footprint",
+            "sample_count": 5,
+            "target_code": "macos-aarch64-macho"
+        }
+    ],
+    "canonical_slug": "zed",
+    "capabilities": [
+        {
+            "capability_code": "ed_lsp",
+            "evidence_url": "https://github.com/zed-industries/zed",
+            "name": "LSP Language Server",
+            "note": "Verified on fixture release",
+            "support_level": "present"
+        },
+        {
+            "capability_code": "ed_git",
+            "evidence_url": "https://github.com/zed-industries/zed",
+            "name": "Git Integration",
+            "note": "Verified on fixture release",
+            "support_level": "present"
+        },
+        {
+            "capability_code": "ed_collab",
+            "evidence_url": "https://github.com/zed-industries/zed",
+            "name": "Real-time Collaboration",
+            "note": "Verified on fixture release",
+            "support_level": "present"
+        }
+    ],
+    "description_md": "Zed is a next-generation code editor built from scratch in Rust with GPUI to replace Electron-based IDEs with rock-solid 120 FPS responsiveness.",
+    "editorial_review_md": "Benchmark leader for large file navigation; optional AI subscription clearly labeled.",
+    "evidence_claims": [
+        {
+            "claim_type": "no_webview_binary",
+            "source_ref": "https://github.com/zed-industries/zed",
+            "status": "verified",
+            "summary": "No WebView2/WebKitGTK/WKWebView/CEF symbols linked (GPUI).",
+            "verified_at": "2026-12-26T23:46:02.966375+08:00",
+            "verified_by": "openbin-fixture-audit"
+        }
+    ],
+    "homepage_url": "https://zed.dev",
+    "license_url": null,
+    "media": [
+        {
+            "alt": "Zed app icon",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                    "width": 128
+                }
+            ],
+            "id": "01a2b307-ce56-7f20-942a-aa62774463ec",
+            "license_note": "Fixture generated dev icon",
+            "media_kind": "icon",
+            "source_kind": "official",
+            "theme": "any",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                    "width": 128
+                }
+            ]
+        },
+        {
+            "alt": "Zed dark screenshot",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/zed/dark.png",
+                    "width": 960
+                }
+            ],
+            "id": "01a2b307-ce57-74cb-b047-c582831bcf50",
+            "license_note": "Fixture generated screenshot",
+            "media_kind": "screenshot",
+            "source_kind": "pve_lab",
+            "theme": "dark",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/zed/dark.png",
+                    "width": 960
+                }
+            ]
+        },
+        {
+            "alt": "Zed light screenshot",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/zed/light.png",
+                    "width": 960
+                }
+            ],
+            "id": "01a2b307-ce57-7a66-9a28-4046e6e578e6",
+            "license_note": "Fixture generated screenshot",
+            "media_kind": "screenshot",
+            "source_kind": "pve_lab",
+            "theme": "light",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/zed/light.png",
+                    "width": 960
+                }
+            ]
+        }
+    ],
+    "price_note": null,
+    "redistribution_policy": "allowed",
+    "releases": [
+        {
+            "assets": [
+                {
+                    "digest_source": "upstream_api",
+                    "filename": "Zed-aarch64.dmg",
+                    "id": "01a2b307-ce52-7dd7-b92a-247d9ca262ba",
+                    "lifecycle_status": "active",
+                    "official_download_url": "https://github.com/zed-industries/zed/releases/download/v0.175.0/Zed-aarch64.dmg",
+                    "package_format": "dmg",
+                    "release_id": "01a2b307-ce52-7841-8b97-ce84ee08129a",
+                    "revision": 1,
+                    "security_note": "0/72 detections; Apple notarized.",
+                    "security_scans": [
+                        {
+                            "engines_total": 72,
+                            "harmless_count": 72,
+                            "id": "01a2b307-ce56-722f-a729-ec03c1d5280d",
+                            "malicious_count": 0,
+                            "provider": "virustotal",
+                            "report_url": null,
+                            "scan_mode": "hash_lookup",
+                            "scanned_at": "2026-12-26T23:46:02.966119+08:00",
+                            "suspicious_count": 0,
+                            "verdict": "clean"
+                        }
+                    ],
+                    "security_status": "verified_clean",
+                    "sha256": "e1347e4931f015a919fc9a6252ee0b32d2555eba535d7ea7b68f686923e3ac99",
+                    "signature_status": "apple_notarized",
+                    "size_bytes": 44000000,
+                    "targets": [
+                        {
+                            "abi": "macho",
+                            "arch_code": "aarch64",
+                            "confidence": 95,
+                            "detection_method": "binary_header",
+                            "libc": "libSystem",
+                            "os_code": "macos",
+                            "support_mode": "native",
+                            "target_code": "macos-aarch64-macho"
+                        }
+                    ]
+                },
+                {
+                    "digest_source": "upstream_api",
+                    "filename": "zed-linux-aarch64.tar.gz",
+                    "id": "01a2b307-ce54-783e-b72b-533ad3062e44",
+                    "lifecycle_status": "active",
+                    "official_download_url": "https://github.com/zed-industries/zed/releases/download/v0.175.0/zed-linux-aarch64.tar.gz",
+                    "package_format": "tar_gz",
+                    "release_id": "01a2b307-ce52-7841-8b97-ce84ee08129a",
+                    "revision": 1,
+                    "security_note": "0/72 detections; Apple notarized.",
+                    "security_status": "verified_clean",
+                    "sha256": "52d321fe41dc481b87b4998fc1735938e9ced86ff51147f03972475581836a8b",
+                    "signature_status": "apple_notarized",
+                    "size_bytes": 46000000,
+                    "targets": [
+                        {
+                            "abi": "gnu",
+                            "arch_code": "aarch64",
+                            "confidence": 95,
+                            "detection_method": "binary_header",
+                            "libc": "glibc",
+                            "os_code": "linux",
+                            "support_mode": "native",
+                            "target_code": "linux-aarch64-glibc"
+                        }
+                    ]
+                },
+                {
+                    "digest_source": "upstream_api",
+                    "filename": "zed-linux-x86_64.tar.gz",
+                    "id": "01a2b307-ce53-7ba3-8c0f-22b52890b3bb",
+                    "lifecycle_status": "active",
+                    "official_download_url": "https://github.com/zed-industries/zed/releases/download/v0.175.0/zed-linux-x86_64.tar.gz",
+                    "package_format": "tar_gz",
+                    "release_id": "01a2b307-ce52-7841-8b97-ce84ee08129a",
+                    "revision": 1,
+                    "security_note": "0/72 detections; Apple notarized.",
+                    "security_status": "verified_clean",
+                    "sha256": "8fe3df63e70d8e5feba49d9196704a0fc289ada6022ca3099fe0ce47fbd15062",
+                    "signature_status": "apple_notarized",
+                    "size_bytes": 48000000,
+                    "targets": [
+                        {
+                            "abi": "gnu",
+                            "arch_code": "x86_64",
+                            "confidence": 95,
+                            "detection_method": "binary_header",
+                            "libc": "glibc",
+                            "os_code": "linux",
+                            "support_mode": "native",
+                            "target_code": "linux-x86_64-glibc"
+                        }
+                    ]
+                },
+                {
+                    "digest_source": "upstream_api",
+                    "filename": "zed-x64-emulated-sample.exe",
+                    "id": "01a2b307-ce55-75f8-823f-1190204271a1",
+                    "lifecycle_status": "active",
+                    "official_download_url": "https://github.com/zed-industries/zed/releases/download/v0.175.0/zed-x64-emulated-sample.exe",
+                    "package_format": "exe",
+                    "release_id": "01a2b307-ce52-7841-8b97-ce84ee08129a",
+                    "revision": 1,
+                    "security_note": "0/72 detections; Apple notarized.",
+                    "security_status": "verified_clean",
+                    "sha256": "4732a0e1557cdcaf89a3bde9d2e33b816dca9160128f76c6bbde3da2b7ec6713",
+                    "signature_status": "apple_notarized",
+                    "size_bytes": 45000000,
+                    "targets": [
+                        {
+                            "abi": "msvc",
+                            "arch_code": "aarch64",
+                            "confidence": 95,
+                            "detection_method": "binary_header",
+                            "libc": "ucrt",
+                            "os_code": "windows",
+                            "support_mode": "emulated",
+                            "target_code": "windows-aarch64-msvc"
+                        }
+                    ]
+                }
+            ],
+            "channel": "stable",
+            "id": "01a2b307-ce52-7841-8b97-ce84ee08129a",
+            "lifecycle_status": "active",
+            "raw_version": "0.175.0",
+            "release_notes_md": "Fixture release notes for Zed 0.175.0",
+            "released_at": "2026-12-25T11:46:02.933402+08:00",
+            "version_scheme": "semver"
+        }
+    ],
+    "repo_url": "https://github.com/zed-industries/zed",
+    "resolved_from_alias": null,
+    "security_scans": [
+        {
+            "engines_total": 72,
+            "harmless_count": 72,
+            "id": "01a2b307-ce56-722f-a729-ec03c1d5280d",
+            "malicious_count": 0,
+            "provider": "virustotal",
+            "report_url": null,
+            "scan_mode": "hash_lookup",
+            "scanned_at": "2026-12-26T23:46:02.966119+08:00",
+            "suspicious_count": 0,
+            "verdict": "clean"
+        }
+    ],
+    "summary": {
+        "accent_color": "#0284C7",
+        "app_type": "gui",
+        "categories": [
+            "editors"
+        ],
+        "cold_start_median_ms": 240,
+        "gui_framework": "GPUI",
+        "hero_screenshot": {
+            "alt": "Zed dark screenshot",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/zed/dark.png",
+                    "width": 960
+                }
+            ],
+            "id": "01a2b307-ce57-74cb-b047-c582831bcf50",
+            "license_note": "Fixture generated screenshot",
+            "media_kind": "screenshot",
+            "source_kind": "pve_lab",
+            "theme": "dark",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/zed/dark.png",
+                    "width": 960
+                }
+            ]
+        },
+        "icon": {
+            "alt": "Zed app icon",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                    "width": 128
+                }
+            ],
+            "id": "01a2b307-ce56-7f20-942a-aa62774463ec",
+            "license_note": "Fixture generated dev icon",
+            "media_kind": "icon",
+            "source_kind": "official",
+            "theme": "any",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/zed.png",
+                    "width": 128
+                }
+            ]
+        },
+        "id": "01a2b307-ce51-7697-98dd-ef7878a3e8e7",
+        "idle_memory_bytes": 81788928,
+        "index_eligible": true,
+        "is_featured": false,
+        "is_fixture": true,
+        "is_open_source": true,
+        "latest_version": "0.175.0",
+        "locale": "en",
+        "min_installer_bytes": 44000000,
+        "name": "Zed",
+        "price_model": "freemium",
+        "primary_language": "Rust",
+        "publisher_name": "Zed Industries",
+        "replaces_slugs": [
+            "vscode"
+        ],
+        "security_summary": {
+            "engines_total": 72,
+            "malicious_count": 0,
+            "note": "0/72 detections; Apple notarized.",
+            "signature_status": "apple_notarized",
+            "status": "verified_clean",
+            "suspicious_count": 0
+        },
+        "slug": "zed",
+        "spdx_license": "GPL-3.0-only",
+        "supported_targets": [
+            {
+                "arch_code": "aarch64",
+                "os_code": "linux",
+                "support_mode": "native",
+                "target_code": "linux-aarch64-glibc"
+            },
+            {
+                "arch_code": "x86_64",
+                "os_code": "linux",
+                "support_mode": "native",
+                "target_code": "linux-x86_64-glibc"
+            },
+            {
+                "arch_code": "aarch64",
+                "os_code": "macos",
+                "support_mode": "native",
+                "target_code": "macos-aarch64-macho"
+            },
+            {
+                "arch_code": "aarch64",
+                "os_code": "windows",
+                "support_mode": "emulated",
+                "target_code": "windows-aarch64-msvc"
+            }
+        ],
+        "tagline": "Multiplayer GPU-accelerated code editor written in Rust",
+        "webview_policy_status": "verified_native"
+    },
+    "word_count": 33
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "imhex",
+  "name": "ImHex",
+  "app_type": "gui",
+  "homepage_url": "https://imhex.werwolv.net/",
+  "repo_url": "https://github.com/WerWolv/ImHex",
+  "primary_language": "C++",
+  "gui_framework": "Dear ImGui / GLFW",
+  "is_open_source": true,
+  "spdx_license": "GPL-2.0-only",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "CMakeLists.txt uses Dear ImGui with GLFW/SDL backend; zero Electron, CEF, WebView2, or WebKit dependencies.",
+    "source_ref": "https://github.com/WerWolv/ImHex"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/WerWolv/ImHex"
+    }
+  ],
+  "categories": [
+    "editors"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Reverse-engineering hex editor built with Dear ImGui and GLFW",
+      "description": "ImHex is a cross-platform hex editor for reverse engineers and programmers featuring a custom pattern language, disassembler, data analyzer, and node-based data processor rendered purely with Dear ImGui."
+    },
+    "zh": {
+      "tagline": "基于 Dear ImGui 与 GLFW 的跨平台逆向工程十六进制编辑器",
+      "description": "ImHex 采用纯原生 Dear ImGui 渲染，面向逆向工程师与开发者，内置自定义模式解析语言、反汇编器、数据分析器与节点式处理器。"
+    }
+  }
+}

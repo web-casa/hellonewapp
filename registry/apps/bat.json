@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "bat",
+  "name": "bat",
+  "app_type": "cli",
+  "homepage_url": "https://github.com/sharkdp/bat",
+  "repo_url": "https://github.com/sharkdp/bat",
+  "primary_language": "Rust",
+  "gui_framework": "CLI",
+  "is_open_source": true,
+  "spdx_license": "Apache-2.0 OR MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Pure Rust CLI crate; zero GUI or WebView dependencies in Cargo.toml.",
+    "source_ref": "https://github.com/sharkdp/bat"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/sharkdp/bat"
+    }
+  ],
+  "categories": [
+    "cli"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "cat clone with syntax highlighting and Git integration",
+      "description": "bat enhances terminal file viewing with syntax highlighting for dozens of languages, Git diff gutter marks, automatic paging, and static single-binary builds across Windows, macOS, and Linux."
+    },
+    "zh": {
+      "tagline": "带语法高亮与 Git 变更提示的增强型 cat 命令行工具",
+      "description": "bat 为终端文本查看提供多语言语法高亮、Git 行号状态提示与自动分页，并发行跨平台单文件二进制。"
+    }
+  }
+}

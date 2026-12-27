@@ -22,7 +22,10 @@ This public repository contains the open-source **desktop client**, **CLI (`open
 ```text
 desktop/cmd/openbin-desktop/   MyGo Native GPU desktop client (built with mygo_nowebview)
 desktop/cmd/openbin/           CLI client sharing pkg/openbinsdk
-desktop/internal/catalogcache/ Pure-Go bbolt + in-memory faceted offline cache
+desktop/internal/ui/           MyGo Native GPU views, plan dialog & offline snapshot fallback
+desktop/internal/catalogcache/ Pure-Go bbolt + Ed25519 signed snapshot cache & anti-rollback index
+desktop/internal/downloader/   Pure-Go resumable HTTPS downloader with SHA-256 verification
+desktop/internal/installer/    Read-only signature hook, safe portable extractor & InstallReceipt store
 pkg/openbinsdk/                Generated strongly typed Go client SDK
 api/openapi.yaml               Public OpenAPI 3.0.3 catalog specification
 schema/                        JSON Schema definitions for open registry manifests
@@ -53,8 +56,13 @@ make test
 ```bash
 openbin version
 openbin health
-openbin search typora
-openbin info velotype
+openbin cache sync
+openbin search ripgrep --offline
+openbin info ripgrep
+openbin alternatives vscode
+openbin plan ripgrep --os linux --arch aarch64
+openbin download ripgrep --os linux --arch aarch64 --extract
+openbin receipts list
 ```
 
 ## SDK Usage (`pkg/openbinsdk`)

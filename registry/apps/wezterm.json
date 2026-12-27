@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "slug": "wezterm",
+  "name": "WezTerm",
+  "app_type": "gui",
+  "homepage_url": "https://wezterm.org/",
+  "repo_url": "https://github.com/wezterm/wezterm",
+  "primary_language": "Rust",
+  "gui_framework": "Custom OpenGL / wgpu",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Root Cargo.toml and window/Cargo.toml use native Cocoa/Win32/Wayland/X11 with OpenGL/wgpu and zero WebView dependencies.",
+    "source_ref": "https://github.com/wezterm/wezterm"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/wezterm/wezterm"
+    }
+  ],
+  "categories": [
+    "ssh-terminal"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "GPU-accelerated cross-platform terminal emulator and multiplexer",
+      "description": "WezTerm is a cross-platform GPU terminal emulator and multiplexer written in Rust with Lua configuration, built-in SSH domain support, multiplexing panes, ligatures, and native packages across Windows, macOS, and Linux."
+    },
+    "zh": {
+      "tagline": "支持 SSH 域与多路复用的跨平台 Rust GPU 终端模拟器",
+      "description": "WezTerm 基于 Rust 打造，采用 OpenGL/WebGPU 原生渲染，支持 Lua 配置、内置 SSH 域连接、分屏多路复用与跨三平台原生安装包。"
+    }
+  },
+  "replaces": [
+    "termius"
+  ]
+}

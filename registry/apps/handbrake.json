@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "handbrake",
+  "name": "HandBrake",
+  "app_type": "gui",
+  "homepage_url": "https://handbrake.fr",
+  "repo_url": "https://github.com/HandBrake/HandBrake",
+  "primary_language": "C",
+  "gui_framework": "GTK4 / WPF / AppKit",
+  "is_open_source": true,
+  "spdx_license": "GPL-2.0-only",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "gtk/meson.build uses GTK4 (>=4.6); Windows uses WPF; macOS uses AppKit. Zero active WebView/WebKit dependencies.",
+    "source_ref": "https://github.com/HandBrake/HandBrake"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/HandBrake/HandBrake"
+    }
+  ],
+  "categories": [
+    "media"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Open-source native video transcoder for Linux, Windows, and macOS",
+      "description": "HandBrake converts video from nearly any format to modern codecs with hardware encoding support. Active GUIs use GTK4 on Linux, WPF on Windows, and AppKit on macOS with zero embedded WebView."
+    },
+    "zh": {
+      "tagline": "使用 GTK4 / WPF / AppKit 原生界面的开源跨平台视频转码器",
+      "description": "HandBrake 在 Linux 采用 GTK4、Windows 采用 WPF、macOS 采用 AppKit 原生界面，支持主流视频格式与硬件加速转码，零内嵌 WebView。"
+    }
+  }
+}

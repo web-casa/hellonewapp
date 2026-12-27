@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "helix",
+  "name": "Helix",
+  "app_type": "cli",
+  "homepage_url": "https://helix-editor.com",
+  "repo_url": "https://github.com/helix-editor/helix",
+  "primary_language": "Rust",
+  "gui_framework": "TUI",
+  "is_open_source": true,
+  "spdx_license": "MPL-2.0",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "helix-term depends on helix-tui and crossterm only; zero GUI or WebView dependencies.",
+    "source_ref": "https://github.com/helix-editor/helix"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/helix-editor/helix"
+    }
+  ],
+  "categories": [
+    "cli"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Post-modern modal terminal text editor with built-in LSP and tree-sitter",
+      "description": "Helix is a terminal modal code editor inspired by Kakoune and Neovim with built-in tree-sitter syntax highlighting, multiple selections, and Language Server Protocol support out of the box."
+    },
+    "zh": {
+      "tagline": "内置 LSP 与 tree-sitter 的现代终端模态代码编辑器",
+      "description": "Helix 是受 Kakoune 与 Neovim 启发的 Rust 终端编辑器，开箱即用内置 tree-sitter 语法分析、多光标选择与 LSP 支持。"
+    }
+  }
+}

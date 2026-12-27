@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "slug": "notepad-plus-plus",
+  "name": "Notepad++",
+  "app_type": "gui",
+  "homepage_url": "https://notepad-plus-plus.org/",
+  "repo_url": "https://github.com/notepad-plus-plus/notepad-plus-plus",
+  "primary_language": "C++",
+  "gui_framework": "Win32 / Scintilla",
+  "is_open_source": true,
+  "spdx_license": "GPL-3.0-only",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Win32 C++ project uses Scintilla/Lexilla directly with zero Electron, CEF, or WebView2 dependencies.",
+    "source_ref": "https://github.com/notepad-plus-plus/notepad-plus-plus"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/notepad-plus-plus/notepad-plus-plus"
+    }
+  ],
+  "categories": [
+    "editors"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Classic native Win32 source code editor powered by Scintilla",
+      "description": "Notepad++ is a fast, Windows-native text and source code editor written in pure C++ with Win32 API and Scintilla. It ships native x64 and ARM64 installers and portable archives with minimal memory usage."
+    },
+    "zh": {
+      "tagline": "基于纯 C++、Win32 与 Scintilla 的经典轻量源码编辑器",
+      "description": "Notepad++ 是面向 Windows 的纯原生 C++ 文本与代码编辑器，基于 Win32 API 与 Scintilla，提供 x64 与 ARM64 安装包和便携版。"
+    }
+  },
+  "replaces": [
+    "vscode"
+  ]
+}

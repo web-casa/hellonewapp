@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "qbittorrent",
+  "name": "qBittorrent",
+  "app_type": "gui",
+  "homepage_url": "https://www.qbittorrent.org",
+  "repo_url": "https://github.com/qbittorrent/qBittorrent",
+  "primary_language": "C++",
+  "gui_framework": "Qt6 Widgets",
+  "is_open_source": true,
+  "spdx_license": "GPL-2.0-or-later",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "CMakeLists.txt and src/gui/CMakeLists.txt use Qt6 Widgets with zero QtWebEngine/WebKit/WebView dependencies.",
+    "source_ref": "https://github.com/qbittorrent/qBittorrent"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/qbittorrent/qBittorrent"
+    }
+  ],
+  "categories": [
+    "files-sync"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Feature-rich native Qt6 BitTorrent client with libtorrent",
+      "description": "qBittorrent provides a native C++/Qt6 desktop interface on top of libtorrent with zero ads, sequential downloading, RSS automation, IP filtering, and an integrated torrent search engine."
+    },
+    "zh": {
+      "tagline": "基于 C++ 与 Qt6 的无广告跨平台 BitTorrent 客户端",
+      "description": "qBittorrent 基于 libtorrent 与原生 Qt6 Widgets 构建，无广告干扰，支持顺序下载、RSS 自动订阅与 IP 过滤。"
+    }
+  }
+}

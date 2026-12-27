@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "slug": "lapce",
+  "name": "Lapce",
+  "app_type": "gui",
+  "homepage_url": "https://lap.dev/lapce/",
+  "repo_url": "https://github.com/lapce/lapce",
+  "primary_language": "Rust",
+  "gui_framework": "Floem",
+  "is_open_source": true,
+  "spdx_license": "Apache-2.0",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Cargo.toml and lapce-app/Cargo.toml use Floem + winit native rendering with zero Electron/Tauri/wry/WebView dependencies.",
+    "source_ref": "https://github.com/lapce/lapce"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/lapce/lapce"
+    }
+  ],
+  "categories": [
+    "editors"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Lightning-fast native Rust code editor built with Floem",
+      "description": "Lapce is a fast, open-source code editor written in Rust using the native Floem GPU UI framework. It provides built-in LSP support, modal Vim editing, remote development over SSH, and native releases across all three desktop OSes."
+    },
+    "zh": {
+      "tagline": "基于 Rust 与 Floem 原生 GPU 框架的高速代码编辑器",
+      "description": "Lapce 采用 Rust 与 Floem 原生 GPU UI 框架开发，提供内置 LSP、Vim 模式编辑与远程 SSH 开发能力，覆盖三平台原生安装包。"
+    }
+  },
+  "replaces": [
+    "vscode"
+  ]
+}

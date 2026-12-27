@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "slug": "neovide",
+  "name": "Neovide",
+  "app_type": "gui",
+  "homepage_url": "https://neovide.dev",
+  "repo_url": "https://github.com/neovide/neovide",
+  "primary_language": "Rust",
+  "gui_framework": "Skia / glutin",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Cargo.toml uses skia-safe, glutin, and winit directly; zero Electron/Tauri/WebView dependencies.",
+    "source_ref": "https://github.com/neovide/neovide"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/neovide/neovide"
+    }
+  ],
+  "categories": [
+    "editors"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "No-nonsense native GPU GUI client for Neovim",
+      "description": "Neovide is a lightweight cross-platform graphical frontend for Neovim written in Rust with Skia GPU rendering, smooth cursor/scroll animations, ligatures, and native IME handling without a browser engine."
+    },
+    "zh": {
+      "tagline": "基于 Rust 与 Skia GPU 渲染的轻量 Neovim 原生图形前端",
+      "description": "Neovide 是无浏览器引擎的 Neovim 跨平台原生图形客户端，使用 Skia 与 glutin 渲染，提供流畅光标与滚动动效、连字和输入法支持。"
+    }
+  },
+  "replaces": [
+    "vscode"
+  ]
+}

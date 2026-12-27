@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "slug": "fd-find",
+  "name": "fd",
+  "app_type": "cli",
+  "homepage_url": "https://github.com/sharkdp/fd",
+  "repo_url": "https://github.com/sharkdp/fd",
+  "primary_language": "Rust",
+  "gui_framework": "CLI",
+  "is_open_source": true,
+  "spdx_license": "Apache-2.0 OR MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "Pure Rust CLI crate; zero GUI or WebView dependencies in Cargo.toml.",
+    "source_ref": "https://github.com/sharkdp/fd"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/sharkdp/fd"
+    }
+  ],
+  "categories": [
+    "cli"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Simple, fast, and user-friendly alternative to find",
+      "description": "fd is a fast parallel filesystem search CLI written in Rust with sensible defaults, smart case, colorized output, and prebuilt musl, Windows ARM64, macOS, and Linux binaries."
+    },
+    "zh": {
+      "tagline": "简洁高速、默认友好的 Rust 并行文件查找 CLI 工具",
+      "description": "fd 是面向 find 的高速 Rust 替代品，支持智能大小写、gitignore 忽略与跨平台 musl/ARM64 发行包。"
+    }
+  }
+}

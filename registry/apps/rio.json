@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "slug": "rio",
+  "name": "Rio",
+  "app_type": "gui",
+  "homepage_url": "https://rioterm.com",
+  "repo_url": "https://github.com/raphamorim/rio",
+  "primary_language": "Rust",
+  "gui_framework": "Sugarloaf / wgpu",
+  "is_open_source": true,
+  "spdx_license": "MIT",
+  "price_model": "free",
+  "redistribution_policy": "allowed",
+  "zero_webview_attestation": {
+    "no_embedded_webview": true,
+    "evidence_summary": "frontends/rioterm/Cargo.toml uses sugarloaf + wgpu directly with zero Electron/Tauri/WebView dependencies.",
+    "source_ref": "https://github.com/raphamorim/rio"
+  },
+  "sources": [
+    {
+      "provider": "github",
+      "url": "https://github.com/raphamorim/rio"
+    }
+  ],
+  "categories": [
+    "ssh-terminal"
+  ],
+  "localizations": {
+    "en": {
+      "tagline": "Hardware-accelerated GPU terminal powered by WebGPU",
+      "description": "Rio is a modern cross-platform terminal emulator written in Rust with the Sugarloaf rendering engine on top of wgpu. It ships native builds for Windows x64/ARM64, macOS, and Linux x64/ARM64."
+    },
+    "zh": {
+      "tagline": "基于 Rust 与 wgpu 的跨平台硬件加速终端模拟器",
+      "description": "Rio 使用 Rust 与自研 Sugarloaf（wgpu）渲染引擎打造，原生覆盖 Windows x64/ARM64、macOS 与 Linux x64/ARM64。"
+    }
+  },
+  "replaces": [
+    "termius"
+  ]
+}

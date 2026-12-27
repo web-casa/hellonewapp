@@ -1,0 +1,63 @@
+{
+    "app_slug": "velotype",
+    "candidates": [
+        {
+            "digest_source": "upstream_api",
+            "filename": "velotype_0.9.4_arm64.deb",
+            "id": "01a2b307-ce3e-7004-a570-4b0c5d546b48",
+            "lifecycle_status": "active",
+            "official_download_url": "https://github.com/example/velotype/releases/download/v0.9.4/velotype_0.9.4_arm64.deb",
+            "package_format": "deb",
+            "release_id": "01a2b307-ce39-7768-8e70-08ff041760c9",
+            "revision": 1,
+            "security_note": "0/72 detections; SLSA provenance verified.",
+            "security_status": "verified_clean",
+            "sha256": "295dfb64908fb1d092ffe8c6e36a8ec9fd43627f05b9b935247e24519e097a09",
+            "signature_status": "slsa_attested",
+            "size_bytes": 10900000,
+            "targets": [
+                {
+                    "abi": "gnu",
+                    "arch_code": "aarch64",
+                    "confidence": 95,
+                    "detection_method": "binary_header",
+                    "libc": "glibc",
+                    "os_code": "linux",
+                    "support_mode": "native",
+                    "target_code": "linux-aarch64-glibc"
+                }
+            ]
+        }
+    ],
+    "expires_at": "2026-12-26T16:24:21.32498413Z",
+    "explanation": "Single safe matching artifact for linux/aarch64 (deb).",
+    "raw_version": "0.9.4",
+    "selected_asset": {
+        "digest_source": "upstream_api",
+        "filename": "velotype_0.9.4_arm64.deb",
+        "id": "01a2b307-ce3e-7004-a570-4b0c5d546b48",
+        "lifecycle_status": "active",
+        "official_download_url": "https://github.com/example/velotype/releases/download/v0.9.4/velotype_0.9.4_arm64.deb",
+        "package_format": "deb",
+        "release_id": "01a2b307-ce39-7768-8e70-08ff041760c9",
+        "revision": 1,
+        "security_note": "0/72 detections; SLSA provenance verified.",
+        "security_status": "verified_clean",
+        "sha256": "295dfb64908fb1d092ffe8c6e36a8ec9fd43627f05b9b935247e24519e097a09",
+        "signature_status": "slsa_attested",
+        "size_bytes": 10900000,
+        "targets": [
+            {
+                "abi": "gnu",
+                "arch_code": "aarch64",
+                "confidence": 95,
+                "detection_method": "binary_header",
+                "libc": "glibc",
+                "os_code": "linux",
+                "support_mode": "native",
+                "target_code": "linux-aarch64-glibc"
+            }
+        ]
+    },
+    "status": "exact_match"
+}

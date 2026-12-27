@@ -1,0 +1,265 @@
+{
+    "available_locales": [
+        "en",
+        "zh"
+    ],
+    "benchmarks": [],
+    "canonical_slug": "quarantine-demo",
+    "capabilities": [],
+    "description_md": "Closed-source sample demonstrating redistribution_policy=denied (never uploaded to cloud AV) and quarantined download block.",
+    "editorial_review_md": "",
+    "evidence_claims": [
+        {
+            "claim_type": "no_webview_binary",
+            "source_ref": "https://openbin.store/fixtures/quarantine",
+            "status": "verified",
+            "summary": "No WebView2/WebKitGTK/WKWebView/CEF symbols linked (Qt Widgets).",
+            "verified_at": "2026-12-26T23:46:02.985034+08:00",
+            "verified_by": "openbin-fixture-audit"
+        }
+    ],
+    "homepage_url": "https://openbin.store/fixtures/quarantine",
+    "license_url": null,
+    "media": [
+        {
+            "alt": "Quarantined Fixture App app icon",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                    "width": 128
+                }
+            ],
+            "id": "01a2b307-ce69-753a-be62-db0d156b72fe",
+            "license_note": "Fixture generated dev icon",
+            "media_kind": "icon",
+            "source_kind": "official",
+            "theme": "any",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                    "width": 128
+                }
+            ]
+        },
+        {
+            "alt": "Quarantined Fixture App dark screenshot",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/quarantine-demo/dark.png",
+                    "width": 960
+                }
+            ],
+            "id": "01a2b307-ce69-7b0f-8efd-dec6dc88e506",
+            "license_note": "Fixture generated screenshot",
+            "media_kind": "screenshot",
+            "source_kind": "pve_lab",
+            "theme": "dark",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/quarantine-demo/dark.png",
+                    "width": 960
+                }
+            ]
+        }
+    ],
+    "price_note": null,
+    "redistribution_policy": "denied",
+    "releases": [
+        {
+            "assets": [
+                {
+                    "digest_source": "upstream_api",
+                    "filename": "quarantine-demo-0.0.1-x64.exe",
+                    "id": "01a2b307-ce68-727e-9d85-4360a24a6d6f",
+                    "lifecycle_status": "quarantined",
+                    "official_download_url": "https://openbin.store/fixtures/quarantine/releases/download/v0.0.1/quarantine-demo-0.0.1-x64.exe",
+                    "package_format": "exe",
+                    "release_id": "01a2b307-ce67-7ce2-a037-cdc0a5fa0c18",
+                    "revision": 1,
+                    "security_note": "Quarantined fixture: simulated ClamAV + 12/72 AV hits.",
+                    "security_scans": [
+                        {
+                            "engines_total": 72,
+                            "harmless_count": 60,
+                            "id": "01a2b307-ce68-7ce1-9d6c-5ea56cc521c3",
+                            "malicious_count": 12,
+                            "provider": "virustotal",
+                            "report_url": null,
+                            "scan_mode": "hash_lookup",
+                            "scanned_at": "2026-12-26T23:46:02.984798+08:00",
+                            "suspicious_count": 0,
+                            "verdict": "malicious"
+                        }
+                    ],
+                    "security_status": "quarantined",
+                    "sha256": "f8b68ca5b6fd2c5bddbdcfcf9be80cbc9d2e7397593b691afda29ae92dec33e6",
+                    "signature_status": "unsigned",
+                    "size_bytes": 5500000,
+                    "targets": [
+                        {
+                            "abi": "msvc",
+                            "arch_code": "x86_64",
+                            "confidence": 95,
+                            "detection_method": "binary_header",
+                            "libc": "ucrt",
+                            "os_code": "windows",
+                            "support_mode": "native",
+                            "target_code": "windows-x86_64-msvc"
+                        }
+                    ]
+                }
+            ],
+            "channel": "stable",
+            "id": "01a2b307-ce67-7ce2-a037-cdc0a5fa0c18",
+            "lifecycle_status": "active",
+            "raw_version": "0.0.1",
+            "release_notes_md": "Fixture release notes for Quarantined Fixture App 0.0.1",
+            "released_at": "2026-12-16T23:46:02.933402+08:00",
+            "version_scheme": "semver"
+        }
+    ],
+    "repo_url": "https://openbin.store/fixtures/quarantine",
+    "resolved_from_alias": null,
+    "security_scans": [
+        {
+            "engines_total": 72,
+            "harmless_count": 60,
+            "id": "01a2b307-ce68-7ce1-9d6c-5ea56cc521c3",
+            "malicious_count": 12,
+            "provider": "virustotal",
+            "report_url": null,
+            "scan_mode": "hash_lookup",
+            "scanned_at": "2026-12-26T23:46:02.984798+08:00",
+            "suspicious_count": 0,
+            "verdict": "malicious"
+        }
+    ],
+    "summary": {
+        "accent_color": "#DC2626",
+        "app_type": "gui",
+        "categories": [
+            "system"
+        ],
+        "cold_start_median_ms": null,
+        "gui_framework": "Qt Widgets",
+        "hero_screenshot": {
+            "alt": "Quarantined Fixture App dark screenshot",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/quarantine-demo/dark.png",
+                    "width": 960
+                }
+            ],
+            "id": "01a2b307-ce69-7b0f-8efd-dec6dc88e506",
+            "license_note": "Fixture generated screenshot",
+            "media_kind": "screenshot",
+            "source_kind": "pve_lab",
+            "theme": "dark",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 600,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/shot/quarantine-demo/dark.png",
+                    "width": 960
+                }
+            ]
+        },
+        "icon": {
+            "alt": "Quarantined Fixture App app icon",
+            "desktop_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                    "width": 128
+                }
+            ],
+            "id": "01a2b307-ce69-753a-be62-db0d156b72fe",
+            "license_note": "Fixture generated dev icon",
+            "media_kind": "icon",
+            "source_kind": "official",
+            "theme": "any",
+            "web_variants": [
+                {
+                    "format": "png",
+                    "height": 128,
+                    "purpose": "web_primary",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                    "width": 128
+                },
+                {
+                    "format": "webp",
+                    "height": 128,
+                    "purpose": "desktop_compatible",
+                    "url": "http://127.0.0.1:18080/dev-media/icon/quarantine-demo.png",
+                    "width": 128
+                }
+            ]
+        },
+        "id": "01a2b307-ce66-7c6b-8d13-5373704c6247",
+        "idle_memory_bytes": null,
+        "index_eligible": false,
+        "is_featured": false,
+        "is_fixture": true,
+        "is_open_source": false,
+        "latest_version": "0.0.1",
+        "locale": "en",
+        "min_installer_bytes": null,
+        "name": "Quarantined Fixture App",
+        "price_model": "paid_once",
+        "primary_language": "C++",
+        "publisher_name": "Security Fixture",
+        "security_summary": {
+            "engines_total": 72,
+            "malicious_count": 12,
+            "note": "Quarantined fixture: simulated ClamAV + 12/72 AV hits.",
+            "signature_status": "unsigned",
+            "status": "quarantined",
+            "suspicious_count": 0
+        },
+        "slug": "quarantine-demo",
+        "spdx_license": "LicenseRef-Proprietary",
+        "supported_targets": [],
+        "tagline": "Security demo verifying fail-closed HTTP 409 install-plan blocking",
+        "webview_policy_status": "verified_native"
+    },
+    "word_count": 13
+}

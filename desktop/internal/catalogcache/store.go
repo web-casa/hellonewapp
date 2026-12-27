@@ -28,6 +28,10 @@ type SnapshotMeta struct {
 	ETag          string    `json:"etag,omitempty"`
 	GeneratedAt   time.Time `json:"generated_at"`
 	ExpiresAt     time.Time `json:"expires_at"`
+	Signed        bool      `json:"signed,omitempty"`
+	Locale        string    `json:"locale,omitempty"`
+	KeyID         string    `json:"key_id,omitempty"`
+	PublicKey     string    `json:"public_key,omitempty"`
 }
 
 // TargetEntry identifies one supported OS/arch tuple for fast in-memory faceting.
@@ -118,6 +122,16 @@ func (s *Store) reload() error {
 	})
 	if err != nil {
 		return err
+	}
+	if meta.Signed {
+		if _, _, err := s.LoadVerifiedSignedSnapshot(nil); err != nil {
+			// Tampered signed snapshot on disk: fail closed (drop cached items, surface empty).
+			s.mu.Lock()
+			s.meta = SnapshotMeta{}
+			s.items = nil
+			s.mu.Unlock()
+			return nil
+		}
 	}
 	s.mu.Lock()
 	s.meta = meta

@@ -14,6 +14,7 @@ tags:
   - name: catalog
   - name: alternatives
   - name: install
+  - name: submissions
 paths:
   /v1/health:
     get:
@@ -262,6 +263,80 @@ paths:
               schema:
                 $ref: "#/components/schemas/ProblemDetails"
 
+  /v1/facets:
+    get:
+      operationId: getFacets
+      tags: [catalog]
+      summary: Server-aggregated counts for home coverage matrix, category list, and compare picker
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+      responses:
+        "200":
+          description: Current catalog facet counts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FacetsResponse"
+
+  /v1/catalog/snapshot:
+    get:
+      operationId: getCatalogSnapshot
+      tags: [catalog]
+      summary: Ed25519-signed catalog snapshot for offline desktop/CLI cache with ETag support
+      parameters:
+        - $ref: "#/components/parameters/Locale"
+        - name: If-None-Match
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Signed snapshot envelope containing canonical payload_json and Ed25519 signature
+          headers:
+            ETag:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignedCatalogSnapshot"
+        "304":
+          description: Snapshot unchanged since If-None-Match ETag
+          headers:
+            ETag:
+              schema:
+                type: string
+        "503":
+          description: Snapshot signing key is not configured in production
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+
+  /v1/submissions:
+    post:
+      operationId: createSubmission
+      tags: [submissions]
+      summary: Submit a native app candidate for manual zero-WebView and security review
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmissionRequest"
+      responses:
+        "201":
+          description: Submission accepted for review queue
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmissionReceipt"
+        "400":
+          $ref: "#/components/responses/ProblemBadRequest"
+        "429":
+          $ref: "#/components/responses/ProblemTooManyRequests"
+
 components:
   parameters:
     Locale:
@@ -361,6 +436,12 @@ components:
             $ref: "#/components/schemas/ProblemDetails"
     ProblemNotFound:
       description: Resource not found
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    ProblemTooManyRequests:
+      description: Rate limit exceeded
       content:
         application/problem+json:
           schema:
@@ -622,6 +703,10 @@ components:
         replaces_slugs:
           type: array
           items: { type: string }
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
 
     AppListResponse:
       type: object
@@ -812,6 +897,24 @@ components:
           type: array
           items: { $ref: "#/components/schemas/SecurityScanRecord" }
 
+    ReplacementAlternativePreview:
+      type: object
+      required: [slug, name, accent_color, fit_score, supported_targets]
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        accent_color: { type: string }
+        fit_score: { type: integer }
+        min_installer_bytes: { type: integer, format: int64, nullable: true }
+        idle_memory_bytes: { type: integer, format: int64, nullable: true }
+        icon:
+          allOf:
+            - $ref: "#/components/schemas/MediaItem"
+          nullable: true
+        supported_targets:
+          type: array
+          items: { $ref: "#/components/schemas/TargetBadge" }
+
     ReplacementSubject:
       type: object
       required: [id, slug, display_name, category_slug, typical_stack, summary, alternative_count]
@@ -825,6 +928,10 @@ components:
         typical_idle_memory_bytes: { type: integer, format: int64, nullable: true }
         summary: { type: string }
         alternative_count: { type: integer }
+        last_verified_at: { type: string, format: date-time, nullable: true }
+        top_alternatives:
+          type: array
+          items: { $ref: "#/components/schemas/ReplacementAlternativePreview" }
 
     ReplacementSubjectListResponse:
       type: object
@@ -881,9 +988,140 @@ components:
         arch: { type: string }
         abi: { type: string }
         preferred_format: { type: string }
+        asset_id:
+          type: string
+          format: uuid
+          description: Optional exact asset UUID to select when multiple safe assets match the target
         allow_emulated:
           type: boolean
           default: false
+
+    FacetOSArchCount:
+      type: object
+      required: [os_code, arch_code, native_count]
+      properties:
+        os_code: { type: string }
+        arch_code: { type: string }
+        native_count: { type: integer }
+
+    FacetCategoryCount:
+      type: object
+      required: [slug, count]
+      properties:
+        slug: { type: string }
+        count: { type: integer }
+
+    FacetPickerApp:
+      type: object
+      required: [slug, name, app_type, accent_color]
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        app_type:
+          type: string
+          enum: [gui, cli]
+        accent_color: { type: string }
+        icon:
+          allOf:
+            - $ref: "#/components/schemas/MediaItem"
+          nullable: true
+
+    FacetsResponse:
+      type: object
+      required: [total_apps, gui_count, cli_count, os_arch_counts, category_counts, picker_apps]
+      properties:
+        total_apps: { type: integer }
+        gui_count: { type: integer }
+        cli_count: { type: integer }
+        os_arch_counts:
+          type: array
+          items: { $ref: "#/components/schemas/FacetOSArchCount" }
+        category_counts:
+          type: array
+          items: { $ref: "#/components/schemas/FacetCategoryCount" }
+        picker_apps:
+          type: array
+          items: { $ref: "#/components/schemas/FacetPickerApp" }
+
+    SubmissionRequest:
+      type: object
+      required: [name, app_type, homepage_url, primary_language, gui_framework, spdx_license, no_embedded_webview, evidence_summary]
+      properties:
+        submitter_role:
+          type: string
+          enum: [developer, community]
+          default: community
+        name: { type: string, minLength: 1, maxLength: 80 }
+        app_type:
+          type: string
+          enum: [gui, cli]
+        homepage_url: { type: string, maxLength: 500 }
+        repo_url: { type: string, maxLength: 500 }
+        primary_language: { type: string, maxLength: 80 }
+        gui_framework: { type: string, maxLength: 80 }
+        spdx_license: { type: string, maxLength: 120 }
+        categories:
+          type: array
+          items: { type: string }
+        replaces:
+          type: array
+          items: { type: string }
+        targets:
+          type: array
+          items: { type: string }
+        no_embedded_webview: { type: boolean }
+        evidence_summary: { type: string, minLength: 10, maxLength: 4000 }
+        notes: { type: string, maxLength: 2000 }
+        website:
+          type: string
+          description: Optional anti-spam honeypot field; must remain empty
+
+    SubmissionReceipt:
+      type: object
+      required: [id, status, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        status:
+          type: string
+          enum: [pending, accepted, rejected]
+        created_at: { type: string, format: date-time }
+
+    CatalogSnapshotPayload:
+      type: object
+      required: [schema_version, revision, locale, generated_at, expires_at, taxonomies, subjects, apps]
+      properties:
+        schema_version: { type: integer }
+        revision: { type: integer, format: int64 }
+        locale: { type: string }
+        generated_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+        taxonomies: { $ref: "#/components/schemas/TaxonomiesResponse" }
+        subjects:
+          type: array
+          items: { $ref: "#/components/schemas/ReplacementSubject" }
+        apps:
+          type: array
+          items: { $ref: "#/components/schemas/AppSummary" }
+
+    SignedCatalogSnapshot:
+      type: object
+      required: [schema_version, key_id, public_key, algorithm, payload_json, signature, etag]
+      properties:
+        schema_version: { type: integer }
+        key_id: { type: string }
+        public_key:
+          type: string
+          description: Base64-encoded raw 32-byte Ed25519 public key
+        algorithm:
+          type: string
+          enum: [ed25519]
+        payload_json:
+          type: string
+          description: Exact canonical JSON string covered by the Ed25519 signature
+        signature:
+          type: string
+          description: Base64-encoded 64-byte Ed25519 signature over UTF-8 bytes of payload_json
+        etag: { type: string }
 
     InstallPlanResponse:
       type: object
