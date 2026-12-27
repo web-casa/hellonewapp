@@ -61,6 +61,7 @@ func (s *Store) VerifyAndSaveSignedSnapshot(
 
 	s.mu.RLock()
 	currentRev := s.meta.Revision
+	currentSigned := s.meta.Signed
 	pinnedPubB64 := s.meta.PublicKey
 	s.mu.RUnlock()
 
@@ -89,7 +90,9 @@ func (s *Store) VerifyAndSaveSignedSnapshot(
 	if payload.SchemaVersion != 1 {
 		return SignedPayload{}, fmt.Errorf("catalogcache: unsupported signed snapshot schema_version %d", payload.SchemaVersion)
 	}
-	if payload.Revision < currentRev {
+	// Only compare anti-rollback revisions against a previously signed snapshot so an
+	// unsigned fallback cache timestamp never permanently rejects a valid signed snapshot.
+	if currentSigned && payload.Revision < currentRev {
 		return SignedPayload{}, fmt.Errorf("%w: got %d < current %d", ErrRollbackRejected, payload.Revision, currentRev)
 	}
 
@@ -107,7 +110,7 @@ func (s *Store) VerifyAndSaveSignedSnapshot(
 	}
 
 	err = s.db.Update(func(tx *bbolt.Tx) error {
-		if bm := tx.Bucket(bucketMeta); bm != nil && payload.Revision == currentRev {
+		if bm := tx.Bucket(bucketMeta); bm != nil && currentSigned && payload.Revision == currentRev {
 			if prevRaw := bm.Get(keySignedRaw); len(prevRaw) > 0 && string(prevRaw) != rawPayload {
 				return fmt.Errorf("%w: revision %d payload differs from stored copy", ErrRollbackRejected, payload.Revision)
 			}
@@ -208,4 +211,42 @@ func (s *Store) LoadVerifiedSignedSnapshot(trustedPub ed25519.PublicKey) (Signed
 	meta.KeyID = kid
 	meta.PublicKey = pubB64
 	return payload, meta, nil
+}
+
+// EnforceTrustedKey verifies any stored snapshot against a pinned Ed25519 key.
+// If verification fails (or the cache contains tampered/untrusted signed data),
+// it fails closed by wiping the in-memory index and metadata.
+func (s *Store) EnforceTrustedKey(trustedPub ed25519.PublicKey) error {
+	if len(trustedPub) == 0 {
+		return nil
+	}
+	var hasSigned bool
+	_ = s.db.View(func(tx *bbolt.Tx) error {
+		bm := tx.Bucket(bucketMeta)
+		if bm == nil {
+			return nil
+		}
+		if len(bm.Get(keySignedRaw)) > 0 {
+			hasSigned = true
+			return nil
+		}
+		if mb := bm.Get(keyMeta); len(mb) > 0 {
+			var m SnapshotMeta
+			if json.Unmarshal(mb, &m) == nil && m.Signed {
+				hasSigned = true
+			}
+		}
+		return nil
+	})
+	if !hasSigned {
+		return nil
+	}
+	if _, _, err := s.LoadVerifiedSignedSnapshot(trustedPub); err != nil {
+		s.mu.Lock()
+		s.meta = SnapshotMeta{}
+		s.items = nil
+		s.mu.Unlock()
+		return err
+	}
+	return nil
 }

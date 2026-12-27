@@ -170,6 +170,9 @@ func ParseSnapshotPublicKey(raw string) (ed25519.PublicKey, error) {
 // SetTrustedSnapshotKey pins an Ed25519 public key for verifying /v1/catalog/snapshot.
 func (b *Backend) SetTrustedSnapshotKey(pub ed25519.PublicKey) {
 	b.trustedPub = pub
+	if b.cache != nil && len(pub) > 0 {
+		_ = b.cache.EnforceTrustedKey(pub)
+	}
 }
 
 // NewBackend talks to the API at base. cache may be nil.
@@ -469,20 +472,45 @@ func (b *Backend) appOf(s hellonewappsdk.AppSummary) App {
 
 // mediaURL picks the picture to show. ADR 0002: only desktop_variants, only WebP
 // or PNG. This build has no AVIF decoder, so an AVIF URL is never returned.
+// Prefers the widest variant <= 1280px (falling back to the widest available).
 func (b *Backend) mediaURL(m hellonewappsdk.MediaItem) string {
 	for _, format := range []hellonewappsdk.MediaVariantFormat{"webp", "png"} {
-		for _, v := range m.DesktopVariants {
+		var best *hellonewappsdk.MediaVariant
+		for i := range m.DesktopVariants {
+			v := &m.DesktopVariants[i]
 			if v.Format != format || strings.HasSuffix(strings.ToLower(v.Url), ".avif") {
 				continue
 			}
+			if best == nil {
+				best = v
+				continue
+			}
+			bestOK := best.Width <= 1280
+			candOK := v.Width <= 1280
+			if candOK && !bestOK {
+				best = v
+			} else if candOK == bestOK && v.Width > best.Width {
+				best = v
+			}
+		}
+		if best != nil {
+			u := best.Url
 			// Development fixtures and local derived media carry the API's loopback address; follow --api.
-			if rest, ok := strings.CutPrefix(v.Url, "http://127.0.0.1:18080/dev-media/"); ok {
-				return b.base + "/dev-media/" + rest
+			for _, prefix := range []string{
+				"http://127.0.0.1:18080/dev-media/",
+				"http://localhost:18080/dev-media/",
+				"http://127.0.0.1:18080/media/",
+				"http://localhost:18080/media/",
+			} {
+				if strings.HasPrefix(u, prefix) {
+					origin := "http://127.0.0.1:18080"
+					if strings.HasPrefix(prefix, "http://localhost:18080") {
+						origin = "http://localhost:18080"
+					}
+					return b.base + strings.TrimPrefix(u, origin)
+				}
 			}
-			if rest, ok := strings.CutPrefix(v.Url, "http://127.0.0.1:18080/media/"); ok {
-				return b.base + "/media/" + rest
-			}
-			return v.Url
+			return u
 		}
 	}
 	return ""

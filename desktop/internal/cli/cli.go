@@ -136,22 +136,48 @@ func cmdSearch(ctx context.Context, cfg cliConfig, rest []string) int {
 	offline := fs.Bool("offline", false, "search verified local snapshot cache only")
 	locale := fs.String("locale", "en", "locale (en|zh)")
 	jsonOut := fs.Bool("json", cfg.jsonOut, "emit JSON")
-	// Allow positional query before or after flags.
-	var q string
+	// Allow interspersed positional query and flags in any order.
+	var positionals []string
 	var flagArgs []string
-	for _, a := range rest {
-		if !strings.HasPrefix(a, "-") && q == "" && len(flagArgs) == 0 {
-			q = a
+	valueFlags := map[string]bool{
+		"-os": true, "--os": true,
+		"-arch": true, "--arch": true,
+		"-type": true, "--type": true,
+		"-category": true, "--category": true,
+		"-locale": true, "--locale": true,
+	}
+	boolFlags := map[string]bool{
+		"-clean": true, "--clean": true,
+		"-native-only": true, "--native-only": true,
+		"-offline": true, "--offline": true,
+		"-json": true, "--json": true,
+	}
+	for i := 0; i < len(rest); i++ {
+		a := rest[i]
+		if a == "--" {
+			positionals = append(positionals, rest[i+1:]...)
+			break
+		}
+		if strings.HasPrefix(a, "-") && a != "-" {
+			name, _, hasEq := strings.Cut(a, "=")
+			if hasEq && (valueFlags[name] || boolFlags[name]) {
+				flagArgs = append(flagArgs, a)
+				continue
+			}
+			if valueFlags[a] && i+1 < len(rest) {
+				flagArgs = append(flagArgs, a, rest[i+1])
+				i++
+				continue
+			}
+			flagArgs = append(flagArgs, a)
 			continue
 		}
-		flagArgs = append(flagArgs, a)
+		positionals = append(positionals, a)
 	}
 	if err := fs.Parse(flagArgs); err != nil {
 		return 2
 	}
-	if q == "" && fs.NArg() > 0 {
-		q = fs.Arg(0)
-	}
+	q := strings.Join(positionals, " ")
 
 	if !*offline {
 		client, err := newSDKClient(cfg.apiURL, 10*time.Second)
@@ -208,11 +234,20 @@ func cmdSearch(ctx context.Context, cfg cliConfig, rest []string) int {
 		return 1
 	}
 	defer st.Close()
-	if pub, err := parsePubKey(cfg.pubKeyRaw); err == nil && len(pub) > 0 {
+	pub, err := parsePubKey(cfg.pubKeyRaw)
+	if err != nil {
+		fmt.Fprintf(cfg.stderr, "error: %v\n", err)
+		return 1
+	}
+	if len(pub) > 0 {
 		if _, _, err := st.LoadVerifiedSignedSnapshot(pub); err != nil {
+			_ = st.EnforceTrustedKey(pub)
 			fmt.Fprintf(cfg.stderr, "error: signed snapshot verification failed: %v\n", err)
 			return 1
 		}
+	}
+	if meta, _, err := st.Meta(); err == nil && meta.Locale != "" && *locale != "" && meta.Locale != *locale {
+		fmt.Fprintf(cfg.stderr, "warning: offline snapshot locale is %q (requested %q)\n", meta.Locale, *locale)
 	}
 	items := st.Filter(catalogcache.FilterQuery{
 		Query:      q,
@@ -511,8 +546,10 @@ func cmdDownload(ctx context.Context, cfg cliConfig, rest []string) int {
 		ver = *plan.RawVersion
 	}
 	if !*resume {
-		_ = os.Remove(filepath.Join(*dir, ast.Filename+".hellonewapp.part"))
-		_ = os.Remove(filepath.Join(*dir, ast.Filename+".hellonewapp.part.meta"))
+		if err := downloader.CleanPartFiles(*dir, ast.Filename); err != nil {
+			fmt.Fprintf(cfg.stderr, "error: %v\n", err)
+			return 1
+		}
 	}
 
 	dlMgr, err := downloader.NewManager(downloader.Options{

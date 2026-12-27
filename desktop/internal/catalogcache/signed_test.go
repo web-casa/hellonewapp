@@ -110,3 +110,69 @@ func TestSignedSnapshotVerifyRollbackAndTamper(t *testing.T) {
 		t.Fatalf("tampered on-disk signed snapshot must fail closed to empty, got %d items", len(got))
 	}
 }
+
+func TestUnsignedFallbackDoesNotBlockSignedSnapshotAndEnforceTrustedKey(t *testing.T) {
+	var seed [ed25519.SeedSize]byte
+	_, _ = rand.Read(seed[:])
+	priv := ed25519.NewKeyFromSeed(seed[:])
+	pub := priv.Public().(ed25519.PublicKey)
+	pubB64 := base64.StdEncoding.EncodeToString(pub)
+
+	var wrongSeed [ed25519.SeedSize]byte
+	_, _ = rand.Read(wrongSeed[:])
+	wrongPub := ed25519.NewKeyFromSeed(wrongSeed[:]).Public().(ed25519.PublicKey)
+
+	dbPath := filepath.Join(t.TempDir(), "catalog.bbolt")
+	st, err := Open(dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	// Simulate an unsigned fallback snapshot using current UnixMilli timestamp.
+	apps := []CachedApp{{Slug: "ripgrep", Name: "ripgrep", Tagline: "fallback", AppType: "cli", Security: "verified_clean"}}
+	if err := st.SaveSnapshot(SnapshotMeta{
+		SchemaVersion: 1,
+		Revision:      time.Now().UnixMilli(),
+		GeneratedAt:   time.Now().UTC(),
+		ExpiresAt:     time.Now().UTC().Add(24 * time.Hour),
+	}, apps); err != nil {
+		t.Fatal(err)
+	}
+
+	// Signed snapshot with smaller monotonic revision must still succeed.
+	p := SignedPayload{
+		SchemaVersion: 1,
+		Revision:      42,
+		Locale:        "en",
+		GeneratedAt:   time.Now().UTC(),
+		ExpiresAt:     time.Now().UTC().Add(24 * time.Hour),
+		Taxonomies:    json.RawMessage(`{}`),
+		Subjects:      json.RawMessage(`[]`),
+		Apps:          json.RawMessage(`[{"slug":"ripgrep","tagline":"signed"}]`),
+	}
+	rawBytes, _ := json.Marshal(p)
+	sig := base64.StdEncoding.EncodeToString(ed25519.Sign(priv, rawBytes))
+	if _, err := st.VerifyAndSaveSignedSnapshot(string(rawBytes), sig, pubB64, pub, "kid1", `"e42"`, apps); err != nil {
+		t.Fatalf("unsigned fallback blocked valid signed snapshot: %v", err)
+	}
+
+	// Subsequent unsigned fallback must NOT overwrite the verified signed snapshot.
+	if err := st.SaveSnapshot(SnapshotMeta{
+		SchemaVersion: 1,
+		Revision:      time.Now().UnixMilli() + 1000,
+	}, []CachedApp{{Slug: "evil"}}); err != nil {
+		t.Fatal(err)
+	}
+	if meta, _, err := st.Meta(); err != nil || !meta.Signed || meta.Revision != 42 {
+		t.Fatalf("expected signed snapshot rev=42 to remain intact, got meta=%+v err=%v", meta, err)
+	}
+
+	// EnforceTrustedKey with a different key must fail closed and clear in-memory cache.
+	if err := st.EnforceTrustedKey(wrongPub); !errors.Is(err, ErrInvalidSignature) {
+		t.Fatalf("expected ErrInvalidSignature for wrong pinned key, got %v", err)
+	}
+	if got := st.Filter(FilterQuery{}); len(got) != 0 {
+		t.Fatalf("expected empty cache after EnforceTrustedKey failure, got %d items", len(got))
+	}
+}

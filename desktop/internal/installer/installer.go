@@ -44,6 +44,7 @@ var (
 	ErrChecksumMismatch = errors.New("installer: TOCTOU SHA-256 verification failed before extraction")
 	ErrArchiveLimit     = errors.New("installer: archive exceeded safety limits")
 	ErrArchivePath      = errors.New("installer: archive entry attempted path traversal or symlink/hardlink escape")
+	ErrQuarantinedAsset = errors.New("installer: refusing quarantined asset")
 )
 
 // InstallReceipt honestly distinguishes safe portable extraction from verified
@@ -191,6 +192,9 @@ func (s *Store) FindBySlug(slug string) []InstallReceipt {
 
 // RecordVerifiedDownload records a SHA-256-verified system installer download without claiming it is installed.
 func (s *Store) RecordVerifiedDownload(ctx context.Context, req ExtractRequest) (InstallReceipt, error) {
+	if strings.EqualFold(strings.TrimSpace(req.SecurityStatus), "quarantined") {
+		return InstallReceipt{}, ErrQuarantinedAsset
+	}
 	actualSHA, size, err := hashFile(req.ArchivePath)
 	if err != nil {
 		return InstallReceipt{}, err
@@ -273,6 +277,9 @@ func safeSegment(raw string) (string, error) {
 // ExtractPortable re-hashes ArchivePath (TOCTOU protection), extracts it safely into a
 // staging dir, atomically swaps into AppsDir/<slug>/<version>/, and saves an extracted_portable receipt.
 func (s *Store) ExtractPortable(ctx context.Context, req ExtractRequest) (InstallReceipt, error) {
+	if strings.EqualFold(strings.TrimSpace(req.SecurityStatus), "quarantined") {
+		return InstallReceipt{}, ErrQuarantinedAsset
+	}
 	if !IsPortableFormat(req.PackageFormat) {
 		return InstallReceipt{}, fmt.Errorf("%w: %s", ErrNotPortable, req.PackageFormat)
 	}

@@ -51,6 +51,7 @@ var (
 	ErrChecksumMismatch = errors.New("downloader: downloaded file SHA-256 or size mismatch")
 	ErrTooManyRedirects = errors.New("downloader: exceeded redirect limit")
 	ErrBadContentRange  = errors.New("downloader: server returned unexpected Content-Range for resume")
+	ErrQuarantinedAsset = errors.New("downloader: refusing quarantined asset")
 )
 
 type State string
@@ -124,6 +125,7 @@ type Options struct {
 type activeRun struct {
 	cancel context.CancelFunc
 	pause  bool
+	done   chan struct{}
 }
 
 // Manager coordinates concurrent resumable downloads and persists task history.
@@ -374,6 +376,9 @@ func newID() string {
 }
 
 func validateRequest(req Request, allowLoopbackHTTP bool) (cleanName, sha, destDir string, err error) {
+	if strings.EqualFold(strings.TrimSpace(req.SecurityStatus), "quarantined") {
+		return "", "", "", ErrQuarantinedAsset
+	}
 	sha = strings.ToLower(strings.TrimSpace(req.ExpectedSHA256))
 	if !sha256HexRe.MatchString(sha) {
 		return "", "", "", ErrMissingDigest
@@ -394,6 +399,22 @@ func validateRequest(req Request, allowLoopbackHTTP bool) (cleanName, sha, destD
 		return "", "", "", err
 	}
 	return cleanName, sha, absDir, nil
+}
+
+// CleanPartFiles safely validates filename and removes any partial download files inside destDir.
+func CleanPartFiles(destDir, filename string) error {
+	cleanName, err := sanitizeFilename(filename)
+	if err != nil {
+		return err
+	}
+	absDir, err := filepath.Abs(strings.TrimSpace(destDir))
+	if err != nil {
+		return err
+	}
+	partPath := filepath.Join(absDir, cleanName+".hellonewapp.part")
+	_ = os.Remove(partPath)
+	_ = os.Remove(partPath + ".meta")
+	return nil
 }
 
 // Enqueue registers a download task and starts it immediately in the background.
@@ -503,7 +524,7 @@ func (m *Manager) DownloadSync(ctx context.Context, req Request, onProgress func
 
 func (m *Manager) startTask(id string) {
 	ctx, cancel := context.WithCancel(context.Background())
-	run := &activeRun{cancel: cancel}
+	run := &activeRun{cancel: cancel, done: make(chan struct{})}
 	m.mu.Lock()
 	t, ok := m.tasks[id]
 	if !ok {
@@ -525,6 +546,7 @@ func (m *Manager) startTask(id string) {
 	m.emit(snap)
 
 	go func() {
+		defer close(run.done)
 		defer cancel()
 		final, err := m.runTransfer(ctx, &snap, func(upd Task) {
 			m.mu.Lock()
@@ -639,6 +661,12 @@ func (m *Manager) Cancel(id string) error {
 		run.cancel()
 	}
 	m.mu.Unlock()
+	if running && run.done != nil {
+		select {
+		case <-run.done:
+		case <-time.After(2 * time.Second):
+		}
+	}
 
 	_ = os.Remove(partPath)
 	_ = os.Remove(partPath + ".meta")
@@ -664,6 +692,12 @@ func (m *Manager) Remove(id string) {
 		m.order = slices.DeleteFunc(m.order, func(x string) bool { return x == id })
 	}
 	m.mu.Unlock()
+	if running && run.done != nil {
+		select {
+		case <-run.done:
+		case <-time.After(2 * time.Second):
+		}
+	}
 	if cleanupPart && partPath != "" {
 		_ = os.Remove(partPath)
 		_ = os.Remove(partPath + ".meta")

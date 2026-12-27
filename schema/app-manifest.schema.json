@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://hellonewapp.com/schema/app-manifest.schema.json",
+  "$id": "https://hellonewapp.com/schemas/app-manifest.schema.json",
   "title": "HelloNewAPP Public App Manifest",
   "type": "object",
   "additionalProperties": false,

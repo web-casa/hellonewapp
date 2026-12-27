@@ -2,6 +2,9 @@ package ui
 
 import (
 	"fmt"
+	"net"
+	"net/url"
+	"strings"
 
 	"github.com/egoist/mygo/ui"
 
@@ -9,6 +12,26 @@ import (
 
 	s "github.com/egoist/mygo/style"
 )
+
+func isSafeOpenURL(raw string) bool {
+	u, err := url.Parse(strings.TrimSpace(raw))
+	if err != nil || u.Host == "" || u.User != nil {
+		return false
+	}
+	switch strings.ToLower(u.Scheme) {
+	case "https":
+		return true
+	case "http":
+		h := u.Hostname()
+		if strings.EqualFold(h, "localhost") {
+			return true
+		}
+		ip := net.ParseIP(h)
+		return ip != nil && ip.IsLoopback()
+	default:
+		return false
+	}
+}
 
 // planDialog works out which file fits a machine. The API decides; this only
 // asks again when the question changes, and never downloads.
@@ -135,7 +158,7 @@ func (m *Model) ready(a App, p hellonewappsdk.InstallPlanResponse) {
 				m.plan.Set(PlanKey{})
 				c.Toast(m.tr("Kept in Downloads", "已加入下载列表"))
 			})
-			if !a.Fixture {
+			if !a.Fixture && isSafeOpenURL(f.OfficialDownloadUrl) {
 				ui.Button(m.tr("Open the developer’s download", "打开开发者下载页")).Style(quiet).OnClick(func() { c.OpenURL(f.OfficialDownloadUrl) })
 			}
 			if kept.SHA != "" {

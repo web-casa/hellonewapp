@@ -252,3 +252,41 @@ func TestPausePreservesAndCancelDeletesPart(t *testing.T) {
 		t.Fatal("Cancel must delete .part.meta file")
 	}
 }
+
+func TestQuarantinedRejectedAndCleanPartFilesSafe(t *testing.T) {
+	dir := t.TempDir()
+	m, err := NewManager(Options{AllowLoopbackHTTP: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer m.Close()
+
+	_, err = m.Enqueue(Request{
+		AppSlug:        "bad",
+		Filename:       "bad.bin",
+		URL:            "https://example.com/bad.bin",
+		ExpectedSHA256: sha256Hex([]byte("x")),
+		SecurityStatus: "quarantined",
+		DestDir:        dir,
+	})
+	if !errors.Is(err, ErrQuarantinedAsset) {
+		t.Fatalf("expected ErrQuarantinedAsset, got %v", err)
+	}
+
+	if err := CleanPartFiles(dir, "../../escape.bin"); !errors.Is(err, ErrInvalidFilename) {
+		t.Fatalf("expected ErrInvalidFilename for traversal filename, got %v", err)
+	}
+	part := filepath.Join(dir, "safe.bin.hellonewapp.part")
+	meta := part + ".meta"
+	_ = os.WriteFile(part, []byte("p"), 0o600)
+	_ = os.WriteFile(meta, []byte("m"), 0o600)
+	if err := CleanPartFiles(dir, "safe.bin"); err != nil {
+		t.Fatalf("CleanPartFiles valid failed: %v", err)
+	}
+	if _, err := os.Stat(part); !os.IsNotExist(err) {
+		t.Fatal("expected .part deleted")
+	}
+	if _, err := os.Stat(meta); !os.IsNotExist(err) {
+		t.Fatal("expected .part.meta deleted")
+	}
+}

@@ -145,7 +145,11 @@ func (s *Store) reload() error {
 func (s *Store) SaveSnapshot(meta SnapshotMeta, items []CachedApp) error {
 	s.mu.RLock()
 	currentRev := s.meta.Revision
+	currentSigned := s.meta.Signed
 	s.mu.RUnlock()
+	if currentSigned && !meta.Signed {
+		return nil
+	}
 	if meta.Revision < currentRev {
 		return errors.New("catalogcache: refusing snapshot revision rollback")
 	}

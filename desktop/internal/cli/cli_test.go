@@ -291,3 +291,20 @@ func TestCLIDualBinaryNames(t *testing.T) {
 		}
 	}
 }
+
+func TestSearchOfflineMalformedPubKeyFailsClosedAndInterspersedFlags(t *testing.T) {
+	cacheDir := t.TempDir()
+	var out, errBuf bytes.Buffer
+	code := Run("hna", []string{"--cache-dir", cacheDir, "--snapshot-pubkey", "not-a-valid-key", "search", "--offline", "ripgrep"}, &out, &errBuf)
+	if code == 0 {
+		t.Fatalf("expected non-zero exit for malformed --snapshot-pubkey on search --offline, got out=%s", out.String())
+	}
+
+	// Interspersed flag order must still parse --os and --arch cleanly without ignoring them.
+	out.Reset()
+	errBuf.Reset()
+	code = Run("hna", []string{"--cache-dir", cacheDir, "search", "--clean", "ripgrep", "--os", "linux", "--offline", "--json"}, &out, &errBuf)
+	if code != 0 {
+		t.Fatalf("expected offline search with interspersed flags to succeed on empty cache, got code=%d err=%s", code, errBuf.String())
+	}
+}
